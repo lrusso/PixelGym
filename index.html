@@ -1257,8 +1257,19 @@
         },
 
         getBooleanSetting: function (settingName) {
+          var name = "PixelGym" + settingName
+
+          // USING THE LOCAL STORAGE FIRST
           try {
-            var name = "PixelGym" + settingName
+            var storedValue = window.localStorage.getItem(name)
+
+            if (storedValue !== null) {
+              return storedValue === "true"
+            }
+          } catch (err) {}
+
+          // USING THE COOKIES AS A FALLBACK
+          try {
             var nameEQ = name + "="
             var ca = document.cookie.split(";")
 
@@ -1551,9 +1562,18 @@
         },
 
         setBooleanSetting: function (settingName, settingValue) {
+          var name = "PixelGym" + settingName
+          var value = String(settingValue)
+
+          // USING THE LOCAL STORAGE FIRST
           try {
-            var name = "PixelGym" + settingName
-            var value = String(settingValue)
+            window.localStorage.setItem(name, value)
+
+            return
+          } catch (err) {}
+
+          // USING THE COOKIES AS A FALLBACK
+          try {
             var days = 999
             var expires = ""
             if (days) {
