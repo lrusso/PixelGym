@@ -4,15 +4,15 @@ Aerobics with your camera. Easy, fast and free.
 
 ![alt screenshot](https://raw.githubusercontent.com/lrusso/PixelGym/main/README.png)
 
-## Web
+## Website:
 
 https://www.pixelgym.com
 
-## Debug mode
+## Debug mode:
 
 https://www.pixelgym.com/?debug=true
 
-## Demo using the Debug mode
+## Demo using the Debug mode:
 
 ![alt demo](https://raw.githubusercontent.com/lrusso/PixelGym/main/README.gif)
 
