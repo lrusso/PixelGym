@@ -1204,27 +1204,30 @@
           }, this)
 
           // SETTING THAT WILL HAPPEN WHEN THE USER STOPS TOUCHING THE SCREEN OR MOUSE UP
-          this.game.input.onUp.add(function () {
+          this.game.input.onUp.add(function (pointer) {
             // REJECTING ANY SLIDE AND LONG PRESS EVENT - BUGFIX FOR SAFARI ON IOS FOR ENABLING THE AUDIO CONTEXT
-            if (
-              Math.abs(
-                this.game.input.activePointer.position.x - this.clickPositionX
-              ) >= 25
-            ) {
-              this.clickTimestamp = null
-              return
-            }
-            if (
-              Math.abs(
-                this.game.input.activePointer.position.y - this.clickPositionY
-              ) >= 25
-            ) {
-              this.clickTimestamp = null
-              return
-            }
-            if (this.getCurrentTime() - this.clickTimestamp >= 500) {
-              this.clickTimestamp = null
-              return
+            // (ONLY FOR FINGERS, A MOUSE CLICK IS NEVER REJECTED)
+            if (pointer.isMouse == false) {
+              if (
+                Math.abs(
+                  this.game.input.activePointer.position.x - this.clickPositionX
+                ) >= 25
+              ) {
+                this.clickTimestamp = null
+                return
+              }
+              if (
+                Math.abs(
+                  this.game.input.activePointer.position.y - this.clickPositionY
+                ) >= 25
+              ) {
+                this.clickTimestamp = null
+                return
+              }
+              if (this.getCurrentTime() - this.clickTimestamp >= 500) {
+                this.clickTimestamp = null
+                return
+              }
             }
 
             // GETTING THE SOUND PREFERENCE
@@ -2914,7 +2917,8 @@
         // SETTING WHAT WILL HAPPEN WHEN THE STATE CHANGES
         game.state.onStateChange.add(function () {
           // IGNORING THE CLICKS DURING THE TRANSITION, OTHERWISE A DOUBLE CLICK WILL PRESS A BUTTON OF THE NEXT SCREEN
-          game.input.enabled = false
+          // THE DISCLAIMER HAS NO BUTTONS, SO ITS CLICKS ARE ALWAYS ACCEPTED
+          game.input.enabled = game.state.current == "PixelGym.Disclaimer"
 
           // WAITING 600 MS
           game.time.events.add(600, function () {
