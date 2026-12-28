@@ -16,10 +16,6 @@ https://www.pixelgym.com/?debug=true
 
 ![alt demo](https://raw.githubusercontent.com/lrusso/PixelGym/main/README.gif)
 
-## Motion detection logic based on the work of:
-
-https://github.com/jasonmayes/JS-Motion-Detection
-
 ## Photos taken by Diana Grytsku and Arthur Bargan.
 
 <!--
