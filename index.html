@@ -828,6 +828,11 @@
           30
         )
 
+        // ADDING A SPANISH ACCENT TO THE CONNECTING TEXT
+        state.connectingTextAccent = addCenteredText("´", 283 + offsetY, 25, 30)
+        state.connectingTextAccent.position.x = state.connectingText.position.x + 88
+        state.connectingTextAccent.visible = USER_LANG == "es"
+
         // ADDING THE ERROR TEXT
         state.errorText1 = addCenteredText(t("webcam_error1"), 244 + offsetY, 25, 30)
         state.errorText1.visible = false
@@ -855,6 +860,7 @@
       function showWebcamError(state) {
         // HIDING THE CONNECTING TEXT
         state.connectingText.visible = false
+        state.connectingTextAccent.visible = false
 
         // SHOWING THE ERROR TEXT
         state.errorText1.visible = true
@@ -1911,6 +1917,7 @@
 
       PixelGym.HowToPlay = function (game) {
         this.connectingText = null
+        this.connectingTextAccent = null
         this.errorText1 = null
         this.errorText1Accent = null
         this.errorText2 = null
@@ -1939,6 +1946,7 @@
       PixelGym.HowToPlay.prototype = {
         init: function () {
           this.connectingText = null
+          this.connectingTextAccent = null
           this.errorText1 = null
           this.errorText1Accent = null
           this.errorText2 = null
@@ -2031,6 +2039,7 @@
           if (this.webcamData.dirty == true) {
             // HIDING THE CONNECTING TEXT BECAUSE THE BLENDED DEBUG FRAMES DON'T COVER IT COMPLETELY
             this.connectingText.visible = false
+            this.connectingTextAccent.visible = false
 
             // SHOWING THE CORNERS
             this.corners.forEach(function (corner) {
@@ -2089,6 +2098,7 @@
         this.backgroundGame = null
         this.backgroundGameGrayLayer = null
         this.connectingText = null
+        this.connectingTextAccent = null
         this.errorText1 = null
         this.errorText1Accent = null
         this.errorText2 = null
@@ -2147,6 +2157,7 @@
           this.backgroundGame = null
           this.backgroundGameGrayLayer = null
           this.connectingText = null
+          this.connectingTextAccent = null
           this.errorText1 = null
           this.errorText1Accent = null
           this.errorText2 = null
