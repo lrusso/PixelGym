@@ -5,7 +5,7 @@
     <title>Pixel Gym</title>
     <meta property="og:title" content="Pixel Gym">
     <meta property="og:url" content="https://www.pixelgym.com">
-    <meta property="og:description" content="Aerobics with your camera">
+    <meta property="og:description" content="Aerobics game with your camera">
     <meta property="og:image" content="https://www.pixelgym.com/PixelGymShare.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Pixel Gym">
@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta
       name="description"
-      content="Aerobics with your camera. Easy, fast and free."
+      content="Aerobics game with your camera. Easy, fast and free. Punch the balloons that appear in the corners of the screen."
     >
     <meta
       name="keywords"
@@ -1669,13 +1669,6 @@
           this.menuDifficultyModal = null
           this.menuDifficultyTitleBackground = null
           this.menuDifficultyTitleText = null
-          this.menuDifficultyEasyButton = null
-          this.menuDifficultyEasyButtonText = null
-          this.menuDifficultyNormalButton = null
-          this.menuDifficultyNormalButtonText = null
-          this.menuDifficultyHardButton = null
-          this.menuDifficultyHardButtonText = null
-          this.menuDifficultyHowToPlayButton = null
           this.menuDifficultyHowToPlayButtonText = null
           this.menuDifficultyHowToPlayButtonTextAccent = null
           this.menuDifficultyBackButton = null
@@ -1724,136 +1717,38 @@
           this.menuDifficultyTitleText = addCenteredText(t("difficulty"), 94, 20, 24)
 
           // ADDING THE MENU EASY BUTTON
-          this.menuDifficultyEasyButton = game.add.sprite(
-            0,
-            150,
-            "imageDifficultyEasy"
-          )
-          this.menuDifficultyEasyButton.scale.x = 0.8
-          this.menuDifficultyEasyButton.scale.y = 0.7
-          this.menuDifficultyEasyButton.position.x =
-            game.width / 2 - this.menuDifficultyEasyButton.width / 2
-          this.menuDifficultyEasyButton.inputEnabled = true
-          this.menuDifficultyEasyButton.input.useHandCursor = true
-          this.menuDifficultyEasyButton.events.onInputUp.add(function (
-            sprite,
-            pointer,
-            isOver
-          ) {
-            if (isOver == true) {
-              this.setDifficulty("EASY")
-            }
-          }, this)
-
-          // ADDING THE MENU EASY BUTTON TEXT
-          this.menuDifficultyEasyButtonText = addCenteredText(
-            t("easy"),
-            this.menuDifficultyEasyButton.position.y + 20,
-            20,
-            24
-          )
+          this.addButton(150, "imageDifficultyEasy", t("easy"), function () {
+            this.setDifficulty("EASY")
+          })
 
           // ADDING THE MENU NORMAL BUTTON
-          this.menuDifficultyNormalButton = game.add.sprite(
-            0,
-            235,
-            "imageDifficultyNormal"
-          )
-          this.menuDifficultyNormalButton.scale.x = 0.8
-          this.menuDifficultyNormalButton.scale.y = 0.7
-          this.menuDifficultyNormalButton.position.x =
-            game.width / 2 - this.menuDifficultyNormalButton.width / 2
-          this.menuDifficultyNormalButton.inputEnabled = true
-          this.menuDifficultyNormalButton.input.useHandCursor = true
-          this.menuDifficultyNormalButton.events.onInputUp.add(function (
-            sprite,
-            pointer,
-            isOver
-          ) {
-            if (isOver == true) {
-              this.setDifficulty("NORMAL")
-            }
-          }, this)
-
-          // ADDING THE MENU NORMAL BUTTON TEXT
-          this.menuDifficultyNormalButtonText = addCenteredText(
-            t("normal"),
-            this.menuDifficultyNormalButton.position.y + 20,
-            20,
-            24
-          )
+          this.addButton(235, "imageDifficultyNormal", t("normal"), function () {
+            this.setDifficulty("NORMAL")
+          })
 
           // ADDING THE MENU HARD BUTTON
-          this.menuDifficultyHardButton = game.add.sprite(
-            0,
-            320,
-            "imageDifficultyHard"
-          )
-          this.menuDifficultyHardButton.scale.x = 0.8
-          this.menuDifficultyHardButton.scale.y = 0.7
-          this.menuDifficultyHardButton.position.x =
-            game.width / 2 - this.menuDifficultyHardButton.width / 2
-          this.menuDifficultyHardButton.inputEnabled = true
-          this.menuDifficultyHardButton.input.useHandCursor = true
-          this.menuDifficultyHardButton.events.onInputUp.add(function (
-            sprite,
-            pointer,
-            isOver
-          ) {
-            if (isOver == true) {
-              this.setDifficulty("HARD")
-            }
-          }, this)
-
-          // ADDING THE MENU HARD BUTTON TEXT
-          this.menuDifficultyHardButtonText = addCenteredText(
-            t("hard"),
-            this.menuDifficultyHardButton.position.y + 20,
-            20,
-            24
-          )
+          this.addButton(320, "imageDifficultyHard", t("hard"), function () {
+            this.setDifficulty("HARD")
+          })
 
           // ADDING THE MENU HOW TO PLAY BUTTON
-          this.menuDifficultyHowToPlayButton = game.add.sprite(
-            0,
+          this.menuDifficultyHowToPlayButtonText = this.addButton(
             405,
-            "imageDifficultyHow"
-          )
-          this.menuDifficultyHowToPlayButton.scale.x = 0.8
-          this.menuDifficultyHowToPlayButton.scale.y = 0.7
-          this.menuDifficultyHowToPlayButton.position.x =
-            game.width / 2 - this.menuDifficultyHowToPlayButton.width / 2
-          this.menuDifficultyHowToPlayButton.inputEnabled = true
-          this.menuDifficultyHowToPlayButton.input.useHandCursor = true
-          this.menuDifficultyHowToPlayButton.events.onInputUp.add(function (
-            sprite,
-            pointer,
-            isOver
-          ) {
-            // PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
-            if (isOver == false) {
-              return
-            }
-
-            // SETTING THAT THE GAME WILL BE RUNNING IN HOW TO PLAY MODE
-            howToPlayMode = true
-
-            // REQUESTING THE WEBCAM ACCESS
-            requestWebcam()
-
-            // LOADING THE HOW TO PLAY
-            game.state.start(
-              "PixelGym.HowToPlay",
-              Phaser.Plugin.StateTransition.Out.SlideLeft
-            )
-          }, this)
-
-          // ADDING THE MENU HOW TO PLAY BUTTON TEXT
-          this.menuDifficultyHowToPlayButtonText = addCenteredText(
+            "imageDifficultyHow",
             t("how_to_play"),
-            this.menuDifficultyHowToPlayButton.position.y + 20,
-            20,
-            24
+            function () {
+              // SETTING THAT THE GAME WILL BE RUNNING IN HOW TO PLAY MODE
+              howToPlayMode = true
+
+              // REQUESTING THE WEBCAM ACCESS
+              requestWebcam()
+
+              // LOADING THE HOW TO PLAY
+              game.state.start(
+                "PixelGym.HowToPlay",
+                Phaser.Plugin.StateTransition.Out.SlideLeft
+              )
+            }
           )
 
           // CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
@@ -1861,7 +1756,7 @@
             // ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN THE HOW TO PLAY LABEL
             this.menuDifficultyHowToPlayButtonTextAccent = game.add.bitmapText(
               0,
-              this.menuDifficultyHowToPlayButton.position.y + 15,
+              this.menuDifficultyHowToPlayButtonText.position.y - 5,
               "ArialBlackWhite",
               "´",
               20
@@ -1897,6 +1792,25 @@
             this.menuDifficultyBackButton.width / 2 -
             this.menuDifficultyBackButtonIcon.width / 2 -
             1
+        },
+
+        addButton: function (y, imageName, textValue, onClick) {
+          // ADDING THE BUTTON
+          var button = game.add.sprite(0, y, imageName)
+          button.scale.x = 0.8
+          button.scale.y = 0.7
+          button.position.x = game.width / 2 - button.width / 2
+          button.inputEnabled = true
+          button.input.useHandCursor = true
+          button.events.onInputUp.add(function (sprite, pointer, isOver) {
+            // CHECKING IF THE BUTTON WAS RELEASED INSIDE OF ITS AREA
+            if (isOver == true) {
+              onClick.call(this)
+            }
+          }, this)
+
+          // ADDING THE BUTTON TEXT
+          return addCenteredText(textValue, y + 20, 20, 24)
         },
 
         setDifficulty: function (difficultyValue) {
