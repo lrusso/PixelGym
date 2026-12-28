@@ -89,6 +89,8 @@
       <canvas id="canvasDiff"></canvas>
     </div>
     <script>
+      // NOTE: ADJUST ORIGINAL IMAGES TO TONE: 215, SATURATION: 60, LUMINOSITY: -7 TO MATCH THE CURRENT PALETTE
+
       /* eslint-disable */
       // phaser v2.4.4-lrusso-1.2
       // prettier-ignore
@@ -105,14 +107,6 @@
       // ismobiledevice.js
       // prettier-ignore
       function isMobileDevice(){return!!(navigator.userAgent.match(/Android/i)||navigator.userAgent.match(/iPhone/i)||navigator.userAgent.match(/iPad/i)||navigator.userAgent.match(/iPod/i))}
-
-      // getAndroidVersion.min.js
-      function getAndroidVersion() {
-        var r = navigator.userAgent.toLowerCase().match(/android\s([0-9\.]*)/i)
-        return r ? r[1] : void 0
-      }
-
-      // NOTE: ADJUST ORIGINAL IMAGES TO TONE: 215, SATURATION: 60, LUMINOSITY: -7 TO MATCH THE CURRENT PALETTE
 
       var STRING_APP_NAME = "Pixel Gym"
       var STRING_APP_WEB_URL = "https://www.pixelgym.com"
@@ -136,14 +130,6 @@
           webcam_error2: "NOT AVAILABLE",
           webcam_denied1: "Allow it in your browser",
           webcam_denied2: "and try again.",
-          old_device1: "IT IS NOT POSSIBLE",
-          old_device2: "TO RUN THIS GAME",
-          old_device3: "You are currently using",
-          old_device4: "a Web browser that",
-          old_device5: "is not fast enough",
-          old_device6: "to perform or execute",
-          old_device7: "motion detection",
-          old_device8: "algorithms in real time.",
           disclaimer1: "WARNING",
           disclaimer2: "HEALTH AND SAFETY",
           disclaimer3: "This game requires",
@@ -185,14 +171,6 @@
           webcam_error2: "NO DISPONIBLE",
           webcam_denied1: "Habil\xEDtala en el navegador",
           webcam_denied2: "e int\xE9ntalo de nuevo.",
-          old_device1: "NO ES POSIBLE",
-          old_device2: "CARGAR EL JUEGO",
-          old_device3: "Est\xE1s utilizando",
-          old_device4: "un navegador Web que",
-          old_device5: "no es lo suficientemente",
-          old_device6: "r\xE1pido para realizar",
-          old_device7: "detecci\xF3n de movimiento",
-          old_device8: "en tiempo real.",
           disclaimer1: "ADVERTENCIA DE",
           disclaimer2: "SALUD Y SEGURIDAD",
           disclaimer3: "Este juego requiere",
@@ -1008,139 +986,14 @@
               .onComplete.add(function () {
                 // WAITING 750 MS
                 game.time.events.add(750, function () {
-                  // CHECKING IF THE CURRENT DEVICE IS OLDER THAN ANDROID 8
-                  if (
-                    isMobileDevice() == true &&
-                    parseInt(getAndroidVersion(), 10) < 8
-                  ) {
-                    // LOADING THE OLD DEVICE MESSAGE SCREEN
-                    game.state.start(
-                      "PixelGym.OldDevice",
-                      Phaser.Plugin.StateTransition.Out.SlideLeft
-                    )
-                  } else {
-                    // LOADING THE DISCLAIMER
-                    game.state.start(
-                      "PixelGym.Disclaimer",
-                      Phaser.Plugin.StateTransition.Out.SlideLeft
-                    )
-                  }
+                  // LOADING THE DISCLAIMER
+                  game.state.start(
+                    "PixelGym.Disclaimer",
+                    Phaser.Plugin.StateTransition.Out.SlideLeft
+                  )
                 })
               })
           })
-        },
-      }
-
-      PixelGym.OldDevice = function () {}
-
-      PixelGym.OldDevice.prototype = {
-        init: function () {
-          this.line1 = null
-          this.line2 = null
-          this.line3 = null
-          this.line4 = null
-          this.line5 = null
-          this.line6 = null
-          this.line7 = null
-          this.line8 = null
-          this.line9 = null
-          this.line10 = null
-          this.marginY = 90
-        },
-
-        create: function () {
-          // SETTING THE BACKGROUND COLOR
-          this.stage.backgroundColor = "#000000"
-
-          // ADDING THE OLD DEVICE LINE 1
-          this.line1 = game.add.bitmapText(
-            0,
-            this.marginY + 20,
-            "ArialBlackWhite",
-            t("old_device1"),
-            20
-          )
-          this.line1.height = 25
-          this.line1.tint = 0xff0000
-          this.line1.position.x = game.width / 2 - this.line1.width / 2
-
-          // ADDING THE OLD DEVICE LINE 2
-          this.line2 = game.add.bitmapText(
-            0,
-            this.marginY + 50,
-            "ArialBlackWhite",
-            t("old_device2"),
-            20
-          )
-          this.line2.height = 25
-          this.line2.tint = 0xff0000
-          this.line2.position.x = game.width / 2 - this.line2.width / 2
-
-          // ADDING THE OLD DEVICE LINE 3
-          this.line3 = game.add.bitmapText(
-            0,
-            this.marginY + 140,
-            "ArialBlackWhite",
-            t("old_device3"),
-            20
-          )
-          this.line3.height = 25
-          this.line3.position.x = game.width / 2 - this.line3.width / 2
-
-          // ADDING THE OLD DEVICE LINE 4
-          this.line4 = game.add.bitmapText(
-            0,
-            this.marginY + 170,
-            "ArialBlackWhite",
-            t("old_device4"),
-            20
-          )
-          this.line4.height = 25
-          this.line4.position.x = game.width / 2 - this.line4.width / 2
-
-          // ADDING THE OLD DEVICE LINE 5
-          this.line5 = game.add.bitmapText(
-            0,
-            this.marginY + 200,
-            "ArialBlackWhite",
-            t("old_device5"),
-            20
-          )
-          this.line5.height = 25
-          this.line5.position.x = game.width / 2 - this.line5.width / 2
-
-          // ADDING THE OLD DEVICE LINE 6
-          this.line6 = game.add.bitmapText(
-            0,
-            this.marginY + 230,
-            "ArialBlackWhite",
-            t("old_device6"),
-            20
-          )
-          this.line6.height = 25
-          this.line6.position.x = game.width / 2 - this.line6.width / 2
-
-          // ADDING THE OLD DEVICE LINE 7
-          this.line7 = game.add.bitmapText(
-            0,
-            this.marginY + 260,
-            "ArialBlackWhite",
-            t("old_device7"),
-            20
-          )
-          this.line7.height = 25
-          this.line7.position.x = game.width / 2 - this.line7.width / 2
-
-          // ADDING THE OLD DEVICE LINE 8
-          this.line8 = game.add.bitmapText(
-            0,
-            this.marginY + 290,
-            "ArialBlackWhite",
-            t("old_device8"),
-            20
-          )
-          this.line8.height = 25
-          this.line8.position.x = game.width / 2 - this.line8.width / 2
         },
       }
 
@@ -3544,7 +3397,6 @@
         // CREATING THE STATES
         game.state.add("PixelGym.Preloader", PixelGym.Preloader)
         game.state.add("PixelGym.Splash", PixelGym.Splash)
-        game.state.add("PixelGym.OldDevice", PixelGym.OldDevice)
         game.state.add("PixelGym.Disclaimer", PixelGym.Disclaimer)
         game.state.add("PixelGym.Menu", PixelGym.Menu)
         game.state.add("PixelGym.Difficulty", PixelGym.Difficulty)
