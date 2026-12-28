@@ -1952,8 +1952,8 @@
             462
           )
 
-          // CENTERING THE TEXT BELOW ITS BAR
-          text.position.x = 68 + index * 7 + 2.5 - text.width / 2
+          // PLACING THE TEXT BELOW ITS BAR WITHOUT EXCEEDING THE CHART SIDES
+          text.position.x = 68 + ((208 - text.width) * index) / 29
         },
 
         getChartDate: function (index) {
