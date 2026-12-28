@@ -269,7 +269,7 @@
           }
         })
 
-        // CREATING A NEW OBJECT URL TO USE AS THE VIDEO'S SOURCE
+        // SETTING THE WEBCAM STREAM AS THE VIDEO'S SOURCE
         video.srcObject = stream
 
         // PLAYING THE WEBCAM STREAM
@@ -1407,7 +1407,7 @@
           this.menuMainSubtitle2Shadow.position.x =
             game.width / 2 - this.menuMainSubtitle2Shadow.width / 2 + 1
 
-          // ADDING THE SUBTITLE 1 TEXT
+          // ADDING THE SUBTITLE 2 TEXT
           this.menuMainSubtitle2 = game.add.bitmapText(
             0,
             330,
@@ -2021,7 +2021,7 @@
           this.backButton = game.add.button(5, 510, "imageButton")
           this.backButton.onInputUp.add(this.goBack, this)
 
-          // ADDING THE RESTART GAME BUTTON ICON
+          // ADDING THE BACK BUTTON ICON
           this.backButtonIcon = game.add.sprite(
             0,
             this.backButton.position.y + 19,
@@ -2047,7 +2047,7 @@
             })
           }
 
-          // CHECKING IF THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
+          // CHECKING IF THERE WAS AN ERROR WITH THE WEBCAM
           if (webcamError == true) {
             // SHOWING THE WEBCAM ERROR
             showWebcamError(this)
@@ -2247,7 +2247,7 @@
           this.backButton.scale.y = 0.5
           this.backButton.onInputUp.add(this.goBack, this)
 
-          // ADDING THE RESTART GAME BUTTON ICON
+          // ADDING THE BACK BUTTON ICON
           this.backButtonIcon = game.add.sprite(
             this.backButton.position.x + 12,
             this.backButton.position.y + 10,
@@ -2501,7 +2501,7 @@
         },
 
         update: function () {
-          // CHECKING IF THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
+          // CHECKING IF THERE WAS AN ERROR WITH THE WEBCAM
           if (webcamError == true) {
             // SHOWING THE WEBCAM ERROR
             showWebcamError(this)
@@ -2687,13 +2687,13 @@
               this.audioPlayer.destroy()
             }
 
-            // ADDING THE HIT SOUND
+            // ADDING THE LOSE HEART SOUND
             this.audioPlayer = this.add.audio("soundMiss")
 
-            // SETTING THE HIT SOUND VOLUME
+            // SETTING THE LOSE HEART SOUND VOLUME
             this.audioPlayer.volume = 1.25
 
-            // PLAYING THE HIT SOUND
+            // PLAYING THE LOSE HEART SOUND
             this.audioPlayer.play()
           }
         },
