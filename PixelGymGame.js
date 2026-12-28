@@ -35,6 +35,8 @@ var STRING_HOWTOPLAY_LINE3 = "";
 var STRING_CONNECTING = "";
 var STRING_WEBCAMERROR1 = "";
 var STRING_WEBCAMERROR2 = "";
+var STRING_WEBCAMDENIED1 = "";
+var STRING_WEBCAMDENIED2 = "";
 var STRING_OLDDEVICE1 = "";
 var STRING_OLDDEVICE2 = "";
 var STRING_OLDDEVICE3 = "";
@@ -93,9 +95,11 @@ if (userLanguage.substring(0,2)=="es")
 	STRING_CONNECTING = "CONECTANDO...";
 	STRING_WEBCAMERROR1 = "CAMARA";
 	STRING_WEBCAMERROR2 = "NO DISPONIBLE";
+	STRING_WEBCAMDENIED1 = "Habil" + String.fromCharCode(237) + "tala en el navegador";
+	STRING_WEBCAMDENIED2 = "e int" + String.fromCharCode(233) + "ntalo de nuevo.";
 	STRING_OLDDEVICE1 = "NO ES POSIBLE";
 	STRING_OLDDEVICE2 = "CARGAR EL JUEGO";
-	STRING_OLDDEVICE3 = "Usted est" + String.fromCharCode(225) + " utilizando";
+	STRING_OLDDEVICE3 = "Est" + String.fromCharCode(225) + "s utilizando";
 	STRING_OLDDEVICE4 = "un navegador Web que";
 	STRING_OLDDEVICE5 = "no es lo suficientemente";
 	STRING_OLDDEVICE6 = "r" + String.fromCharCode(225) + "pido para realizar";
@@ -111,8 +115,8 @@ if (userLanguage.substring(0,2)=="es")
 	STRING_DISCLAIMER8 = "Se sugiere la supervisi" + String.fromCharCode(243) + "n";
 	STRING_DISCLAIMER9 = "de adultos en caso de";
 	STRING_DISCLAIMER10 = "que jueguen menores.";
-	STRING_DISCLAIMER11_DESKTOP = "Haga click para continuar";
-	STRING_DISCLAIMER11_MOBILE = "Presione para continuar";
+	STRING_DISCLAIMER11_DESKTOP = "Haz clic para continuar";
+	STRING_DISCLAIMER11_MOBILE = "Toca para continuar";
 	STRING_HIGHSCORE = "RECORD";
 	STRING_YOURSCORE = "TU PUNTAJE";
 	AUDIO_INSTRUCTOR_1 = "data:audio/mpeg;base64,//NExAASqMpIAU8YALG4F4BkCQHAixCwVYAoAOAVAmBcFRVjQ8uBoGgaBoGgaCgmAABP+E7u7u4GBgAAAACHFggCAIHPggCHiA5Hg////lHQQhj//4Pg+gIKoKaCAiio//NExAgUix6tlZgoAQChWHjoIEzANTPUIQOlLhPtN43aaktFHlCIGKFgYpHxpEQNOvrQpAQXqMDoz9/jjf///V///t/X/+/5H5fW4//+f/+hyP/+JsLrVUAXEZCZ/tCB//NExAgUOkK+X88QAGYhhBfsswLlzrJFzLTS7VWcODlbM/zYyAx6pnX7aVQSyNoFKQQ//o1lp71eFUCYjVf//pZldAjsAFYn57tJORANAs7//1wMbCyAAKA8p+pKATTu//NExAoUsvqxksDK0SxYFbkc2w+/tyHIkMRt0nz151A3Bgbiwy1YjwsuSkQz0HPlquKipG/1ohHcifpICmZ///////+eZGNr/////oixUXHBMQESHlrB9SVSfixAatBI//NExAoTwXbVvnjM1Mv+2gPRJJHiFv2JRiwKBW2ZJnqK8FhVhnHnHk/9OmD5nzRLCLn7uz2ecEmLAnz7/+1ppKcz//tt7zhkHBYY7//5YDh4ENGruabnWfUY7SUTSxRg//NExA4VivbdnHjK74gG4KpQu66OIrGS0doUdvGZB2YvVkqzzuR2CIa/mEIxr/kWkagkCqKIv0jVM32////5UY5dHbO10dDmb/////vNHOYwTMrf7FWglklRtt2NUYqx//NExAoUGvbmXnmEkmT5v/OHTG0+qj/ziO+jlgiEVd62kEPlEImU7zM5uSijjuz3daVshgrjCSOn9GZk9////+j92mrmshyn1/////+zIUgIunJqUCBYzLsSgIBnQTGN//NExAwRyWrO/IpEfBA9Q1QThplMSBNNWQMN14pwnKZCTM7wuk3c16h0zW/ZvyoJt7u/v16rtP522COZ////k0DP//mliYgKVTIzWNKrLLpGB8wGBdMJgLka5sKAVg4j//NExBcR8W8C/lmEfnf3z/mJTDPM/+kyygCsQMFsYQQ0bzyYJ53LRrdK2Oy9lehzjhyNbrf/upr7yf///F1AuWNpFJxN0bgJv4YDPFqh7FpQMFmZ7bXv1Ls7/6+9+z68//NExCIQqN7eXgvMChWil5J2yc889M9IyvpixYBPu///oSCriz///KgErIuw2oCEoAGnpGB1OXcAHJ54VAAaFKi3ru0K2/i2MWtnMWKCHrBKWBoGgKyoOCIRQ6GpIKnY//NExDISiIKlv08YAGlhr1A0AqwVOnf/S87z2Ij3//9R4GgZDVUAFJyNxuNxySQCBhAGCKjQZK8hoiSmEgRoaKfT9w5FM4E4SKY5FmpiXxJwTaJlQRRmIxR1HYE7dmcu//NExDog+nKmXY9oAjacc4w4LAegwjfZb1uA2AKAZjjJclGUl6aDJqZQDfHOS48Rlj0JT//8uGh8cA8B5rL4/////ku5IGhfHIXDQ+PQ0R//8+BHS7w+ggqqqggkolpA//NExAkUgx7JlY8oAIEBqJbYUaroZD8vbZr31rTNvrRd3VHRUNIHCOokgLwoOk7RM7s0eSQ5m1Ttop1VtWS+nf+//0Zl02/otrKV/1p/q//9Son/9hUAFHmZYTgj5gjJ//NExAoSMTbHC89AABnRoIbLMqFlhcc4P5ZmxCZ/BUqutyTvgd/X9/JlypnAdBOPlSK2e/f8ZXtWpBzW9Tv//nJilWFhwf//+u8kNiS59WVoI0f4GmcXkO0QAmB47KS1//NExBQUEu7WTnqE0kdwEuyVP8UeJAEBqoW1L9+ZqT6l2kAEh6qe2V8r7th2oEb9eCKTf////+/9Ol4N6T1t20f//+3TIFWrheoBB3qqZUgD8P+fNP1IE4P5vkTs+VGE//NExBYUiv7fFHrE0N60OctdQGA+ulBvpx6F+hPps6VW4BIKWbDLOPnFcbRsit+3Ns3////ftqjoyscitdHsa1v/////oZEYStWEIsmahjQhygcJg+/wqBylI3gek8Ww//NExBYSQN7vFlvQaEkPKrAgflwtGLiNUnm6GHaCh3vXJ5suQdwPCaAoZYCZi9pt/rN//+45Z3Pe5f//7R5BDc07c2yrDbw9jQ4/lACuoQckiPJGAnurl/JS6gOJ6VfU//NExCARwNL+VkvGTrRpGu//YmJIQ4aAoTERMaATZHSx3UhH/+utpJ556rJv//+GlBshlakkrkBtNUYyZjK1SBLWE+P1ZgHgzQKsS4cM0ELZSI7b5/CQ0FqNkvIZGOl4//NExCwSIPLuNmPGKk1mEPFAI9GpZ9VN3/qonVyxcOjhqEf//ZHDmVFVpBqQH3HRMlM+L4AYt4qLaxrexm3QoZrSKkcP57LkbKoCVl9uNLGq/+VvvTpUrGMHR/0///9Z//NExDYSCvbhlmDEnmjrVtP3qVdbf/////R3cCGGtyoAly9Etf8gP1JkGXBZCc0AQ+QhG1/RpXhDSTmffNCsyqjlTiUHYx6sCdU//5v+hlEjl9Wb//9XlVWqb/6zKJMR//NExEASYkK6PnpESA0Lp//0qHnA0RocoBdN4HxxmLoFIX7YU3zD56OQyMMyCmlDZiVEdImn6sqkUjF4bUaN5wSCMR0//6f6qwNt///T9d57f/sqTCEGmWf/8ooFyIJ1//NExEkSGkac/MDEfA2pKjdIdMNIIQYyFwDf0kM0aap0ZY77FqeQzm+OKDCjdWdzGdVKyOhzif/Vq6Zm6dAglb/T//9WWV+qf73n2Ku3/////5REg5UAqSXRy62SASjh//NExFMSEvKc/HmEUxCVTmTTUSOES5xTJexhLydST4+UrBWbrRlMQXes6ov/X/Rf0VTCnN///2/0/6VYtoYxSsW3/////o4ZRYoJxUBSzADuASggz9dLRfSWsr6eqiZD//NExF0SMvq6XjmEO1VdmP//VQwEal6qalQEuMq7Mx0v/9S1Uv/+qqlQpgqMDpU8Gk876zqh410j///+GgZJQ6rBgowAQIKGBgg4QWBQqKioo3//xEEhYSA4KirP//6x//NExGcR2W5gPHgGYFFWLFhYWFhcVFRUV///WK6hYWFhYVFRUVpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//NExHIN4CVktBCEAKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
@@ -132,11 +136,13 @@ if (userLanguage.substring(0,2)=="es")
 	STRING_HARD = "HARD";
 	STRING_HOWTOPLAY = "HOW TO PLAY";
 	STRING_HOWTOPLAY_LINE1 = "In a bright room, stand";
-	STRING_HOWTOPLAY_LINE2 = "in front the camera";
-	STRING_HOWTOPLAY_LINE3 = "and punch the ballons.";
+	STRING_HOWTOPLAY_LINE2 = "in front of the camera";
+	STRING_HOWTOPLAY_LINE3 = "and punch the balloons.";
 	STRING_CONNECTING = "CONNECTING...";
 	STRING_WEBCAMERROR1 = "CAMERA";
 	STRING_WEBCAMERROR2 = "NOT AVAILABLE";
+	STRING_WEBCAMDENIED1 = "Allow it in your browser";
+	STRING_WEBCAMDENIED2 = "and try again.";
 	STRING_OLDDEVICE1 = "IT IS NOT POSSIBLE";
 	STRING_OLDDEVICE2 = "TO RUN THIS GAME";
 	STRING_OLDDEVICE3 = "You are currently using";
@@ -150,11 +156,11 @@ if (userLanguage.substring(0,2)=="es")
 	STRING_DISCLAIMER3 = "This game requires";
 	STRING_DISCLAIMER4 = "physical activity.";
 	STRING_DISCLAIMER5 = "Playing is not recommended";
-	STRING_DISCLAIMER6 = "in case you have a medical";
+	STRING_DISCLAIMER6 = "if you have a medical";
 	STRING_DISCLAIMER7 = "condition or similar.";
 	STRING_DISCLAIMER8 = "Adult supervision is";
-	STRING_DISCLAIMER9 = "suggested in case";
-	STRING_DISCLAIMER10 = "of let minors play.";
+	STRING_DISCLAIMER9 = "recommended when";
+	STRING_DISCLAIMER10 = "minors are playing.";
 	STRING_DISCLAIMER11_DESKTOP = "Click to continue";
 	STRING_DISCLAIMER11_MOBILE = "Tap to continue";
 	STRING_HIGHSCORE = "BEST SCORE";
@@ -165,10 +171,7 @@ if (userLanguage.substring(0,2)=="es")
 	AUDIO_INSTRUCTOR_GAME_OVER = "data:audio/mpeg;base64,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";
 	}
 
-var corner1Hit = false;
-var corner2Hit = false;
-var corner3Hit = false;
-var corner4Hit = false;
+var cornersLocked = [false, false, false, false];
 
 var video = document.getElementById("videoWebcam");
 var canvasSnapshot = document.getElementById("canvasSnapshot");
@@ -176,16 +179,17 @@ var canvasDiff = document.getElementById("canvasDiff");
 var contextSnapshot = canvasSnapshot.getContext("2d");
 var contextDiff = canvasDiff.getContext("2d");
 
-var finalImageWidth = 120;
-var finalImageHeight = 90;
-var finalCornerWidth = Math.floor(finalImageWidth * 0.20);
+var finalImageWidth = 60;
+var finalImageHeight = 45;
+var finalCornerWidth = Math.floor(finalImageWidth * 0.27);
 var finalCornerHeight = Math.floor(finalImageHeight * 0.20);
-var flashIndicator = Math.floor((finalImageWidth * finalImageHeight) * 0.15);
+var flashIndicator = Math.floor((finalImageWidth * finalImageHeight) * 0.30);
 
 var localStream = null;
 var imgData = null;
 var imgDataPrev = [];
 var version = 0;
+var emptyFrames = 0;
 var alpha = 0.5;
 
 var GAME_SOUND_ENABLED = true;
@@ -193,6 +197,8 @@ var GAME_SOUND_ENABLED = true;
 var debugMode = false;
 var howToPlayMode = false;
 var webcamError = false;
+var webcamDenied = false;
+var webcamRequestId = 0;
 var webcamReadyToDetect = false;
 var webcamReadyToDetectTimeout = null;
 
@@ -200,6 +206,23 @@ function success(stream)
 	{
 	// SETTING THE WEBCAM STREAM REFERENCE
 	localStream = stream;
+
+	// CHECKING IF THE WEBCAM IS DISCONNECTED OR IF THE PERMISSION IS REMOVED WHILE PLAYING
+	stream.getTracks().forEach(function(track)
+		{
+		track.onended = function()
+			{
+			// CHECKING IF THE STREAM IS STILL BEING USED
+			if (localStream==stream)
+				{
+				// STOPPING THE WEBCAM
+				stopWebcam();
+
+				// SETTING THAT THERE WAS AN ERROR WITH THE WEBCAM
+				webcamError = true;
+				}
+			};
+		});
 
 	// CREATING A NEW OBJECT URL TO USE AS THE VIDEO'S SOURCE
 	video.srcObject = stream;
@@ -255,6 +278,13 @@ function snapshot()
 				version = 0;
 				}
 
+			// CHECKING IF THERE IS NO PREVIOUS IMAGE TO COMPARE WITH
+			if (imgDataPrev[version]==null)
+				{
+				// NOT GOING ANY FURTHER BECAUSE THIS IS THE FIRST IMAGE
+				return;
+				}
+
 			// GETTING THE SNAPSHOT IMAGE SIZE
 			var length = imgData.data.length;
 
@@ -270,7 +300,7 @@ function snapshot()
 				// CONVERTING THE DIFFERENCES BETWEEN THE CURRENT IMAGE AND THE PREVIOUS ONE TO GRAYSCALE
 				var av = (imgData.data[x] + imgData.data[x + 1] + imgData.data[x + 2]) / 3;
 				var av2 = (imgDataPrev[version].data[x] + imgDataPrev[version].data[x + 1] + imgDataPrev[version].data[x + 2]) / 3;
-				var blended = alpha * -av + ((1-alpha) * av2);
+				var blended = Math.abs(alpha * -av + ((1-alpha) * av2));
 
 				// CHECKING IF THE THERE WAS A PIXEL COLOR MOVEMENT (LIGHT GRAY OR GRAY)
 				if (blended > 5)
@@ -295,13 +325,27 @@ function snapshot()
 			// DRAWING THE DIFFERENCES
 			contextDiff.putImageData(imgData, 0, 0);
 
+			// COUNTING THE CONSECUTIVE IMAGES WITHOUT DIFFERENCES. THE SCREEN IS FASTER THAN
+			// THE WEBCAM, SO THE SAME IMAGE CAN BE COMPARED WITH ITSELF, RESULTING IN A BLACK FRAME.
+			emptyFrames = flashCounter==0 ? emptyFrames + 1 : 0;
+
+			// PREVENTING THE DEBUG FRAME FROM FLICKERING BECAUSE OF THOSE BLACK FRAMES
+			var showDebugFrame = emptyFrames==0 || emptyFrames>5;
+
 			try
 				{
 				// CHECKING IF THE GAME IS RUNNING IN HOW TO PLAY MODE
 				if (howToPlayMode==true)
 					{
-					// SHOWING THE DEBUG FRAME
-					game.state.states["PixelGym.HowToPlay"].webcamData.context.drawImage(canvasDiff,0,0);
+					// CHECKING IF THE DEBUG FRAME MUST BE SHOWN
+					if (showDebugFrame==true)
+						{
+						// BLENDING THE DEBUG FRAME WITH THE PREVIOUS ONES TO PREVENT WHITE AND BLACK FLASHES
+						game.state.states["PixelGym.HowToPlay"].webcamData.context.globalAlpha = 0.2;
+
+						// SHOWING THE DEBUG FRAME
+						game.state.states["PixelGym.HowToPlay"].webcamData.context.drawImage(canvasDiff,0,0);
+						}
 
 					// SETTING THAT NEW CONTENT WAS INSERTED
 					game.state.states["PixelGym.HowToPlay"].webcamData.dirty = true;
@@ -313,8 +357,12 @@ function snapshot()
 					// CHECKING IF THE GAME IS RUNNING IN DEBUG MODE
 					if (debugMode==true)
 						{
-						// SHOWING THE DEBUG FRAME
-						game.state.states["PixelGym.Game"].webcamData.context.drawImage(canvasDiff,0,0);
+						// CHECKING IF THE DEBUG FRAME MUST BE SHOWN
+						if (showDebugFrame==true)
+							{
+							// SHOWING THE DEBUG FRAME
+							game.state.states["PixelGym.Game"].webcamData.context.drawImage(canvasDiff,0,0);
+							}
 						}
 						else
 						{
@@ -345,32 +393,19 @@ function snapshot()
 				return;
 				}
 
-			// CHECKING IF THE USER HIT THE CORNER 1
-			if (checkRegionForMovement(0, 0, finalCornerWidth)==true)
+			// CHECKING EVERY CORNER (1: TOP LEFT, 2: TOP RIGHT, 3: BOTTOM LEFT, 4: BOTTOM RIGHT)
+			for (var a = 1; a <= 4; a++)
 				{
-				// IF THERE WAS A MOVEMENT, UPDATE THE CORNER BLOCK 1
-				updateCornerBlock(1);
-				}
+				// GETTING THE CORNER POSITION
+				var cornerX = a==1 || a==3 ? 0 : finalImageWidth - finalCornerWidth;
+				var cornerY = a==1 || a==2 ? 0 : finalImageHeight - finalCornerHeight;
 
-			// CHECKING IF THE USER HIT THE CORNER 2
-			if (checkRegionForMovement(finalImageWidth-finalCornerWidth, 0, finalImageWidth)==true)
-				{
-				// IF THERE WAS A MOVEMENT, UPDATE THE CORNER BLOCK 2
-				updateCornerBlock(2);
-				}
-
-			// CHECKING IF THE USER HIT THE CORNER 3
-			if (checkRegionForMovement(0, finalImageHeight - finalCornerHeight, finalCornerWidth)==true)
-				{
-				// IF THERE WAS A MOVEMENT, UPDATE THE CORNER BLOCK 3
-				updateCornerBlock(3);
-				}
-
-			// CHECKING IF THE USER HIT THE CORNER 4
-			if (checkRegionForMovement(finalImageWidth-finalCornerWidth, finalImageHeight - finalCornerHeight, finalCornerWidth)==true)
-				{
-				// IF THERE WAS A MOVEMENT, UPDATE THE CORNER BLOCK 4
-				updateCornerBlock(4);
+				// CHECKING IF THE USER HIT THE CORNER
+				if (checkRegionForMovement(cornerX, cornerY)==true)
+					{
+					// IF THERE WAS A MOVEMENT, UPDATE THE CORNER BLOCK
+					updateCornerBlock(a);
+					}
 				}
 			}
 		}
@@ -379,10 +414,10 @@ function snapshot()
 		}
 	}
 
-function checkRegionForMovement(x1,y1,x2)
+function checkRegionForMovement(x1,y1)
 	{
 	// GETTING THE REGION DATA
-	var regionData = contextDiff.getImageData(x1, y1, x2, finalCornerHeight);
+	var regionData = contextDiff.getImageData(x1, y1, finalCornerWidth, finalCornerHeight);
 
 	// PIXEL COUNTER
 	var pixelsChanged = 0;
@@ -420,10 +455,7 @@ function checkRegionForMovement(x1,y1,x2)
 function updateCornerBlock(a)
 	{
 	// CHECKING IF THE SELECTED CORNER WASN'T ALREADY HIT
-	if (a==1 && corner1Hit==true){return}
-	if (a==2 && corner2Hit==true){return}
-	if (a==3 && corner3Hit==true){return}
-	if (a==4 && corner4Hit==true){return}
+	if (cornersLocked[a - 1]==true){return}
 
 	try
 		{
@@ -443,26 +475,34 @@ function updateCornerBlock(a)
 		{
 		}
 
+	// THE GAME ALREADY PREVENTS HITTING A BALLOON TWICE, SO THE FOLLOWING LOCK IS ONLY
+	// REQUIRED FOR THE HOW TO PLAY MODE, WHERE THE BALLOONS ARE ALWAYS VISIBLE.
+	if (howToPlayMode==false){return}
+
 	// SETTING THAT THE CORNER WAS HIT
-	if (a==1){corner1Hit=true}
-	if (a==2){corner2Hit=true}
-	if (a==3){corner3Hit=true}
-	if (a==4){corner4Hit=true}
+	cornersLocked[a - 1] = true;
 
 	// WAITING 1000 MS
 	setTimeout(function()
 		{
 		// SETTING THAT THE CORNER WAS NOT HIT
-		if (a==1){corner1Hit=false}
-		if (a==2){corner2Hit=false}
-		if (a==3){corner3Hit=false}
-		if (a==4){corner4Hit=false}
+		cornersLocked[a - 1] = false;
 		},1000);
 	}
 
 function getValueFromURL(name)
 	{
-	var url = parent.location.href;
+	var url = window.location.href;
+
+	try
+		{
+		// GETTING THE PARENT URL (NOT AVAILABLE IF THE GAME IS EMBEDDED IN ANOTHER DOMAIN)
+		url = parent.location.href;
+		}
+		catch(err)
+		{
+		}
+
 	name = name.replace(/[\[]/,"\\\[").replace(/[\]]/,"\\\]");
 	var regexS = "[\\?&]"+name+"=([^&#]*)";
 	var regex = new RegExp( regexS );
@@ -472,6 +512,16 @@ function getValueFromURL(name)
 
 function requestWebcam()
 	{
+	// STOPPING ANY PREVIOUS WEBCAM STREAM OR REQUEST
+	stopWebcam();
+
+	// CLEARING ANY PREVIOUS WEBCAM ERROR
+	webcamError = false;
+	webcamDenied = false;
+
+	// GETTING THE CURRENT REQUEST ID TO KNOW LATER IF THE REQUEST IS STILL REQUIRED
+	var requestId = webcamRequestId;
+
 	try
 		{
 		// CHECKING IF THERE ARE MEDIADEVICES
@@ -481,7 +531,31 @@ function requestWebcam()
 			if (navigator.mediaDevices.getUserMedia)
 				{
 				// GETTING THE WEBCAM STREAMING
-				navigator.mediaDevices.getUserMedia({video:{width:240,height:180},audio:false}).then(function(stream){success(stream)}).catch(function(err2){webcamError=true;console.log(err2);});
+				navigator.mediaDevices.getUserMedia({video:{width:240,height:180},audio:false}).then(function(stream)
+					{
+					// CHECKING IF THE USER LEFT BEFORE THE WEBCAM WAS READY
+					if (requestId!=webcamRequestId)
+						{
+						// STOPPING THE STREAM BECAUSE IT IS NO LONGER REQUIRED
+						stream.getTracks().forEach(function(track){track.stop()});
+						return;
+						}
+
+					success(stream);
+					}).catch(function(err2)
+					{
+					console.log(err2);
+
+					// CHECKING IF THE REQUEST IS STILL REQUIRED
+					if (requestId==webcamRequestId)
+						{
+						// SETTING THAT THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
+						webcamError = true;
+
+						// CHECKING IF THE ERROR WAS BECAUSE THE PERMISSION WAS DENIED
+						webcamDenied = err2.name=="NotAllowedError";
+						}
+					});
 				}
 				else
 				{
@@ -507,6 +581,13 @@ function requestWebcam()
 
 function stopWebcam()
 	{
+	// CANCELLING ANY PENDING WEBCAM REQUEST
+	webcamRequestId = webcamRequestId + 1;
+
+	// CLEARING THE PREVIOUS IMAGES, SO THE NEXT GAME WAITS FOR THE WEBCAM
+	imgData = null;
+	imgDataPrev = [];
+
 	try
 		{
 		// CHECKING IF THERE IS A WEBCAM READY FOR DETECTION TIMEOUT
@@ -538,6 +619,22 @@ function stopWebcam()
 		}
 	}
 
+function resumeAudio()
+	{
+	try
+		{
+		// CHECKING IF THE AUDIO CONTEXT IS NOT RUNNING
+		if (game.sound.context && game.sound.context.state!="running")
+			{
+			// RESUMING THE AUDIO CONTEXT
+			game.sound.context.resume().catch(function(err){});
+			}
+		}
+		catch(err)
+		{
+		}
+	}
+
 window.addEventListener("load", function()
 	{
 	// GETTING THE DEBUG VALUE FROM THE URL
@@ -557,6 +654,77 @@ window.addEventListener("load", function()
 	// REQUESTING A CALLBACK AFTER REPAINT
 	window.requestAnimationFrame(snapshot);
 	});
+
+function createCorner(x, y)
+	{
+	var corner = {};
+
+	// SETTING THAT THE CORNER WAS NOT HIT
+	corner.hit = false;
+
+	// CREATING THE CORNER BITMAP DATA
+	corner.data = game.make.bitmapData(100, 100);
+
+	// ADDING THE CORNER BITMAP DATA AS A SPRITE
+	corner.sprite = corner.data.addToWorld();
+	corner.sprite.position.x = x;
+	corner.sprite.position.y = y;
+	corner.sprite.alpha = 0;
+
+	// CREATING THE CORNER INNER AND OUTER CIRCLES
+	corner.innerCircle = new Phaser.Circle(45, 45, 15);
+	corner.outerCircle = new Phaser.Circle(45, 45, 75);
+
+	// CREATING AN ANIMATION FOR THE CORNER
+	game.add.tween(corner.innerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
+
+	return corner;
+	}
+
+function drawCorner(corner)
+	{
+	// SETTING A GREEN GRADIENT IF THE CORNER HAS A HIT, OTHERWISE A RED ONE
+	var gradient = corner.data.context.createRadialGradient(corner.innerCircle.x, corner.innerCircle.y, corner.innerCircle.radius, corner.outerCircle.x, corner.outerCircle.y, corner.outerCircle.radius);
+	gradient.addColorStop(0, corner.hit==true ? "#00E500" : "#B70000");
+	gradient.addColorStop(1, corner.hit==true ? "#006600" : "#3D0000");
+
+	// CLEARING THE PREVIOUS GRADIENT
+	corner.data.cls();
+
+	// DRAWING A CIRCLE WITH THE GRADIENT
+	corner.data.circle(corner.outerCircle.x, corner.outerCircle.y, corner.outerCircle.radius, gradient);
+	}
+
+function hitCorner(corner)
+	{
+	// CHECKING IF THE CORNER DOESN'T EXIST, IF IT WAS ALREADY HIT OR IF IT IS NOT VISIBLE ENOUGH
+	if (corner==null || corner.hit==true || corner.sprite.alpha<0.5){return false}
+
+	// SETTING THAT THE CORNER WAS HIT
+	corner.hit = true;
+
+	// WAITING 200 MS
+	game.time.events.add(200, function()
+		{
+		// SETTING THAT THE CORNER WAS NOT HIT
+		corner.hit = false;
+		});
+
+	return true;
+	}
+
+function fadeCorner(corner, alphaValue)
+	{
+	// SHOWING (1) OR HIDING (0) THE CORNER
+	game.add.tween(corner.sprite).to({alpha: alphaValue}, 200, Phaser.Easing.Linear.None, true);
+	}
+
+function destroyCorner(corner)
+	{
+	// RELEASING THE CORNER BITMAP DATA
+	corner.data.baseTexture.destroy();
+	corner.data.destroy();
+	}
 
 var PixelGym = {};
 
@@ -663,6 +831,11 @@ PixelGym.Preloader.prototype = {
 
 	create: function()
 		{
+		// RESUMING THE AUDIO IF THE SYSTEM SUSPENDED IT (PHONE CALL, LOCKED SCREEN, ETC)
+		game.onResume.add(resumeAudio);
+		window.addEventListener("touchend", resumeAudio, true);
+		window.addEventListener("click", resumeAudio, true);
+
 		this.state.start("PixelGym.Splash");
 		}
 	};
@@ -721,7 +894,7 @@ PixelGym.Splash.prototype = {
 				game.time.events.add(750, function()
 					{
 					// CHECKING IF THE CURRENT DEVICE IS OLDER THAN ANDROID 8
-					if (isMobileDevice()==true && (getAndroidVersion()<8))
+					if (isMobileDevice()==true && (parseInt(getAndroidVersion(), 10)<8))
 						{
 						// LOADING THE OLD DEVICE MESSAGE SCREEN
 						game.state.start("PixelGym.OldDevice", Phaser.Plugin.StateTransition.Out.SlideLeft);
@@ -1133,20 +1306,19 @@ PixelGym.Menu.prototype = {
 		this.menuMainPrivacyPolicyButton.position.y = game.height - this.menuMainPrivacyPolicyButton.height;
 		this.menuMainPrivacyPolicyButton.inputEnabled = true;
 		this.menuMainPrivacyPolicyButton.input.useHandCursor = true;
-		this.menuMainPrivacyPolicyButton.events.onInputUp.add(function()
+		this.menuMainPrivacyPolicyButton.events.onInputUp.add(function(sprite, pointer, isOver)
 			{
+			// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+			if (isOver==false){return}
+
 			// GETTING THE GAME MODE FROM THE URL
 			var gameMode = getValueFromURL("mode");
 
-			// CHECKING IF A GAME MODE WAS SET
-			if (gameMode!=null)
+			// CHECKING IF THE GAME IS RUNNING IN THE WEB APP MODE
+			if (gameMode=="webapp")
 				{
-				// CHECKING IF THE GAME IS RUNNING IN THE WEB APP MODE
-				if (gameMode=="webapp")
-					{
-					// OPENING THE PRIVACY POLICY IN ANOTHER TAB USING THE WEB APP MODE
-					window.open("./privacy.html?mode=webapp", "_blank");
-					}
+				// OPENING THE PRIVACY POLICY IN ANOTHER TAB USING THE WEB APP MODE
+				window.open("./privacy.html?mode=webapp", "_blank");
 				}
 				else
 				{
@@ -1255,8 +1427,11 @@ PixelGym.Menu.prototype = {
 		return true;
 		},
 
-	toggleSound: function()
+	toggleSound: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// CHECKING IF THE SOUND IS ENABLED
 		if (GAME_SOUND_ENABLED==true)
 			{
@@ -1316,8 +1491,11 @@ PixelGym.Menu.prototype = {
 			}
 		},
 
-	playGame: function()
+	playGame: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// LOADING THE DIFFICULTY SELECTOR
 		game.state.start("PixelGym.Difficulty", Phaser.Plugin.StateTransition.Out.SlideLeft);
 		}
@@ -1382,7 +1560,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyEasyButton.position.x = game.width / 2 - this.menuDifficultyEasyButton.width / 2;
 		this.menuDifficultyEasyButton.inputEnabled = true;
 		this.menuDifficultyEasyButton.input.useHandCursor = true;
-		this.menuDifficultyEasyButton.events.onInputUp.add(function(){this.setDifficulty("EASY")},this);
+		this.menuDifficultyEasyButton.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("EASY")}},this);
 
 		// ADDING THE MENU EASY BUTTON TEXT
 		this.menuDifficultyEasyButtonText = game.add.bitmapText(0, this.menuDifficultyEasyButton.position.y + 20, "ArialBlackWhite", STRING_EASY, 20);
@@ -1390,7 +1568,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyEasyButtonText.position.x = game.width / 2 - this.menuDifficultyEasyButtonText.width / 2;
 		this.menuDifficultyEasyButtonText.inputEnabled = true;
 		this.menuDifficultyEasyButtonText.input.useHandCursor = true;
-		this.menuDifficultyEasyButtonText.events.onInputUp.add(function(){this.setDifficulty("EASY")},this);
+		this.menuDifficultyEasyButtonText.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("EASY")}},this);
 
 		// ADDING THE MENU NORMAL BUTTON
 		this.menuDifficultyNormalButton = game.add.sprite(0, 235, "imageDifficultyNormal");
@@ -1399,7 +1577,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyNormalButton.position.x = game.width / 2 - this.menuDifficultyNormalButton.width / 2;
 		this.menuDifficultyNormalButton.inputEnabled = true;
 		this.menuDifficultyNormalButton.input.useHandCursor = true;
-		this.menuDifficultyNormalButton.events.onInputUp.add(function(){this.setDifficulty("NORMAL")},this);
+		this.menuDifficultyNormalButton.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("NORMAL")}},this);
 
 		// ADDING THE MENU NORMAL BUTTON TEXT
 		this.menuDifficultyNormalButtonText = game.add.bitmapText(0, this.menuDifficultyNormalButton.position.y + 20, "ArialBlackWhite", STRING_NORMAL, 20);
@@ -1407,7 +1585,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyNormalButtonText.position.x = game.width / 2 - this.menuDifficultyNormalButtonText.width / 2;
 		this.menuDifficultyNormalButtonText.inputEnabled = true;
 		this.menuDifficultyNormalButtonText.input.useHandCursor = true;
-		this.menuDifficultyNormalButtonText.events.onInputUp.add(function(){this.setDifficulty("NORMAL")},this);
+		this.menuDifficultyNormalButtonText.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("NORMAL")}},this);
 
 		// ADDING THE MENU HARD BUTTON
 		this.menuDifficultyHardButton = game.add.sprite(0, 320, "imageDifficultyHard");
@@ -1416,7 +1594,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyHardButton.position.x = game.width / 2 - this.menuDifficultyHardButton.width / 2;
 		this.menuDifficultyHardButton.inputEnabled = true;
 		this.menuDifficultyHardButton.input.useHandCursor = true;
-		this.menuDifficultyHardButton.events.onInputUp.add(function(){this.setDifficulty("HARD")},this);
+		this.menuDifficultyHardButton.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("HARD")}},this);
 
 		// ADDING THE MENU HARD BUTTON TEXT
 		this.menuDifficultyHardButtonText = game.add.bitmapText(0, this.menuDifficultyHardButton.position.y + 20, "ArialBlackWhite", STRING_HARD, 20);
@@ -1424,7 +1602,7 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyHardButtonText.position.x = game.width / 2 - this.menuDifficultyHardButtonText.width / 2;
 		this.menuDifficultyHardButtonText.inputEnabled = true;
 		this.menuDifficultyHardButtonText.input.useHandCursor = true;
-		this.menuDifficultyHardButtonText.events.onInputUp.add(function(){this.setDifficulty("HARD")},this);
+		this.menuDifficultyHardButtonText.events.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){this.setDifficulty("HARD")}},this);
 
 		// ADDING THE MENU HOW TO PLAY BUTTON
 		this.menuDifficultyHowToPlayButton = game.add.sprite(0, 405, "imageDifficultyHow");
@@ -1433,8 +1611,11 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyHowToPlayButton.position.x = game.width / 2 - this.menuDifficultyHowToPlayButton.width / 2;
 		this.menuDifficultyHowToPlayButton.inputEnabled = true;
 		this.menuDifficultyHowToPlayButton.input.useHandCursor = true;
-		this.menuDifficultyHowToPlayButton.events.onInputUp.add(function()
+		this.menuDifficultyHowToPlayButton.events.onInputUp.add(function(sprite, pointer, isOver)
 			{
+			// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+			if (isOver==false){return}
+
 			// SETTING THAT THE GAME WILL BE RUNNING IN HOW TO PLAY MODE
 			howToPlayMode = true;
 
@@ -1451,8 +1632,11 @@ PixelGym.Difficulty.prototype = {
 		this.menuDifficultyHowToPlayButtonText.position.x = game.width / 2 - this.menuDifficultyHowToPlayButtonText.width / 2;
 		this.menuDifficultyHowToPlayButtonText.inputEnabled = true;
 		this.menuDifficultyHowToPlayButtonText.input.useHandCursor = true;
-		this.menuDifficultyHowToPlayButtonText.events.onInputUp.add(function()
+		this.menuDifficultyHowToPlayButtonText.events.onInputUp.add(function(sprite, pointer, isOver)
 			{
+			// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+			if (isOver==false){return}
+
 			// SETTING THAT THE GAME WILL BE RUNNING IN HOW TO PLAY MODE
 			howToPlayMode = true;
 
@@ -1474,12 +1658,12 @@ PixelGym.Difficulty.prototype = {
 
 		// ADDING THE BACK BUTTON
 		this.menuDifficultyBackButton = game.add.button(5, 510, "imageButton", null, this, 2, 1, 0);
-		this.menuDifficultyBackButton.onInputUp.add(function(){game.state.start("PixelGym.Menu", Phaser.Plugin.StateTransition.Out.SlideRight)}, this);
+		this.menuDifficultyBackButton.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){game.state.start("PixelGym.Menu", Phaser.Plugin.StateTransition.Out.SlideRight)}}, this);
 
 		// ADDING THE BACK BUTTON ICON
 		this.menuDifficultyBackButtonIcon = game.add.button(0, this.menuDifficultyBackButton.position.y + 19, "imageGoBack", null, this, 2, 1, 0);
 		this.menuDifficultyBackButtonIcon.position.x = this.menuDifficultyBackButton.position.x + this.menuDifficultyBackButton.width / 2 - this.menuDifficultyBackButtonIcon.width / 2 - 1;
-		this.menuDifficultyBackButtonIcon.onInputUp.add(function(){game.state.start("PixelGym.Menu", Phaser.Plugin.StateTransition.Out.SlideRight)}, this);
+		this.menuDifficultyBackButtonIcon.onInputUp.add(function(sprite, pointer, isOver){if (isOver==true){game.state.start("PixelGym.Menu", Phaser.Plugin.StateTransition.Out.SlideRight)}}, this);
 		},
 
 	setDifficulty: function (difficultyValue)
@@ -1527,18 +1711,7 @@ PixelGym.HowToPlay = function (game)
 	this.errorText2 = null;
 	this.webcamData = null;
 	this.webcamSprite = null;
-	this.corner1Data = null;
-	this.corner1DataSprite = null;
-	this.corner1DataGradient = null;
-	this.corner1InnerCircle = null;
-	this.corner1OuterCircle = null;
-	this.corner1Hit = null;
-	this.corner2Data = null;
-	this.corner2DataSprite = null;
-	this.corner2DataGradient = null;
-	this.corner2InnerCircle = null;
-	this.corner2OuterCircle = null;
-	this.corner2Hit = null;
+	this.corners = null;
 	this.howToPlayTitle = null;
 	this.howToPlayLine1 = null;
 	this.howToPlayLine2 = null;
@@ -1567,20 +1740,12 @@ PixelGym.HowToPlay.prototype = {
 		this.errorText1 = null;
 		this.errorText1Accent = null;
 		this.errorText2 = null;
+		this.errorText3 = null;
+		this.errorText4 = null;
 		this.webcamData = null;
 		this.webcamSprite = null;
-		this.corner1Data = null;
-		this.corner1DataSprite = null;
-		this.corner1DataGradient = null;
-		this.corner1InnerCircle = null;
-		this.corner1OuterCircle = null;
-		this.corner1Hit = false;
-		this.corner2Data = null;
-		this.corner2DataSprite = null;
-		this.corner2DataGradient = null;
-		this.corner2InnerCircle = null;
-		this.corner2OuterCircle = null;
-		this.corner2Hit = false;
+		this.corners = null;
+		this.howToPlayBackground = null;
 		this.howToPlayTitle = null;
 		this.howToPlayTitleAccent = null;
 		this.howToPlayLine1 = null;
@@ -1614,6 +1779,14 @@ PixelGym.HowToPlay.prototype = {
 		this.errorText2.position.y = game.height / 2 - this.errorText2.height / 2 + 15 - 30;
 		this.errorText2.position.x = game.width / 2 - this.errorText2.width / 2;
 		this.errorText2.visible = false;
+		this.errorText3 = game.add.bitmapText(0, this.errorText2.position.y + 45, "ArialBlackWhite", STRING_WEBCAMDENIED1, 14);
+		this.errorText3.height = 17;
+		this.errorText3.position.x = game.width / 2 - this.errorText3.width / 2;
+		this.errorText3.visible = false;
+		this.errorText4 = game.add.bitmapText(0, this.errorText2.position.y + 70, "ArialBlackWhite", STRING_WEBCAMDENIED2, 14);
+		this.errorText4.height = 17;
+		this.errorText4.position.x = game.width / 2 - this.errorText4.width / 2;
+		this.errorText4.visible = false;
 
 		// CREATING A BITMAP DATA WITH THE DEBUG STREAMING SIZE
 		this.webcamData = game.make.bitmapData(finalImageWidth, finalImageHeight);
@@ -1625,65 +1798,40 @@ PixelGym.HowToPlay.prototype = {
 		this.webcamSprite.width = game.width;
 		this.webcamSprite.height = game.height;
 
-		// CREATING THE CORNER 1 BITMAP DATA
-		this.corner1Data = game.make.bitmapData(100, 100);
+		// CREATING THE CORNERS
+		this.corners = [createCorner(0, 0), createCorner(230, 0)];
 
-		// ADDING THE CORNER 1 BITMAP DATA AS A SPRITE
-		this.corner1DataSprite = this.corner1Data.addToWorld();
-		this.corner1DataSprite.position.x = 0;
-		this.corner1DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 1 INNER AND OUTER CIRCLES
-		this.corner1InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner1OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 1
-		game.add.tween(this.corner1InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
-
-		// CREATING THE CORNER 2 BITMAP DATA
-		this.corner2Data = game.make.bitmapData(100, 100);
-
-		// ADDING THE CORNER 2 BITMAP DATA AS A SPRITE
-		this.corner2DataSprite = this.corner2Data.addToWorld();
-		this.corner2DataSprite.position.x = 230;
-		this.corner2DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 2 INNER AND OUTER CIRCLES
-		this.corner2InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner2OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 2
-		game.add.tween(this.corner2InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
+		// ADDING A DARK BACKGROUND TO MAKE THE TEXT READABLE OVER THE STREAMING VIDEO
+		this.howToPlayBackground = game.add.graphics(0, 0);
+		this.howToPlayBackground.beginFill(0x000000, 0.65);
+		this.howToPlayBackground.drawRect(0, 450, game.width, game.height - 450);
+		this.howToPlayBackground.endFill();
 
 		// ADDING THE HOW TO PLAY TITLE
 		this.howToPlayTitle = game.add.bitmapText(0, 465, "ArialBlackWhite", STRING_HOWTOPLAY, 14);
 		this.howToPlayTitle.height = 17;
 		this.howToPlayTitle.position.x = game.width / 2 - this.howToPlayTitle.width / 2 + 50;
-		this.howToPlayTitle.alpha = 0;
 
 		// ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN THE HOW TO PLAY TITLE
 		this.howToPlayTitleAccent = game.add.bitmapText(0, this.howToPlayTitle.position.y - 4, "ArialBlackWhite", "´", 14);
 		this.howToPlayTitleAccent.height = 17;
 		this.howToPlayTitleAccent.position.x = this.howToPlayTitle.position.x + 16;
-		this.howToPlayTitleAccent.alpha = 0;
+		this.howToPlayTitleAccent.visible = userLanguage.substring(0,2)=="es";
 
 		// ADDING THE HOW TO PLAY LINE 1
 		this.howToPlayLine1 = game.add.bitmapText(0, 500, "ArialBlackWhite", STRING_HOWTOPLAY_LINE1, 14);
 		this.howToPlayLine1.height = 17;
 		this.howToPlayLine1.position.x = game.width / 2 - this.howToPlayLine1.width / 2 + 50;
-		this.howToPlayLine1.alpha = 0;
 
 		// ADDING THE HOW TO PLAY LINE 2
 		this.howToPlayLine2 = game.add.bitmapText(0, 535, "ArialBlackWhite", STRING_HOWTOPLAY_LINE2, 14);
 		this.howToPlayLine2.height = 17;
 		this.howToPlayLine2.position.x = game.width / 2 - this.howToPlayLine2.width / 2 + 50;
-		this.howToPlayLine2.alpha = 0;
 
 		// ADDING THE HOW TO PLAY LINE 3
 		this.howToPlayLine3 = game.add.bitmapText(0, 570, "ArialBlackWhite", STRING_HOWTOPLAY_LINE3, 14);
 		this.howToPlayLine3.height = 17;
 		this.howToPlayLine3.position.x = game.width / 2 - this.howToPlayLine3.width / 2 + 50;
-		this.howToPlayLine3.alpha = 0;
 
 		// ADDING THE BACK BUTTON
 		this.backButton = game.add.button(5, 510, "imageButton", null, this, 2, 1, 0);
@@ -1700,30 +1848,11 @@ PixelGym.HowToPlay.prototype = {
 		// CHECKING IF ANY DATA WAS RECEIVED FROM THE WEBCAM
 		if (this.webcamData.dirty==true)
 			{
-			// SHOWING THE CORNER 1
-			this.corner1DataSprite.alpha = 1;
+			// HIDING THE CONNECTING TEXT BECAUSE THE BLENDED DEBUG FRAMES DON'T COVER IT COMPLETELY
+			this.connectingText.visible = false;
 
-			// SHOWING THE CORNER 2
-			this.corner2DataSprite.alpha = 1;
-
-			// SHOWING THE HOW TO PLAY TITLE
-			this.howToPlayTitle.alpha = 1;
-
-			// CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
-			if (userLanguage.substring(0,2)=="es")
-				{
-				// SHOWING THE SPANISH ACCENT IN THE HOW TO PLAY TITLE
-				this.howToPlayTitleAccent.alpha = 1;
-				}
-
-			// SHOWING THE HOW TO PLAY LINE 1
-			this.howToPlayLine1.alpha = 1;
-
-			// SHOWING THE HOW TO PLAY LINE 2
-			this.howToPlayLine2.alpha = 1;
-
-			// SHOWING THE HOW TO PLAY LINE 3
-			this.howToPlayLine3.alpha = 1;
+			// SHOWING THE CORNERS
+			this.corners.forEach(function(corner){corner.sprite.alpha = 1});
 			}
 
 		// CHECKING IF THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
@@ -1736,6 +1865,13 @@ PixelGym.HowToPlay.prototype = {
 			this.errorText1.visible = true;
 			this.errorText2.visible = true;
 
+			// SHOWING HOW TO SOLVE THE ERROR IF THE PERMISSION WAS DENIED
+			this.errorText3.visible = webcamDenied;
+			this.errorText4.visible = webcamDenied;
+
+			// HIDING THE LAST WEBCAM IMAGE BECAUSE IT COVERS THE ERROR TEXT
+			this.webcamSprite.visible = false;
+
 			// CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
 			if (userLanguage.substring(0,2)=="es")
 				{
@@ -1744,88 +1880,21 @@ PixelGym.HowToPlay.prototype = {
 				}
 			}
 
-		// CHECKING IF THE CORNER 1 HAS NOT A HIT
-		if (this.corner1Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 1
-			this.corner1DataGradient = this.corner1Data.context.createRadialGradient(this.corner1InnerCircle.x, this.corner1InnerCircle.y, this.corner1InnerCircle.radius, this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius);
-			this.corner1DataGradient.addColorStop(0, "#B70000");
-			this.corner1DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 1 HAS A HIT
-		else if (this.corner1Hit==true && this.corner1DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 1
-			this.corner1DataGradient = this.corner1Data.context.createRadialGradient(this.corner1InnerCircle.x, this.corner1InnerCircle.y, this.corner1InnerCircle.radius, this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius);
-			this.corner1DataGradient.addColorStop(0, "#00E500");
-			this.corner1DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 1 GRADIENT
-		this.corner1Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 1 GRADIENT
-		this.corner1Data.circle(this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius, this.corner1DataGradient);
-
-		// CHECKING IF THE CORNER 2 HAS NOT A HIT
-		if (this.corner2Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 2
-			this.corner2DataGradient = this.corner2Data.context.createRadialGradient(this.corner2InnerCircle.x, this.corner2InnerCircle.y, this.corner2InnerCircle.radius, this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius);
-			this.corner2DataGradient.addColorStop(0, "#B70000");
-			this.corner2DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 2 HAS A HIT
-		else if (this.corner2Hit==true && this.corner2DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 2
-			this.corner2DataGradient = this.corner2Data.context.createRadialGradient(this.corner2InnerCircle.x, this.corner2InnerCircle.y, this.corner2InnerCircle.radius, this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius);
-			this.corner2DataGradient.addColorStop(0, "#00E500");
-			this.corner2DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 2 GRADIENT
-		this.corner2Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 2 GRADIENT
-		this.corner2Data.circle(this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius, this.corner2DataGradient);
+		// DRAWING THE CORNERS
+		this.corners.forEach(drawCorner);
 		},
 
 	updateCornerBlock: function(a)
 		{
-		// CHECKING IF THE CORNER 1 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 1 WAS NOT HIT AND THAT THE CORNER 1 IS VISIBLE
-		if (a==1 && this.corner1Hit==false && this.corner1DataSprite.alpha==1)
-			{
-			// SETTING THAT THE CORNER 1 WAS HIT
-			this.corner1Hit = true;
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 1 WAS NOT HIT
-				game.state.states["PixelGym.HowToPlay"].corner1Hit = false;
-				});
-			}
-
-		// CHECKING IF THE CORNER 2 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 2 WAS NOT HIT AND THAT THE CORNER 2 IS VISIBLE
-		if (a==2 && this.corner2Hit==false && this.corner2DataSprite.alpha==1)
-			{
-			// SETTING THAT THE CORNER 2 WAS HIT
-			this.corner2Hit = true;
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 2 WAS NOT HIT
-				game.state.states["PixelGym.HowToPlay"].corner2Hit = false;
-				});
-			}
+		// SETTING THE CORNER AS HIT
+		hitCorner(this.corners[a - 1]);
 		},
 
-	goBack: function()
+	goBack: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// SETTING THAT THE GAME WILL NOT BE RUNNING IN HOW TO PLAY MODE
 		howToPlayMode = false;
 
@@ -1834,6 +1903,19 @@ PixelGym.HowToPlay.prototype = {
 
 		// LOADING THE DIFFICULTY SELECTOR
 		game.state.start("PixelGym.Difficulty", Phaser.Plugin.StateTransition.Out.SlideRight);
+		},
+
+	shutdown: function()
+		{
+		// RELEASING THE WEBCAM BITMAP DATA
+		this.webcamData.baseTexture.destroy();
+		this.webcamData.destroy();
+
+		// RELEASING THE CORNERS
+		this.corners.forEach(destroyCorner);
+
+		// CLEARING THE REFERENCE TO PREVENT DRAWING IN A RELEASED BITMAP DATA
+		this.webcamData = null;
 		}
 	};
 
@@ -1847,30 +1929,7 @@ PixelGym.Game = function (game)
 	this.errorText2 = null;
 	this.webcamData = null;
 	this.webcamSprite = null;
-	this.corner1Data = null;
-	this.corner1DataSprite = null;
-	this.corner1DataGradient = null;
-	this.corner1InnerCircle = null;
-	this.corner1OuterCircle = null;
-	this.corner1Hit = null;
-	this.corner2Data = null;
-	this.corner2DataSprite = null;
-	this.corner2DataGradient = null;
-	this.corner2InnerCircle = null;
-	this.corner2OuterCircle = null;
-	this.corner2Hit = null;
-	this.corner3Data = null;
-	this.corner3DataSprite = null;
-	this.corner3DataGradient = null;
-	this.corner3InnerCircle = null;
-	this.corner3OuterCircle = null;
-	this.corner3Hit = null;
-	this.corner4Data = null;
-	this.corner4DataSprite = null;
-	this.corner4DataGradient = null;
-	this.corner4InnerCircle = null;
-	this.corner4OuterCircle = null;
-	this.corner4Hit = null;
+	this.corners = null;
 	this.hitCounter = null;
 	this.backButton = null;
 	this.backButtonIcon = null;
@@ -1928,32 +1987,11 @@ PixelGym.Game.prototype = {
 		this.errorText1 = null;
 		this.errorText1Accent = null;
 		this.errorText2 = null;
+		this.errorText3 = null;
+		this.errorText4 = null;
 		this.webcamData = null;
 		this.webcamSprite = null;
-		this.corner1Data = null;
-		this.corner1DataSprite = null;
-		this.corner1DataGradient = null;
-		this.corner1InnerCircle = null;
-		this.corner1OuterCircle = null;
-		this.corner1Hit = false;
-		this.corner2Data = null;
-		this.corner2DataSprite = null;
-		this.corner2DataGradient = null;
-		this.corner2InnerCircle = null;
-		this.corner2OuterCircle = null;
-		this.corner2Hit = false;
-		this.corner3Data = null;
-		this.corner3DataSprite = null;
-		this.corner3DataGradient = null;
-		this.corner3InnerCircle = null;
-		this.corner3OuterCircle = null;
-		this.corner3Hit = false;
-		this.corner4Data = null;
-		this.corner4DataSprite = null;
-		this.corner4DataGradient = null;
-		this.corner4InnerCircle = null;
-		this.corner4OuterCircle = null;
-		this.corner4Hit = false;
+		this.corners = null;
 		this.hitCounter = 0;
 		this.backButton = null;
 		this.backButtonIcon = null;
@@ -1969,6 +2007,7 @@ PixelGym.Game.prototype = {
 		this.gameOverBackground = null;
 		this.gameOverTitle = null;
 		this.gameOverHighScoreText = null;
+		this.gameOverHighScoreTextAccent = null;
 		this.gameOverHighScoreBox = null;
 		this.gameOverHighScoreValue = null;
 		this.gameOverScoreText = null;
@@ -2021,6 +2060,14 @@ PixelGym.Game.prototype = {
 		this.errorText2.position.y = game.height / 2 - this.errorText2.height / 2 + 15 - 30 + 32;
 		this.errorText2.position.x = game.width / 2 - this.errorText2.width / 2;
 		this.errorText2.visible = false;
+		this.errorText3 = game.add.bitmapText(0, this.errorText2.position.y + 45, "ArialBlackWhite", STRING_WEBCAMDENIED1, 14);
+		this.errorText3.height = 17;
+		this.errorText3.position.x = game.width / 2 - this.errorText3.width / 2;
+		this.errorText3.visible = false;
+		this.errorText4 = game.add.bitmapText(0, this.errorText2.position.y + 70, "ArialBlackWhite", STRING_WEBCAMDENIED2, 14);
+		this.errorText4.height = 17;
+		this.errorText4.position.x = game.width / 2 - this.errorText4.width / 2;
+		this.errorText4.visible = false;
 
 		// CHECKING IF THE GAME IS RUNNING IN DEBUG MODE
 		if (debugMode==true)
@@ -2042,69 +2089,8 @@ PixelGym.Game.prototype = {
 		this.webcamSprite.width = game.width;
 		this.webcamSprite.height = game.height - 64;
 
-		// CREATING THE CORNER 1 BITMAP DATA
-		this.corner1Data = game.make.bitmapData(100, 100);
-
-		// ADDING THE CORNER 1 BITMAP DATA AS A SPRITE
-		this.corner1DataSprite = this.corner1Data.addToWorld();
-		this.corner1DataSprite.position.x = 0;
-		this.corner1DataSprite.position.y = 64;
-		this.corner1DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 1 INNER AND OUTER CIRCLES
-		this.corner1InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner1OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 1
-		game.add.tween(this.corner1InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
-
-		// CREATING THE CORNER 2 BITMAP DATA
-		this.corner2Data = game.make.bitmapData(100, 100);
-
-		// ADDING THE CORNER 2 BITMAP DATA AS A SPRITE
-		this.corner2DataSprite = this.corner2Data.addToWorld();
-		this.corner2DataSprite.position.x = 230;
-		this.corner2DataSprite.position.y = 64;
-		this.corner2DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 2 INNER AND OUTER CIRCLES
-		this.corner2InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner2OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 2
-		game.add.tween(this.corner2InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
-
-		// CREATING THE CORNER 3 BITMAP DATA
-		this.corner3Data = game.make.bitmapData(100, 100);
-
-		// ADDING THE CORNER 3 BITMAP DATA AS A SPRITE
-		this.corner3DataSprite = this.corner3Data.addToWorld();
-		this.corner3DataSprite.position.x = 0;
-		this.corner3DataSprite.position.y = game.height - 95;
-		this.corner3DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 3 INNER AND OUTER CIRCLES
-		this.corner3InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner3OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 3
-		game.add.tween(this.corner3InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
-
-		// CREATING THE CORNER 4 BITMAP DATA
-		this.corner4Data = game.make.bitmapData(100, 100);
-
-		// ADDING THE CORNER 4 BITMAP DATA AS A SPRITE
-		this.corner4DataSprite = this.corner4Data.addToWorld();
-		this.corner4DataSprite.position.x = 230;
-		this.corner4DataSprite.position.y = game.height - 95;
-		this.corner4DataSprite.alpha = 0;
-
-		// CREATING THE CORNER 4 INNER AND OUTER CIRCLES
-		this.corner4InnerCircle = new Phaser.Circle(45, 45, 15);
-		this.corner4OuterCircle = new Phaser.Circle(45, 45, 75);
-
-		// CREATING AN ANIMATION FOR THE CORNER 4
-		game.add.tween(this.corner4InnerCircle).to({x:25, y:25, radius:1}, 3000, "Sine.easeInOut", true, 0, -1, true);
+		// CREATING THE CORNERS (1: TOP LEFT, 2: TOP RIGHT, 3: BOTTOM LEFT, 4: BOTTOM RIGHT)
+		this.corners = [createCorner(0, 64), createCorner(230, 64), createCorner(0, game.height - 95), createCorner(230, game.height - 95)];
 
 		// ADDING THE BACK BUTTON
 		this.backButton = game.add.button(5, 11, "imageButton", null, this, 2, 1, 0);
@@ -2183,6 +2169,15 @@ PixelGym.Game.prototype = {
 		this.gameOverHighScoreText.tint = 0xbf462d;
 		this.gameOverBackground.addChild(this.gameOverHighScoreText);
 
+		// CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
+		if (userLanguage.substring(0,2)=="es")
+			{
+			// ADDING A SPANISH ACCENT TO THE GAME OVER HIGHSCORE LABEL
+			this.gameOverHighScoreTextAccent = game.add.bitmapText(this.gameOverHighScoreText.position.x + 25, this.gameOverHighScoreText.position.y - 6, "ArialBlackWhite", "´", 25);
+			this.gameOverHighScoreTextAccent.tint = 0xbf462d;
+			this.gameOverBackground.addChild(this.gameOverHighScoreTextAccent);
+			}
+
 		// ADDING THE GAME OVER HIGHSCORE BOX
 		this.gameOverHighScoreBox = game.add.sprite(0, 190, "imageGameOverScoreBox");
 		this.gameOverHighScoreBox.position.x = game.width / 2 - this.gameOverHighScoreBox.width / 2;
@@ -2225,8 +2220,8 @@ PixelGym.Game.prototype = {
 		this.gameOverButtonRestartIcon.onInputUp.add(this.restartGame, this);
 		this.gameOverBackground.addChild(this.gameOverButtonRestartIcon);
 
-		// CHECKING IF IT IS A MOBILE DEVICE
-		if (isMobileDevice()==true)
+		// CHECKING IF THE BROWSER CAN SHARE
+		if (navigator.share)
 			{
 			// ADDING THE SHARE GAME BUTTON
 			this.gameOverButtonShare = game.add.button(0, 380, "imageButton", null, this, 2, 1, 0);
@@ -2237,7 +2232,7 @@ PixelGym.Game.prototype = {
 			// ADDING THE SHARE GAME BUTTON ICON
 			this.gameOverButtonShareIcon = game.add.button(0, this.gameOverButtonShare.position.y + 19, "imageGameShare", null, this, 2, 1, 0);
 			this.gameOverButtonShareIcon.position.x = this.gameOverButtonShare.position.x + this.gameOverButtonShare.width / 2 - this.gameOverButtonShareIcon.width / 2 - 3;
-			this.gameOverButtonShareIcon.onInputUp.add(this.restartGame, this);
+			this.gameOverButtonShareIcon.onInputUp.add(this.shareGame, this);
 			this.gameOverBackground.addChild(this.gameOverButtonShareIcon);
 			}
 			else
@@ -2291,6 +2286,13 @@ PixelGym.Game.prototype = {
 			this.errorText1.visible = true;
 			this.errorText2.visible = true;
 
+			// SHOWING HOW TO SOLVE THE ERROR IF THE PERMISSION WAS DENIED
+			this.errorText3.visible = webcamDenied;
+			this.errorText4.visible = webcamDenied;
+
+			// HIDING THE LAST WEBCAM IMAGE BECAUSE IT COVERS THE ERROR TEXT
+			this.webcamSprite.visible = false;
+
 			// CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
 			if (userLanguage.substring(0,2)=="es")
 				{
@@ -2299,111 +2301,15 @@ PixelGym.Game.prototype = {
 				}
 			}
 
-		// CHECKING IF THE CORNER 1 HAS NOT A HIT
-		if (this.corner1Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 1
-			this.corner1DataGradient = this.corner1Data.context.createRadialGradient(this.corner1InnerCircle.x, this.corner1InnerCircle.y, this.corner1InnerCircle.radius, this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius);
-			this.corner1DataGradient.addColorStop(0, "#B70000");
-			this.corner1DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 1 HAS A HIT
-		else if (this.corner1Hit==true && this.corner1DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 1
-			this.corner1DataGradient = this.corner1Data.context.createRadialGradient(this.corner1InnerCircle.x, this.corner1InnerCircle.y, this.corner1InnerCircle.radius, this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius);
-			this.corner1DataGradient.addColorStop(0, "#00E500");
-			this.corner1DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 1 GRADIENT
-		this.corner1Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 1 GRADIENT
-		this.corner1Data.circle(this.corner1OuterCircle.x, this.corner1OuterCircle.y, this.corner1OuterCircle.radius, this.corner1DataGradient);
-
-		// CHECKING IF THE CORNER 2 HAS NOT A HIT
-		if (this.corner2Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 2
-			this.corner2DataGradient = this.corner2Data.context.createRadialGradient(this.corner2InnerCircle.x, this.corner2InnerCircle.y, this.corner2InnerCircle.radius, this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius);
-			this.corner2DataGradient.addColorStop(0, "#B70000");
-			this.corner2DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 2 HAS A HIT
-		else if (this.corner2Hit==true && this.corner2DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 2
-			this.corner2DataGradient = this.corner2Data.context.createRadialGradient(this.corner2InnerCircle.x, this.corner2InnerCircle.y, this.corner2InnerCircle.radius, this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius);
-			this.corner2DataGradient.addColorStop(0, "#00E500");
-			this.corner2DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 2 GRADIENT
-		this.corner2Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 2 GRADIENT
-		this.corner2Data.circle(this.corner2OuterCircle.x, this.corner2OuterCircle.y, this.corner2OuterCircle.radius, this.corner2DataGradient);
-
-		// CHECKING IF THE CORNER 3 HAS NOT A HIT
-		if (this.corner3Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 3
-			this.corner3DataGradient = this.corner3Data.context.createRadialGradient(this.corner3InnerCircle.x, this.corner3InnerCircle.y, this.corner3InnerCircle.radius, this.corner3OuterCircle.x, this.corner3OuterCircle.y, this.corner3OuterCircle.radius);
-			this.corner3DataGradient.addColorStop(0, "#B70000");
-			this.corner3DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 3 HAS A HIT
-		else if (this.corner3Hit==true && this.corner3DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 3
-			this.corner3DataGradient = this.corner3Data.context.createRadialGradient(this.corner3InnerCircle.x, this.corner3InnerCircle.y, this.corner3InnerCircle.radius, this.corner3OuterCircle.x, this.corner3OuterCircle.y, this.corner3OuterCircle.radius);
-			this.corner3DataGradient.addColorStop(0, "#00E500");
-			this.corner3DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 3 GRADIENT
-		this.corner3Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 3 GRADIENT
-		this.corner3Data.circle(this.corner3OuterCircle.x, this.corner3OuterCircle.y, this.corner3OuterCircle.radius, this.corner3DataGradient);
-
-		// CHECKING IF THE CORNER 4 HAS NOT A HIT
-		if (this.corner4Hit==false)
-			{
-			// SETTING A RED GRADIENT FOR THE CORNER 4
-			this.corner4DataGradient = this.corner4Data.context.createRadialGradient(this.corner4InnerCircle.x, this.corner4InnerCircle.y, this.corner4InnerCircle.radius, this.corner4OuterCircle.x, this.corner4OuterCircle.y, this.corner4OuterCircle.radius);
-			this.corner4DataGradient.addColorStop(0, "#B70000");
-			this.corner4DataGradient.addColorStop(1, "#3D0000");
-			}
-
-		// CHECKING IF THE CORNER 4 HAS A HIT
-		else if (this.corner4Hit==true && this.corner4DataSprite.alpha==1)
-			{
-			// SETTING A GREEN GRADIENT FOR THE CORNER 4
-			this.corner4DataGradient = this.corner4Data.context.createRadialGradient(this.corner4InnerCircle.x, this.corner4InnerCircle.y, this.corner4InnerCircle.radius, this.corner4OuterCircle.x, this.corner4OuterCircle.y, this.corner4OuterCircle.radius);
-			this.corner4DataGradient.addColorStop(0, "#00E500");
-			this.corner4DataGradient.addColorStop(1, "#006600");
-			}
-
-		// CLEARING THE PREVIOUS CORNER 4 GRADIENT
-		this.corner4Data.cls();
-
-		// DRAWING A CIRCLE WITH THE CORNER 4 GRADIENT
-		this.corner4Data.circle(this.corner4OuterCircle.x, this.corner4OuterCircle.y, this.corner4OuterCircle.radius, this.corner4DataGradient);
+		// DRAWING THE CORNERS
+		this.corners.forEach(drawCorner);
 		},
 
 	updateCornerBlock: function(a)
 		{
-		// CHECKING IF THE CORNER 1 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 1 WAS NOT HIT AND THAT THE CORNER 1 IS VISIBLE
-		if (a==1 && this.corner1Hit==false && this.corner1DataSprite.alpha==1)
+		// CHECKING IF THE CORNER WAS HIT
+		if (hitCorner(this.corners[a - 1])==true)
 			{
-			// SETTING THAT THE CORNER 1 WAS HIT
-			this.corner1Hit = true;
-
 			// UPDATING THE SCORE
 			this.updateScore(this.scoreValue + 5);
 
@@ -2422,120 +2328,8 @@ PixelGym.Game.prototype = {
 				this.playHitSound();
 				}
 
-			// HIDING THE CORNER 1
-			game.add.tween(this.corner1DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 1 WAS NOT HIT
-				game.state.states["PixelGym.Game"].corner1Hit = false;
-				});
-			}
-
-		// CHECKING IF THE CORNER 2 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 2 WAS NOT HIT AND THAT THE CORNER 2 IS VISIBLE
-		if (a==2 && this.corner2Hit==false && this.corner2DataSprite.alpha==1)
-			{
-			// SETTING THAT THE CORNER 2 WAS HIT
-			this.corner2Hit = true;
-
-			// UPDATING THE SCORE
-			this.updateScore(this.scoreValue + 5);
-
-			// UPDATING THE HIT COUNTER
-			this.hitCounter = this.hitCounter + 1;
-
-			// CHECKING IF THE INSTRUCTOR AUDIO MUST BE PLAYED
-			if (this.hitCounter%10==0)
-				{
-				// PLAYING THE INSTRUCTOR AUDIO
-				this.playInstructorAudio();
-				}
-				else
-				{
-				// PLAYING THE HIT SOUND
-				this.playHitSound();
-				}
-
-			// HIDING THE CORNER 2
-			game.add.tween(this.corner2DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 2 WAS NOT HIT
-				game.state.states["PixelGym.Game"].corner2Hit = false;
-				});
-			}
-
-		// CHECKING IF THE CORNER 3 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 3 WAS NOT HIT AND THAT THE CORNER 3 IS VISIBLE
-		if (a==3 && this.corner3Hit==false && this.corner3DataSprite.alpha==1)
-			{
-			// SETTING THAT THE CORNER 3 WAS HIT
-			this.corner3Hit = true;
-
-			// UPDATING THE SCORE
-			this.updateScore(this.scoreValue + 5);
-
-			// UPDATING THE HIT COUNTER
-			this.hitCounter = this.hitCounter + 1;
-
-			// CHECKING IF THE INSTRUCTOR AUDIO MUST BE PLAYED
-			if (this.hitCounter%10==0)
-				{
-				// PLAYING THE INSTRUCTOR AUDIO
-				this.playInstructorAudio();
-				}
-				else
-				{
-				// PLAYING THE HIT SOUND
-				this.playHitSound();
-				}
-
-			// HIDING THE CORNER 3
-			game.add.tween(this.corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 3 WAS NOT HIT
-				game.state.states["PixelGym.Game"].corner3Hit = false;
-				});
-			}
-
-		// CHECKING IF THE CORNER 3 WAS REQUESTED FOR AN UPDATE, THAT THE CORNER 3 WAS NOT HIT AND THAT THE CORNER 3 IS VISIBLE
-		if (a==4 && this.corner4Hit==false && this.corner4DataSprite.alpha==1)
-			{
-			// SETTING THAT THE CORNER 4 WAS HIT
-			this.corner4Hit = true;
-
-			// UPDATING THE SCORE
-			this.updateScore(this.scoreValue + 5);
-
-			// UPDATING THE HIT COUNTER
-			this.hitCounter = this.hitCounter + 1;
-
-			// CHECKING IF THE INSTRUCTOR AUDIO MUST BE PLAYED
-			if (this.hitCounter%10==0)
-				{
-				// PLAYING THE INSTRUCTOR AUDIO
-				this.playInstructorAudio();
-				}
-				else
-				{
-				// PLAYING THE HIT SOUND
-				this.playHitSound();
-				}
-
-			// HIDING THE CORNER 4
-			game.add.tween(this.corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// WAITING 200 MS
-			game.time.events.add(200, function()
-				{
-				// SETTING THAT THE CORNER 4 WAS NOT HIT
-				game.state.states["PixelGym.Game"].corner4Hit = false;
-				});
+			// HIDING THE CORNER
+			fadeCorner(this.corners[a - 1], 0);
 			}
 		},
 
@@ -2544,149 +2338,50 @@ PixelGym.Game.prototype = {
 		// CHECKING IF THE GAME IS NOT OVER
 		if (this.isGameOver==false)
 			{
-			// CHECKING IF THE CORNER 1 IS VISIBLE
-			if (this.corner1DataSprite.alpha==1 && this.corner1Hit==false)
+			this.corners.forEach(function(corner)
 				{
-				// WAITING 200 MS
-				game.time.events.add(200, function()
+				// CHECKING IF THE CORNER IS VISIBLE AND WAS NOT HIT
+				if (corner.sprite.alpha==1 && corner.hit==false)
 					{
-					// LOSING 1 HEART
-					game.state.states["PixelGym.Game"].loseHeart();
-					}, this);
-				}
+					// WAITING 200 MS
+					game.time.events.add(200, function()
+						{
+						// CHECKING IF THE CORNER WAS NOT HIT WHILE IT WAS DISAPPEARING
+						if (corner.hit==false)
+							{
+							// LOSING 1 HEART
+							this.loseHeart();
+							}
+						}, this);
+					}
 
-			// CHECKING IF THE CORNER 2 IS VISIBLE
-			if (this.corner2DataSprite.alpha==1 && this.corner2Hit==false)
-				{
-				// WAITING 200 MS
-				game.time.events.add(200, function()
-					{
-					// LOSING 1 HEART
-					game.state.states["PixelGym.Game"].loseHeart();
-					}, this);
-				}
-
-			// CHECKING IF THE CORNER 3 IS VISIBLE
-			if (this.corner3DataSprite.alpha==1 && this.corner3Hit==false)
-				{
-				// WAITING 200 MS
-				game.time.events.add(200, function()
-					{
-					// LOSING 1 HEART
-					game.state.states["PixelGym.Game"].loseHeart();
-					}, this);
-				}
-
-			// CHECKING IF THE CORNER 4 IS VISIBLE
-			if (this.corner4DataSprite.alpha==1 && this.corner4Hit==false)
-				{
-				// WAITING 200 MS
-				game.time.events.add(200, function()
-					{
-					// LOSING 1 HEART
-					game.state.states["PixelGym.Game"].loseHeart();
-					}, this);
-				}
-
-			// HIDING THE CORNER 1
-			game.add.tween(this.corner1DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// HIDING THE CORNER 2
-			game.add.tween(this.corner2DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// HIDING THE CORNER 3
-			game.add.tween(this.corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-			// HIDING THE CORNER 4
-			game.add.tween(this.corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
+				// HIDING THE CORNER
+				fadeCorner(corner, 0);
+				}, this);
 
 			// WAITING 300 MS
 			game.time.events.add(300, function()
 				{
 				// CHECKING IF THE GAME IS NOT OVER
-				if (game.state.states["PixelGym.Game"].isGameOver==false)
+				if (this.isGameOver==false)
 					{
-					// CHECKING IF THE CORNER 1 MUST BE VISIBLE
-					if (DIFFICULTY_SELECTED_ORDER[game.state.states["PixelGym.Game"].animIndex]=="1")
-						{
-						// SHOWING THE CORNER 1
-						game.add.tween(game.state.states["PixelGym.Game"].corner1DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 2
-						game.add.tween(game.state.states["PixelGym.Game"].corner2DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 3
-						game.add.tween(game.state.states["PixelGym.Game"].corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 4
-						game.add.tween(game.state.states["PixelGym.Game"].corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-						}
-
-					// CHECKING IF THE CORNER 2 MUST BE VISIBLE
-					else if (DIFFICULTY_SELECTED_ORDER[game.state.states["PixelGym.Game"].animIndex]=="2")
-						{
-						// HIDING THE CORNER 1
-						game.add.tween(game.state.states["PixelGym.Game"].corner1DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// SHOWING THE CORNER 2
-						game.add.tween(game.state.states["PixelGym.Game"].corner2DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 3
-						game.add.tween(game.state.states["PixelGym.Game"].corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 4
-						game.add.tween(game.state.states["PixelGym.Game"].corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-						}
+					// GETTING THE CORNER THAT MUST BE VISIBLE
+					var cornerNumber = DIFFICULTY_SELECTED_ORDER[this.animIndex];
 
 					// CHECKING IF THE CORNERS 1 AND 2 MUST BE VISIBLE
-					else if (DIFFICULTY_SELECTED_ORDER[game.state.states["PixelGym.Game"].animIndex]=="0")
+					if (cornerNumber==0)
 						{
-						// SHOWING THE CORNER 1
-						game.add.tween(game.state.states["PixelGym.Game"].corner1DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
-
-						// SHOWING THE CORNER 2
-						game.add.tween(game.state.states["PixelGym.Game"].corner2DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 3
-						game.add.tween(game.state.states["PixelGym.Game"].corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 4
-						game.add.tween(game.state.states["PixelGym.Game"].corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
+						// SHOWING THE CORNERS 1 AND 2
+						fadeCorner(this.corners[0], 1);
+						fadeCorner(this.corners[1], 1);
 						}
-
-					// CHECKING IF THE CORNER 3 MUST BE VISIBLE
-					else if (DIFFICULTY_SELECTED_ORDER[game.state.states["PixelGym.Game"].animIndex]=="3")
+						else
 						{
-						// HIDING THE CORNER 1
-						game.add.tween(game.state.states["PixelGym.Game"].corner1DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 2
-						game.add.tween(game.state.states["PixelGym.Game"].corner2DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// SHOWING THE CORNER 3
-						game.add.tween(game.state.states["PixelGym.Game"].corner3DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 4
-						game.add.tween(game.state.states["PixelGym.Game"].corner4DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-						}
-
-					// CHECKING IF THE CORNER 4 MUST BE VISIBLE
-					else if (DIFFICULTY_SELECTED_ORDER[game.state.states["PixelGym.Game"].animIndex]=="4")
-						{
-						// HIDING THE CORNER 1
-						game.add.tween(game.state.states["PixelGym.Game"].corner1DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 2
-						game.add.tween(game.state.states["PixelGym.Game"].corner2DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// HIDING THE CORNER 3
-						game.add.tween(game.state.states["PixelGym.Game"].corner3DataSprite).to({alpha: 0}, 200, Phaser.Easing.Linear.None, true);
-
-						// SHOWING THE CORNER 4
-						game.add.tween(game.state.states["PixelGym.Game"].corner4DataSprite).to({alpha: 1}, 200, Phaser.Easing.Linear.None, true);
+						// SHOWING THE CORNER
+						fadeCorner(this.corners[cornerNumber - 1], 1);
 						}
 					}
-				},this);
+				}, this);
 			}
 		},
 
@@ -2732,6 +2427,9 @@ PixelGym.Game.prototype = {
 
 			// LOADING THE HIGH SCORE
 			this.gameOverHighScoreValue.text = this.getHighscore();
+
+			// SAVING THE HIGH SCORE AGAIN TO EXTEND ITS EXPIRATION DATE
+			this.setHighscore(this.getHighscore());
 
 			// CENTERING THE HIGH USER SCORE
 			this.gameOverHighScoreValue.position.x = game.width / 2 - this.gameOverHighScoreValue.width / 2;
@@ -2803,8 +2501,11 @@ PixelGym.Game.prototype = {
 			}
 		},
 
-	shareGame: function()
+	shareGame: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// CHECKING IF THE GAME OVER SCREEN IS FULLY VISIBLE
 		if (this.gameOverBackground.alpha==1)
 			{
@@ -2814,7 +2515,7 @@ PixelGym.Game.prototype = {
 				if (navigator.share)
 					{
 					// SHARING THE WEB APP URL
-					navigator.share({title: STRING_APP_NAME + " " + STRING_APP_WEB_TITLE + " ", text: STRING_APP_NAME + " " + STRING_APP_WEB_TITLE + " ", url: STRING_APP_WEB_URL});
+					navigator.share({title: STRING_APP_NAME + " " + STRING_APP_WEB_TITLE + " ", text: STRING_APP_NAME + " " + STRING_APP_WEB_TITLE + " ", url: STRING_APP_WEB_URL}).catch(function(err){});
 					}
 				}
 				catch(err)
@@ -2823,8 +2524,11 @@ PixelGym.Game.prototype = {
 			}
 		},
 
-	restartGame: function()
+	restartGame: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// CHECKING IF THE GAME OVER SCREEN IS FULLY VISIBLE
 		if (this.gameOverBackground.alpha==1)
 			{
@@ -3018,8 +2722,11 @@ PixelGym.Game.prototype = {
 			}
 		},
 
-	goBack: function()
+	goBack: function(sprite, pointer, isOver)
 		{
+		// PREVENTING GOING ANY FURTHER IF THE BUTTON WAS RELEASED OUTSIDE OF ITS AREA
+		if (isOver==false){return}
+
 		// CHECKING IF THE GAME IS NOT OVER
 		if (this.isGameOver==false)
 			{
@@ -3028,6 +2735,38 @@ PixelGym.Game.prototype = {
 
 			// LOADING THE DIFFICULTY SELECTOR
 			game.state.start("PixelGym.Difficulty", Phaser.Plugin.StateTransition.Out.SlideRight);
+			}
+		},
+
+	shutdown: function()
+		{
+		// SETTING THAT THE GAME IS OVER TO PREVENT DRAWING THE WEBCAM IN A RELEASED BITMAP DATA
+		this.isGameOver = true;
+
+		// RELEASING THE WEBCAM BITMAP DATA
+		this.webcamData.baseTexture.destroy();
+		this.webcamData.destroy();
+
+		// RELEASING THE CORNERS
+		this.corners.forEach(destroyCorner);
+
+		// CLEARING THE REFERENCE TO THE RELEASED BITMAP DATA
+		this.webcamData = null;
+
+		// CHECKING IF THE AUDIO PLAYER IS CREATED
+		if(this.audioPlayer!=null)
+			{
+			// DESTROYING THE AUDIO PLAYER
+			this.audioPlayer.destroy();
+			this.audioPlayer = null;
+			}
+
+		// CHECKING IF THE INSTRUCTOR AUDIO PLAYER IS CREATED
+		if(this.audioInstructorPlayer!=null)
+			{
+			// DESTROYING THE INSTRUCTOR AUDIO PLAYER
+			this.audioInstructorPlayer.destroy();
+			this.audioInstructorPlayer = null;
 			}
 		}
 	};
@@ -3055,6 +2794,20 @@ game.state.add("PixelGym.Menu", PixelGym.Menu);
 game.state.add("PixelGym.Difficulty", PixelGym.Difficulty);
 game.state.add("PixelGym.HowToPlay", PixelGym.HowToPlay);
 game.state.add("PixelGym.Game", PixelGym.Game);
+
+// SETTING WHAT WILL HAPPEN WHEN THE STATE CHANGES
+game.state.onStateChange.add(function()
+	{
+	// IGNORING THE CLICKS DURING THE TRANSITION, OTHERWISE A DOUBLE CLICK WILL PRESS A BUTTON OF THE NEXT SCREEN
+	game.input.enabled = false;
+
+	// WAITING 600 MS
+	game.time.events.add(600, function()
+		{
+		// ACCEPTING CLICKS AGAIN
+		game.input.enabled = true;
+		});
+	});
 
 // STARTING THE GAME PRELOADER
 game.state.start("PixelGym.Preloader");

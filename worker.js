@@ -6,6 +6,7 @@ const filesToCache = [
 	"PixelGymFavIcon_512x512.png",
 	"PixelGymFavIcon.svg",
 	"PixelGymGame.htm",
+	"PixelGymGame.js",
 	"PixelGymShare.png",
 	"privacy.html"
 ];
