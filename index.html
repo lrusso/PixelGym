@@ -125,7 +125,7 @@
           how_to_play_line1: "In a bright room, stand",
           how_to_play_line2: "in front of the camera",
           how_to_play_line3: "and punch the balloons.",
-          connecting: "CONNECTING...",
+          connecting: "GET READY!",
           webcam_error1: "CAMERA",
           webcam_error2: "NOT AVAILABLE",
           webcam_denied1: "Allow it in your browser",
@@ -166,7 +166,7 @@
           how_to_play_line1: "En un entorno iluminado,",
           how_to_play_line2: "p\xE1rate frente a la c\xE1mara",
           how_to_play_line3: "y golpea los globos.",
-          connecting: "CONECTANDO...",
+          connecting: "\xA1PREPARATE!",
           webcam_error1: "CAMARA",
           webcam_error2: "NO DISPONIBLE",
           webcam_denied1: "Habil\xEDtala en el navegador",
@@ -2316,6 +2316,7 @@
         this.audioInstructorPlayer = null
         this.lastAudio = null
         this.animIndex = null
+        this.waitingTurns = null
         this.isGameOver = null
 
         // SCALING THE CANVAS SIZE FOR THE GAME
@@ -2376,6 +2377,7 @@
           this.audioInstructorPlayer = null
           this.lastAudio = ""
           this.animIndex = -1
+          this.waitingTurns = null
           this.isGameOver = false
         },
 
@@ -2742,7 +2744,7 @@
           }
 
           // SETTING HOW MANY TURNS WILL BE SKIPPED BEFORE SHOWING THE FIRST CORNER
-          var waitingTurns = 2
+          this.waitingTurns = 2
 
           // CREATING AN INTERVAL TO SHOWING OR HIDING EVERY CORNER
           game.time.events.loop(
@@ -2754,8 +2756,8 @@
               }
 
               // GIVING THE USER TIME TO GET READY AFTER THE WEBCAM IS CONNECTED
-              if (waitingTurns > 0) {
-                waitingTurns = waitingTurns - 1
+              if (this.waitingTurns > 0) {
+                this.waitingTurns = this.waitingTurns - 1
                 return
               }
 
@@ -3216,6 +3218,11 @@
           }
         },
 
+        resumed: function () {
+          // GIVING THE USER TIME TO GET READY AFTER A PAUSE (PHONE CALL, ANOTHER TAB, ETC)
+          this.waitingTurns = 2
+        },
+
         shutdown: function () {
           // SETTING THAT THE GAME IS OVER TO PREVENT DRAWING THE WEBCAM IN A RELEASED BITMAP DATA
           this.isGameOver = true
@@ -3287,6 +3294,9 @@
             game.input.enabled = true
           })
         })
+
+        // MAKING THE ANIMATIONS LAST THE SAME ON EVERY SCREEN REFRESH RATE
+        game.tweens.frameBased = true
 
         // STARTING THE GAME PRELOADER
         game.state.start("PixelGym.Preloader")
