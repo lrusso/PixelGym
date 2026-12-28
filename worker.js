@@ -1,6 +1,6 @@
 const filesToCache = [
 	"/",
-	"PixelGym.json",
+	"manifest.json",
 	"PixelGymFavIcon_16x16.png",
 	"PixelGymFavIcon_192x192.png",
 	"PixelGymFavIcon_512x512.png",
