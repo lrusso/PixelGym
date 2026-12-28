@@ -808,6 +808,77 @@
 
       var PixelGym = {}
 
+      function addCenteredText(textValue, y, fontSize, height) {
+        // ADDING THE TEXT
+        var text = game.add.bitmapText(0, y, "ArialBlackWhite", textValue, fontSize)
+        text.height = height
+
+        // CENTERING THE TEXT
+        text.position.x = game.width / 2 - text.width / 2
+
+        return text
+      }
+
+      function addWebcamTexts(state, offsetY) {
+        // ADDING THE CONNECTING TEXT
+        state.connectingText = addCenteredText(
+          t("connecting"),
+          289 + offsetY,
+          25,
+          30
+        )
+
+        // ADDING THE ERROR TEXT
+        state.errorText1 = addCenteredText(t("webcam_error1"), 244 + offsetY, 25, 30)
+        state.errorText1.visible = false
+        state.errorText1Accent = addCenteredText("´", 238 + offsetY, 25, 30)
+        state.errorText1Accent.position.x = state.errorText1.position.x + 27
+        state.errorText1Accent.visible = false
+        state.errorText2 = addCenteredText(t("webcam_error2"), 274 + offsetY, 25, 30)
+        state.errorText2.visible = false
+        state.errorText3 = addCenteredText(
+          t("webcam_denied1"),
+          319 + offsetY,
+          14,
+          17
+        )
+        state.errorText3.visible = false
+        state.errorText4 = addCenteredText(
+          t("webcam_denied2"),
+          344 + offsetY,
+          14,
+          17
+        )
+        state.errorText4.visible = false
+      }
+
+      function showWebcamError(state) {
+        // HIDING THE CONNECTING TEXT
+        state.connectingText.visible = false
+
+        // SHOWING THE ERROR TEXT
+        state.errorText1.visible = true
+        state.errorText2.visible = true
+
+        // SHOWING HOW TO SOLVE THE ERROR IF THE PERMISSION WAS DENIED
+        state.errorText3.visible = webcamDenied
+        state.errorText4.visible = webcamDenied
+
+        // HIDING THE LAST WEBCAM IMAGE BECAUSE IT COVERS THE ERROR TEXT
+        state.webcamSprite.visible = false
+
+        // HIDING THE CORNERS BECAUSE THEY CAN'T BE HIT WITHOUT THE WEBCAM
+        state.corners.forEach(function (corner) {
+          corner.sprite.visible = false
+        })
+
+        // CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
+        if (USER_LANG == "es") {
+          // ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN ERROR TEXT
+          state.errorText1Accent.visible = true
+        }
+      }
+
       PixelGym.Preloader = function () {}
 
       PixelGym.Preloader.prototype = {
@@ -1056,142 +1127,61 @@
           this.stage.backgroundColor = "#000000"
 
           // ADDING THE DISCLAIMER LINE 1
-          this.line1 = game.add.bitmapText(
-            0,
-            this.marginY + 20,
-            "ArialBlackWhite",
-            t("disclaimer1"),
-            20
-          )
-          this.line1.height = 25
+          this.line1 = addCenteredText(t("disclaimer1"), this.marginY + 20, 20, 25)
           this.line1.tint = 0xff0000
-          this.line1.position.x = game.width / 2 - this.line1.width / 2
 
           // ADDING THE DISCLAIMER LINE 2
-          this.line2 = game.add.bitmapText(
-            0,
-            this.marginY + 50,
-            "ArialBlackWhite",
-            t("disclaimer2"),
-            20
-          )
-          this.line2.height = 25
+          this.line2 = addCenteredText(t("disclaimer2"), this.marginY + 50, 20, 25)
           this.line2.tint = 0xff0000
-          this.line2.position.x = game.width / 2 - this.line2.width / 2
 
           // ADDING THE DISCLAIMER LINE 3
-          this.line3 = game.add.bitmapText(
-            0,
-            this.marginY + 110,
-            "ArialBlackWhite",
-            t("disclaimer3"),
-            20
-          )
-          this.line3.height = 25
-          this.line3.position.x = game.width / 2 - this.line3.width / 2
+          this.line3 = addCenteredText(t("disclaimer3"), this.marginY + 110, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 4
-          this.line4 = game.add.bitmapText(
-            0,
-            this.marginY + 140,
-            "ArialBlackWhite",
-            t("disclaimer4"),
-            20
-          )
-          this.line4.height = 25
-          this.line4.position.x = game.width / 2 - this.line4.width / 2
+          this.line4 = addCenteredText(t("disclaimer4"), this.marginY + 140, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 5
-          this.line5 = game.add.bitmapText(
-            0,
-            this.marginY + 200,
-            "ArialBlackWhite",
-            t("disclaimer5"),
-            20
-          )
-          this.line5.height = 25
-          this.line5.position.x = game.width / 2 - this.line5.width / 2
+          this.line5 = addCenteredText(t("disclaimer5"), this.marginY + 200, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 6
-          this.line6 = game.add.bitmapText(
-            0,
-            this.marginY + 230,
-            "ArialBlackWhite",
-            t("disclaimer6"),
-            20
-          )
-          this.line6.height = 25
-          this.line6.position.x = game.width / 2 - this.line6.width / 2
+          this.line6 = addCenteredText(t("disclaimer6"), this.marginY + 230, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 7
-          this.line7 = game.add.bitmapText(
-            0,
-            this.marginY + 260,
-            "ArialBlackWhite",
-            t("disclaimer7"),
-            20
-          )
-          this.line7.height = 25
-          this.line7.position.x = game.width / 2 - this.line7.width / 2
+          this.line7 = addCenteredText(t("disclaimer7"), this.marginY + 260, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 8
-          this.line8 = game.add.bitmapText(
-            0,
-            this.marginY + 320,
-            "ArialBlackWhite",
-            t("disclaimer8"),
-            20
-          )
-          this.line8.height = 25
-          this.line8.position.x = game.width / 2 - this.line8.width / 2
+          this.line8 = addCenteredText(t("disclaimer8"), this.marginY + 320, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 9
-          this.line9 = game.add.bitmapText(
-            0,
-            this.marginY + 350,
-            "ArialBlackWhite",
-            t("disclaimer9"),
-            20
-          )
-          this.line9.height = 25
-          this.line9.position.x = game.width / 2 - this.line9.width / 2
+          this.line9 = addCenteredText(t("disclaimer9"), this.marginY + 350, 20, 25)
 
           // ADDING THE DISCLAIMER LINE 10
-          this.line10 = game.add.bitmapText(
-            0,
-            this.marginY + 380,
-            "ArialBlackWhite",
+          this.line10 = addCenteredText(
             t("disclaimer10"),
-            20
+            this.marginY + 380,
+            20,
+            25
           )
-          this.line10.height = 25
-          this.line10.position.x = game.width / 2 - this.line10.width / 2
 
           // CHECKING IF IT IS A MOBILE DEVICE
           if (isMobileDevice() == true) {
             // ADDING THE DISCLAIMER LINE 11 FOR MOBILE DEVICES
-            this.line11 = game.add.bitmapText(
-              0,
-              this.marginY + 465,
-              "ArialBlackWhite",
+            this.line11 = addCenteredText(
               t("disclaimer11_mobile"),
-              20
+              this.marginY + 465,
+              20,
+              25
             )
-            this.line11.height = 25
             this.line11.tint = 0x228b22
-            this.line11.position.x = game.width / 2 - this.line11.width / 2
           } else {
             // ADDING THE DISCLAIMER LINE 11 FOR DESKTOP DEVICES
-            this.line11 = game.add.bitmapText(
-              0,
-              this.marginY + 465,
-              "ArialBlackWhite",
+            this.line11 = addCenteredText(
               t("disclaimer11_desktop"),
-              20
+              this.marginY + 465,
+              20,
+              25
             )
-            this.line11.height = 25
             this.line11.tint = 0x228b22
-            this.line11.position.x = game.width / 2 - this.line11.width / 2
           }
 
           // SETTING THAT WILL HAPPEN WHEN THE USER STARTS TOUCHING THE SCREEN OR MOUSE DOWN
@@ -1424,16 +1414,7 @@
             game.width / 2 - this.menuMainSubtitle2.width / 2
 
           // ADDING THE PLAY BUTTON
-          this.menuMainPlayButton = game.add.button(
-            0,
-            480,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.menuMainPlayButton = game.add.button(0, 480, "imageButton")
           this.menuMainPlayButton.position.x =
             game.width / 2 -
             this.menuMainPlayButton.width -
@@ -1453,16 +1434,7 @@
             2
 
           // ADDING THE SOUND BUTTON
-          this.menuMainSoundButton = game.add.button(
-            0,
-            480,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.menuMainSoundButton = game.add.button(0, 480, "imageButton")
           this.menuMainSoundButton.position.x =
             game.width / 2 + this.menuMainButtonsOffsetX
           this.menuMainSoundButton.onInputUp.add(this.toggleSound, this)
@@ -1723,16 +1695,7 @@
             game.width / 2 - this.menuDifficultyTitleBackground.width / 2
 
           // ADDING THE MENU TITLE TEXT
-          this.menuDifficultyTitleText = game.add.bitmapText(
-            0,
-            94,
-            "ArialBlackWhite",
-            t("difficulty"),
-            20
-          )
-          this.menuDifficultyTitleText.height = 24
-          this.menuDifficultyTitleText.position.x =
-            game.width / 2 - this.menuDifficultyTitleText.width / 2
+          this.menuDifficultyTitleText = addCenteredText(t("difficulty"), 94, 20, 24)
 
           // ADDING THE MENU EASY BUTTON
           this.menuDifficultyEasyButton = game.add.sprite(
@@ -1757,16 +1720,12 @@
           }, this)
 
           // ADDING THE MENU EASY BUTTON TEXT
-          this.menuDifficultyEasyButtonText = game.add.bitmapText(
-            0,
-            this.menuDifficultyEasyButton.position.y + 20,
-            "ArialBlackWhite",
+          this.menuDifficultyEasyButtonText = addCenteredText(
             t("easy"),
-            20
+            this.menuDifficultyEasyButton.position.y + 20,
+            20,
+            24
           )
-          this.menuDifficultyEasyButtonText.height = 24
-          this.menuDifficultyEasyButtonText.position.x =
-            game.width / 2 - this.menuDifficultyEasyButtonText.width / 2
 
           // ADDING THE MENU NORMAL BUTTON
           this.menuDifficultyNormalButton = game.add.sprite(
@@ -1791,16 +1750,12 @@
           }, this)
 
           // ADDING THE MENU NORMAL BUTTON TEXT
-          this.menuDifficultyNormalButtonText = game.add.bitmapText(
-            0,
-            this.menuDifficultyNormalButton.position.y + 20,
-            "ArialBlackWhite",
+          this.menuDifficultyNormalButtonText = addCenteredText(
             t("normal"),
-            20
+            this.menuDifficultyNormalButton.position.y + 20,
+            20,
+            24
           )
-          this.menuDifficultyNormalButtonText.height = 24
-          this.menuDifficultyNormalButtonText.position.x =
-            game.width / 2 - this.menuDifficultyNormalButtonText.width / 2
 
           // ADDING THE MENU HARD BUTTON
           this.menuDifficultyHardButton = game.add.sprite(
@@ -1825,16 +1780,12 @@
           }, this)
 
           // ADDING THE MENU HARD BUTTON TEXT
-          this.menuDifficultyHardButtonText = game.add.bitmapText(
-            0,
-            this.menuDifficultyHardButton.position.y + 20,
-            "ArialBlackWhite",
+          this.menuDifficultyHardButtonText = addCenteredText(
             t("hard"),
-            20
+            this.menuDifficultyHardButton.position.y + 20,
+            20,
+            24
           )
-          this.menuDifficultyHardButtonText.height = 24
-          this.menuDifficultyHardButtonText.position.x =
-            game.width / 2 - this.menuDifficultyHardButtonText.width / 2
 
           // ADDING THE MENU HOW TO PLAY BUTTON
           this.menuDifficultyHowToPlayButton = game.add.sprite(
@@ -1872,16 +1823,12 @@
           }, this)
 
           // ADDING THE MENU HOW TO PLAY BUTTON TEXT
-          this.menuDifficultyHowToPlayButtonText = game.add.bitmapText(
-            0,
-            this.menuDifficultyHowToPlayButton.position.y + 20,
-            "ArialBlackWhite",
+          this.menuDifficultyHowToPlayButtonText = addCenteredText(
             t("how_to_play"),
-            20
+            this.menuDifficultyHowToPlayButton.position.y + 20,
+            20,
+            24
           )
-          this.menuDifficultyHowToPlayButtonText.height = 24
-          this.menuDifficultyHowToPlayButtonText.position.x =
-            game.width / 2 - this.menuDifficultyHowToPlayButtonText.width / 2
 
           // CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
           if (USER_LANG == "es") {
@@ -1899,16 +1846,7 @@
           }
 
           // ADDING THE BACK BUTTON
-          this.menuDifficultyBackButton = game.add.button(
-            5,
-            510,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.menuDifficultyBackButton = game.add.button(5, 510, "imageButton")
           this.menuDifficultyBackButton.onInputUp.add(function (
             sprite,
             pointer,
@@ -2021,75 +1959,8 @@
           // SETTING THE BACKGROUND COLOR
           this.stage.backgroundColor = "#000000"
 
-          // ADDING THE CONNECTING TEXT
-          this.connectingText = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("connecting"),
-            25
-          )
-          this.connectingText.height = 30
-          this.connectingText.position.y =
-            game.height / 2 - this.connectingText.height / 2
-          this.connectingText.position.x =
-            game.width / 2 - this.connectingText.width / 2
-
-          // ADDING THE ERROR TEXT
-          this.errorText1 = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("webcam_error1"),
-            25
-          )
-          this.errorText1.height = 30
-          this.errorText1.position.y =
-            game.height / 2 - this.errorText1.height / 2 - 15 - 30
-          this.errorText1.position.x = game.width / 2 - this.errorText1.width / 2
-          this.errorText1.visible = false
-          this.errorText1Accent = game.add.bitmapText(
-            210,
-            this.errorText1.position.y - 6,
-            "ArialBlackWhite",
-            "´",
-            25
-          )
-          this.errorText1Accent.height = 30
-          this.errorText1Accent.position.x = this.errorText1.position.x + 27
-          this.errorText1Accent.visible = false
-          this.errorText2 = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("webcam_error2"),
-            25
-          )
-          this.errorText2.height = 30
-          this.errorText2.position.y =
-            game.height / 2 - this.errorText2.height / 2 + 15 - 30
-          this.errorText2.position.x = game.width / 2 - this.errorText2.width / 2
-          this.errorText2.visible = false
-          this.errorText3 = game.add.bitmapText(
-            0,
-            this.errorText2.position.y + 45,
-            "ArialBlackWhite",
-            t("webcam_denied1"),
-            14
-          )
-          this.errorText3.height = 17
-          this.errorText3.position.x = game.width / 2 - this.errorText3.width / 2
-          this.errorText3.visible = false
-          this.errorText4 = game.add.bitmapText(
-            0,
-            this.errorText2.position.y + 70,
-            "ArialBlackWhite",
-            t("webcam_denied2"),
-            14
-          )
-          this.errorText4.height = 17
-          this.errorText4.position.x = game.width / 2 - this.errorText4.width / 2
-          this.errorText4.visible = false
+          // ADDING THE CONNECTING TEXT AND THE WEBCAM ERROR TEXTS
+          addWebcamTexts(this, 0)
 
           // CREATING A BITMAP DATA WITH THE DEBUG STREAMING SIZE
           this.webcamData = game.make.bitmapData(finalImageWidth, finalImageHeight)
@@ -2111,16 +1982,8 @@
           this.howToPlayBackground.endFill()
 
           // ADDING THE HOW TO PLAY TITLE
-          this.howToPlayTitle = game.add.bitmapText(
-            0,
-            465,
-            "ArialBlackWhite",
-            t("how_to_play"),
-            14
-          )
-          this.howToPlayTitle.height = 17
-          this.howToPlayTitle.position.x =
-            game.width / 2 - this.howToPlayTitle.width / 2 + 50
+          this.howToPlayTitle = addCenteredText(t("how_to_play"), 465, 14, 17)
+          this.howToPlayTitle.position.x = this.howToPlayTitle.position.x + 50
 
           // ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN THE HOW TO PLAY TITLE
           this.howToPlayTitleAccent = game.add.bitmapText(
@@ -2135,52 +1998,19 @@
           this.howToPlayTitleAccent.visible = USER_LANG == "es"
 
           // ADDING THE HOW TO PLAY LINE 1
-          this.howToPlayLine1 = game.add.bitmapText(
-            0,
-            500,
-            "ArialBlackWhite",
-            t("how_to_play_line1"),
-            14
-          )
-          this.howToPlayLine1.height = 17
-          this.howToPlayLine1.position.x =
-            game.width / 2 - this.howToPlayLine1.width / 2 + 50
+          this.howToPlayLine1 = addCenteredText(t("how_to_play_line1"), 500, 14, 17)
+          this.howToPlayLine1.position.x = this.howToPlayLine1.position.x + 50
 
           // ADDING THE HOW TO PLAY LINE 2
-          this.howToPlayLine2 = game.add.bitmapText(
-            0,
-            535,
-            "ArialBlackWhite",
-            t("how_to_play_line2"),
-            14
-          )
-          this.howToPlayLine2.height = 17
-          this.howToPlayLine2.position.x =
-            game.width / 2 - this.howToPlayLine2.width / 2 + 50
+          this.howToPlayLine2 = addCenteredText(t("how_to_play_line2"), 535, 14, 17)
+          this.howToPlayLine2.position.x = this.howToPlayLine2.position.x + 50
 
           // ADDING THE HOW TO PLAY LINE 3
-          this.howToPlayLine3 = game.add.bitmapText(
-            0,
-            570,
-            "ArialBlackWhite",
-            t("how_to_play_line3"),
-            14
-          )
-          this.howToPlayLine3.height = 17
-          this.howToPlayLine3.position.x =
-            game.width / 2 - this.howToPlayLine3.width / 2 + 50
+          this.howToPlayLine3 = addCenteredText(t("how_to_play_line3"), 570, 14, 17)
+          this.howToPlayLine3.position.x = this.howToPlayLine3.position.x + 50
 
           // ADDING THE BACK BUTTON
-          this.backButton = game.add.button(
-            5,
-            510,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.backButton = game.add.button(5, 510, "imageButton")
           this.backButton.onInputUp.add(this.goBack, this)
 
           // ADDING THE RESTART GAME BUTTON ICON
@@ -2210,30 +2040,8 @@
 
           // CHECKING IF THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
           if (webcamError == true) {
-            // HIDING THE CONNECTING TEXT
-            this.connectingText.visible = false
-
-            // SHOWING THE ERROR TEXT
-            this.errorText1.visible = true
-            this.errorText2.visible = true
-
-            // SHOWING HOW TO SOLVE THE ERROR IF THE PERMISSION WAS DENIED
-            this.errorText3.visible = webcamDenied
-            this.errorText4.visible = webcamDenied
-
-            // HIDING THE LAST WEBCAM IMAGE BECAUSE IT COVERS THE ERROR TEXT
-            this.webcamSprite.visible = false
-
-            // HIDING THE CORNERS BECAUSE THEY CAN'T BE HIT WITHOUT THE WEBCAM
-            this.corners.forEach(function (corner) {
-              corner.sprite.visible = false
-            })
-
-            // CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
-            if (USER_LANG == "es") {
-              // ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN ERROR TEXT
-              this.errorText1Accent.visible = true
-            }
+            // SHOWING THE WEBCAM ERROR
+            showWebcamError(this)
           }
 
           // DRAWING THE CORNERS
@@ -2394,75 +2202,8 @@
           this.backgroundGameGrayLayer.drawRect(0, 0, game.width, game.height)
           this.backgroundGameGrayLayer.endFill()
 
-          // ADDING THE CONNECTING TEXT
-          this.connectingText = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("connecting"),
-            25
-          )
-          this.connectingText.height = 30
-          this.connectingText.position.y =
-            game.height / 2 - this.connectingText.height / 2 + 32
-          this.connectingText.position.x =
-            game.width / 2 - this.connectingText.width / 2
-
-          // ADDING THE ERROR TEXT
-          this.errorText1 = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("webcam_error1"),
-            25
-          )
-          this.errorText1.height = 30
-          this.errorText1.position.y =
-            game.height / 2 - this.errorText1.height / 2 - 15 - 30 + 32
-          this.errorText1.position.x = game.width / 2 - this.errorText1.width / 2
-          this.errorText1.visible = false
-          this.errorText1Accent = game.add.bitmapText(
-            210,
-            this.errorText1.position.y - 6,
-            "ArialBlackWhite",
-            "´",
-            25
-          )
-          this.errorText1Accent.height = 30
-          this.errorText1Accent.position.x = this.errorText1.position.x + 27
-          this.errorText1Accent.visible = false
-          this.errorText2 = game.add.bitmapText(
-            210,
-            513,
-            "ArialBlackWhite",
-            t("webcam_error2"),
-            25
-          )
-          this.errorText2.height = 30
-          this.errorText2.position.y =
-            game.height / 2 - this.errorText2.height / 2 + 15 - 30 + 32
-          this.errorText2.position.x = game.width / 2 - this.errorText2.width / 2
-          this.errorText2.visible = false
-          this.errorText3 = game.add.bitmapText(
-            0,
-            this.errorText2.position.y + 45,
-            "ArialBlackWhite",
-            t("webcam_denied1"),
-            14
-          )
-          this.errorText3.height = 17
-          this.errorText3.position.x = game.width / 2 - this.errorText3.width / 2
-          this.errorText3.visible = false
-          this.errorText4 = game.add.bitmapText(
-            0,
-            this.errorText2.position.y + 70,
-            "ArialBlackWhite",
-            t("webcam_denied2"),
-            14
-          )
-          this.errorText4.height = 17
-          this.errorText4.position.x = game.width / 2 - this.errorText4.width / 2
-          this.errorText4.visible = false
+          // ADDING THE CONNECTING TEXT AND THE WEBCAM ERROR TEXTS
+          addWebcamTexts(this, 32)
 
           // CHECKING IF THE GAME IS RUNNING IN DEBUG MODE
           if (debugMode == true) {
@@ -2490,16 +2231,7 @@
           ]
 
           // ADDING THE BACK BUTTON
-          this.backButton = game.add.button(
-            5,
-            11,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.backButton = game.add.button(5, 11, "imageButton")
           this.backButton.scale.x = 0.5
           this.backButton.scale.y = 0.5
           this.backButton.onInputUp.add(this.goBack, this)
@@ -2579,16 +2311,7 @@
           this.gameOverBackground.addChild(this.gameOverTitle)
 
           // ADDING THE GAME OVER LABEL
-          this.gameOverLabel = game.add.bitmapText(
-            0,
-            99.5,
-            "ArialBlackWhite",
-            "GAME OVER",
-            20
-          )
-          this.gameOverLabel.height = 24
-          this.gameOverLabel.position.x =
-            game.width / 2 - this.gameOverLabel.width / 2
+          this.gameOverLabel = addCenteredText("GAME OVER", 99.5, 20, 24)
           this.gameOverBackground.addChild(this.gameOverLabel)
 
           // ADDING THE GAME OVER HIGHSCORE LABEL
@@ -2674,16 +2397,7 @@
           this.gameOverBackground.addChild(this.gameOverScoreValue)
 
           // ADDING THE RESTART GAME BUTTON
-          this.gameOverButtonRestart = game.add.button(
-            0,
-            380,
-            "imageButton",
-            null,
-            this,
-            2,
-            1,
-            0
-          )
+          this.gameOverButtonRestart = game.add.button(0, 380, "imageButton")
           this.gameOverButtonRestart.position.x =
             game.width / 2 - this.gameOverButtonRestart.width - 12.5
           this.gameOverButtonRestart.onInputUp.add(this.restartGame, this)
@@ -2707,16 +2421,7 @@
           // CHECKING IF THE BROWSER CAN SHARE
           if (navigator.share) {
             // ADDING THE SHARE GAME BUTTON
-            this.gameOverButtonShare = game.add.button(
-              0,
-              380,
-              "imageButton",
-              null,
-              this,
-              2,
-              1,
-              0
-            )
+            this.gameOverButtonShare = game.add.button(0, 380, "imageButton")
             this.gameOverButtonShare.position.x = game.width / 2 + 12.5
             this.gameOverButtonShare.onInputUp.add(this.shareGame, this)
             this.gameOverBackground.addChild(this.gameOverButtonShare)
@@ -2787,30 +2492,8 @@
         update: function () {
           // CHECKING IF THERE WAS AN ERROR WHEN TRYING TO CONNECT TO THE WEBCAM
           if (webcamError == true) {
-            // HIDING THE CONNECTING TEXT
-            this.connectingText.visible = false
-
-            // SHOWING THE ERROR TEXT
-            this.errorText1.visible = true
-            this.errorText2.visible = true
-
-            // SHOWING HOW TO SOLVE THE ERROR IF THE PERMISSION WAS DENIED
-            this.errorText3.visible = webcamDenied
-            this.errorText4.visible = webcamDenied
-
-            // HIDING THE LAST WEBCAM IMAGE BECAUSE IT COVERS THE ERROR TEXT
-            this.webcamSprite.visible = false
-
-            // HIDING THE CORNERS BECAUSE THEY CAN'T BE HIT WITHOUT THE WEBCAM
-            this.corners.forEach(function (corner) {
-              corner.sprite.visible = false
-            })
-
-            // CHECKING THE USER LANGUAGE IS RUNNING THE GAME IN SPANISH
-            if (USER_LANG == "es") {
-              // ADDING A SPANISH ACCENT TO AN SPECIFIC WORD IN ERROR TEXT
-              this.errorText1Accent.visible = true
-            }
+            // SHOWING THE WEBCAM ERROR
+            showWebcamError(this)
           }
 
           // DRAWING THE CORNERS
