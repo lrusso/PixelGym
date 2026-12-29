@@ -684,8 +684,12 @@
       }
 
       function onVisibilityChange() {
-        // the browser releases the lock when the page is hidden, so it must be requested again
+        // checking if the page is visible again
         if (document.visibilityState == "visible") {
+          // clearing the previous images, so what changed while it was hidden is not a hit
+          imgDataPrev = []
+
+          // the browser releases the lock when the page is hidden, so it must be requested again
           requestWakeLock()
         }
       }
