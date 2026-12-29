@@ -903,8 +903,11 @@
         var points = statistics[day] || {}
 
         // adding the point to the selected difficulty
-        points[DIFFICULTY_SELECTED_SUFFIX] =
-          (points[DIFFICULTY_SELECTED_SUFFIX] || 0) + 1
+        var value = (points[DIFFICULTY_SELECTED_SUFFIX] || 0) + 1
+
+        // saving it as the last value of the day, to know which difficulty was played last
+        delete points[DIFFICULTY_SELECTED_SUFFIX]
+        points[DIFFICULTY_SELECTED_SUFFIX] = value
         statistics[day] = points
 
         // removing the oldest day if there are more than 30, so the local storage (or the cookie) doesn't keep growing
@@ -1918,8 +1921,8 @@
           this.addChartDay(15)
           this.addChartDay(29)
 
-          // showing the points of the first difficulty
-          this.showDifficulty("easy")
+          // showing the points of the last difficulty played
+          this.showDifficulty(this.getLastDifficulty())
 
           // adding the back button
           this.statisticsBackButton = game.add.button(5, 510, "imageButton")
@@ -2003,6 +2006,24 @@
             today.getMonth(),
             today.getDate() - 29 + index
           )
+        },
+
+        getLastDifficulty: function getLastDifficulty() {
+          var statistics = getStatistics()
+
+          // looking for the last day played
+          for (var i = 29; i >= 0; i--) {
+            var day = statistics[getStatisticsDay(this.getChartDate(i))]
+
+            // checking if the user played that day
+            if (day != null) {
+              // the last value of the day is the last difficulty played
+              return Object.keys(day).pop()
+            }
+          }
+
+          // using the first difficulty if the user didn't play in the last 30 days
+          return "easy"
         },
 
         showDifficulty: function showDifficulty(difficulty) {
