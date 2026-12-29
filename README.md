@@ -15,3 +15,7 @@ https://www.pixelgym.com/?debug=true
 ## Demo using the Debug mode:
 
 ![alt demo](https://raw.githubusercontent.com/lrusso/PixelGym/main/README.gif)
+
+## Resources:
+
+https://www.pixelgym.com/BannerResources.htm
