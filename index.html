@@ -212,6 +212,9 @@
       var MUSIC_PLAYER = null
 
       var cornersLocked = [false, false, false, false]
+      var cornerImagesTotal = 61
+      var cornerImagesRed = null
+      var cornerImagesGreen = null
 
       var video = document.getElementById("videoWebcam")
       var canvasSnapshot = document.getElementById("canvasSnapshot")
@@ -721,56 +724,80 @@
         window.requestAnimationFrame(snapshot)
       })
 
+      function createCornerImages(shineColor, borderColor) {
+        var images = []
+
+        // drawing every shine position only once, because drawing them in every frame is slow
+        for (var i = 0; i < cornerImagesTotal; i++) {
+          // getting the shine position (0: center, 1: top left)
+          var position = i / (cornerImagesTotal - 1)
+
+          // creating the image bitmap data
+          var image = game.make.bitmapData(100, 100)
+
+          // setting the gradient
+          var gradient = image.context.createRadialGradient(
+            45 - 20 * position,
+            45 - 20 * position,
+            7.5 - 6.5 * position,
+            45,
+            45,
+            37.5
+          )
+          gradient.addColorStop(0, shineColor)
+          gradient.addColorStop(1, borderColor)
+
+          // drawing a circle with the gradient
+          image.circle(45, 45, 37.5, gradient)
+
+          images.push(image)
+        }
+
+        return images
+      }
+
       function createCorner(x, y) {
         var corner = {}
+
+        // checking if the corner images were not created yet
+        if (cornerImagesRed == null) {
+          // creating the corner images, that are shared by all the corners
+          cornerImagesRed = createCornerImages("#B70000", "#3D0000")
+          cornerImagesGreen = createCornerImages("#00E500", "#006600")
+        }
 
         // setting that the corner was not hit
         corner.hit = false
 
-        // creating the corner bitmap data
-        corner.data = game.make.bitmapData(100, 100)
+        // setting the shine position
+        corner.shine = 0
 
-        // adding the corner bitmap data as a sprite
-        corner.sprite = corner.data.addToWorld()
+        // adding the first corner image as a sprite
+        corner.sprite = cornerImagesRed[0].addToWorld()
         corner.sprite.position.x = x
         corner.sprite.position.y = y
         corner.sprite.alpha = 0
 
-        // creating the corner inner and outer circles
-        corner.innerCircle = new Phaser.Circle(45, 45, 15)
-        corner.outerCircle = new Phaser.Circle(45, 45, 75)
-
         // creating an animation for the corner
         game.add
-          .tween(corner.innerCircle)
-          .to({ x: 25, y: 25, radius: 1 }, 3000, "Sine.easeInOut", true, 0, -1, true)
+          .tween(corner)
+          .to({ shine: cornerImagesTotal - 1 }, 3000, "Sine.easeInOut", true, 0, -1, true)
 
         return corner
       }
 
       function drawCorner(corner) {
-        // setting a green gradient if the corner has a hit, otherwise a red one
-        var gradient = corner.data.context.createRadialGradient(
-          corner.innerCircle.x,
-          corner.innerCircle.y,
-          corner.innerCircle.radius,
-          corner.outerCircle.x,
-          corner.outerCircle.y,
-          corner.outerCircle.radius
-        )
-        gradient.addColorStop(0, corner.hit == true ? "#00E500" : "#B70000")
-        gradient.addColorStop(1, corner.hit == true ? "#006600" : "#3D0000")
+        // getting the green images if the corner has a hit, otherwise the red ones
+        var images = corner.hit == true ? cornerImagesGreen : cornerImagesRed
 
-        // clearing the previous gradient
-        corner.data.cls()
+        // getting the image for the current shine position
+        var image = images[Math.round(corner.shine)]
 
-        // drawing a circle with the gradient
-        corner.data.circle(
-          corner.outerCircle.x,
-          corner.outerCircle.y,
-          corner.outerCircle.radius,
-          gradient
-        )
+        // checking if the image changed
+        if (corner.sprite.key != image) {
+          // showing the image
+          corner.sprite.loadTexture(image)
+        }
       }
 
       function hitCorner(corner) {
@@ -796,12 +823,6 @@
         game.add
           .tween(corner.sprite)
           .to({ alpha: alphaValue }, 200, Phaser.Easing.Linear.None, true)
-      }
-
-      function destroyCorner(corner) {
-        // releasing the corner bitmap data
-        corner.data.baseTexture.destroy()
-        corner.data.destroy()
       }
 
       function getStatistics() {
@@ -2418,9 +2439,6 @@
           this.webcamData.baseTexture.destroy()
           this.webcamData.destroy()
 
-          // releasing the corners
-          this.corners.forEach(destroyCorner)
-
           // clearing the reference to prevent drawing in a released bitmap data
           this.webcamData = null
         },
@@ -3259,9 +3277,6 @@
           // releasing the webcam bitmap data
           this.webcamData.baseTexture.destroy()
           this.webcamData.destroy()
-
-          // releasing the corners
-          this.corners.forEach(destroyCorner)
 
           // clearing the reference to the released bitmap data
           this.webcamData = null
