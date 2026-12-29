@@ -147,6 +147,7 @@
           statistics_points: "Points in the last 30 days",
           statistics_average: "Average per active day",
           statistics_months: "JanFebMarAprMayJunJulAugSepOctNovDec",
+          game_over: "GAME OVER",
           high_score: "BEST SCORE",
           your_score: "YOUR SCORE",
           audio_instructor_1:
@@ -193,6 +194,7 @@
           statistics_points: "Puntos en los \xFAltimos 30 d\xEDas",
           statistics_average: "Promedio por d\xEDa activo",
           statistics_months: "enefebmarabrmayjunjulagosepoctnovdic",
+          game_over: "FIN DEL JUEGO",
           high_score: "RECORD",
           your_score: "TU PUNTAJE",
           audio_instructor_1:
@@ -2666,7 +2668,7 @@
           this.gameOverBackground.addChild(this.gameOverTitle)
 
           // ADDING THE GAME OVER LABEL
-          this.gameOverLabel = addCenteredText("GAME OVER", 99.5, 20, 24)
+          this.gameOverLabel = addCenteredText(t("game_over"), 100, 18, 22)
           this.gameOverBackground.addChild(this.gameOverLabel)
 
           // ADDING THE GAME OVER HIGHSCORE LABEL
