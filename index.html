@@ -781,7 +781,15 @@
         // creating an animation for the corner
         game.add
           .tween(corner)
-          .to({ shine: cornerImagesTotal - 1 }, 3000, "Sine.easeInOut", true, 0, -1, true)
+          .to(
+            { shine: cornerImagesTotal - 1 },
+            3000,
+            "Sine.easeInOut",
+            true,
+            0,
+            -1,
+            true
+          )
 
         return corner
       }
