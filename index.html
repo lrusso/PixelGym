@@ -900,14 +900,14 @@
         )
 
         // adding a spanish accent to the connecting text
-        state.connectingTextAccent = addCenteredText("´", 283 + offsetY, 25, 30)
+        state.connectingTextAccent = addCenteredText("\xB4", 283 + offsetY, 25, 30)
         state.connectingTextAccent.position.x = state.connectingText.position.x + 88
         state.connectingTextAccent.visible = USER_LANG == "es"
 
         // adding the error text
         state.errorText1 = addCenteredText(t("webcam_error1"), 244 + offsetY, 25, 30)
         state.errorText1.visible = false
-        state.errorText1Accent = addCenteredText("´", 238 + offsetY, 25, 30)
+        state.errorText1Accent = addCenteredText("\xB4", 238 + offsetY, 25, 30)
         state.errorText1Accent.position.x = state.errorText1.position.x + 27
         state.errorText1Accent.visible = false
         state.errorText2 = addCenteredText(t("webcam_error2"), 274 + offsetY, 25, 30)
@@ -1830,7 +1830,7 @@
           this.statisticsTitleText = addCenteredText(t("statistics"), 25, 18, 22)
 
           // adding a spanish accent to the statistics title text
-          this.statisticsTitleTextAccent = addCenteredText("´", 20, 18, 22)
+          this.statisticsTitleTextAccent = addCenteredText("\xB4", 20, 18, 22)
           this.statisticsTitleTextAccent.position.x =
             this.statisticsTitleText.position.x + 67
           this.statisticsTitleTextAccent.visible = USER_LANG == "es"
@@ -2145,7 +2145,7 @@
               0,
               this.menuDifficultyHowToPlayButtonText.position.y - 5,
               "ArialBlackWhite",
-              "´",
+              "\xB4",
               20
             )
             this.menuDifficultyHowToPlayButtonTextAccent.height = 24
@@ -2319,7 +2319,7 @@
             0,
             this.howToPlayTitle.position.y - 4,
             "ArialBlackWhite",
-            "´",
+            "\xB4",
             14
           )
           this.howToPlayTitleAccent.height = 17
@@ -2666,7 +2666,7 @@
               this.gameOverHighScoreText.position.x + 25,
               this.gameOverHighScoreText.position.y - 6,
               "ArialBlackWhite",
-              "´",
+              "\xB4",
               25
             )
             this.gameOverHighScoreTextAccent.tint = 0xbf462d
