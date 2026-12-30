@@ -98,8 +98,6 @@
           app_web_title: "on the Web to do aerobics with your camera!",
           subtitle1: "Aerobics with your camera.",
           subtitle2: "Easy, fast and free.",
-          week: "You played this week",
-          week_days: "MTWTFSS",
           privacy_policy: "Privacy policy",
           new_game: "NEW GAME",
           select_difficulty: "Select a difficulty",
@@ -186,8 +184,6 @@
           app_web_title: "en la Web para hacer aerobics con tu c\xE1mara!",
           subtitle1: "Aerobics con tu c\xE1mara.",
           subtitle2: "F\xE1cil, r\xE1pido y gratis.",
-          week: "Jugaste esta semana",
-          week_days: "LMMJVSD",
           privacy_policy: "Pol\xEDtica de privacidad",
           new_game: "NUEVA PARTIDA",
           select_difficulty: "Selecciona una dificultad",
@@ -1571,8 +1567,6 @@
           this.menuMainStatisticsButtonIcon = null
           this.menuMainSettingsButton = null
           this.menuMainSettingsButtonIcon = null
-          this.menuMainPrivacyPolicyText = null
-          this.menuMainPrivacyPolicyButton = null
           this.menuMainButtonsOffsetX = 6
         },
 
@@ -1682,12 +1676,6 @@
           this.menuMainSubtitle2.position.x =
             game.width / 2 - this.menuMainSubtitle2.width / 2
 
-          // checking if the user has statistics
-          if (Object.keys(getStatistics()).length > 0) {
-            // adding the days played this week
-            this.addWeek()
-          }
-
           // adding the play button
           this.menuMainPlayButton = game.add.button(0, 480, "imageButton")
           this.menuMainPlayButton.position.x =
@@ -1741,43 +1729,6 @@
             this.menuMainSettingsButton.position.x +
             this.menuMainSettingsButton.width / 2 -
             this.menuMainSettingsButtonIcon.width / 2
-
-          // adding the privacy policy text
-          this.menuMainPrivacyPolicyText = game.add.bitmapText(
-            0,
-            513,
-            "ArialBlackShadow",
-            t("privacy_policy"),
-            15
-          )
-          this.menuMainPrivacyPolicyText.height = 11
-          this.menuMainPrivacyPolicyText.width =
-            this.menuMainPrivacyPolicyText.width * 0.75
-          this.menuMainPrivacyPolicyText.position.x =
-            game.width - this.menuMainPrivacyPolicyText.width - 10
-          this.menuMainPrivacyPolicyText.position.y =
-            game.height - this.menuMainPrivacyPolicyText.height - 10
-
-          // adding the privacy policy button
-          this.menuMainPrivacyPolicyButton = game.add.graphics(0, 0)
-          this.menuMainPrivacyPolicyButton.beginFill(0x000000, 0)
-          this.menuMainPrivacyPolicyButton.drawRect(
-            0,
-            0,
-            this.menuMainPrivacyPolicyText.width + 25,
-            35
-          )
-          this.menuMainPrivacyPolicyButton.endFill()
-          this.menuMainPrivacyPolicyButton.position.x =
-            game.width - this.menuMainPrivacyPolicyButton.width
-          this.menuMainPrivacyPolicyButton.position.y =
-            game.height - this.menuMainPrivacyPolicyButton.height
-          this.menuMainPrivacyPolicyButton.inputEnabled = true
-          this.menuMainPrivacyPolicyButton.input.useHandCursor = true
-          this.menuMainPrivacyPolicyButton.events.onInputUp.add(
-            this.showPrivacy,
-            this
-          )
         },
 
         update: function update() {
@@ -1789,79 +1740,6 @@
 
           // stopping the webcam
           stopWebcam()
-        },
-
-        addWeek: function addWeek() {
-          var statistics = getStatistics()
-          var today = new Date()
-
-          // adding the week text
-          this.addWeekText(game.width / 2, 390, t("week"), 1)
-
-          // adding the days from monday to sunday
-          for (var i = 0; i < 7; i++) {
-            var date = new Date(
-              today.getFullYear(),
-              today.getMonth(),
-              today.getDate() - ((today.getDay() + 6) % 7) + i
-            )
-
-            this.addWeekDay(
-              game.width / 2 + (i - 3) * 36,
-              431,
-              t("week_days").charAt(i),
-              statistics[getStatisticsDay(date)] != null
-            )
-          }
-        },
-
-        addWeekDay: function addWeekDay(x, y, letter, played) {
-          var circle = game.add.graphics(x, y)
-
-          // checking if the user didn't play that day
-          if (played == false) {
-            // adding a gray circle with the letter of the day
-            circle.beginFill(0xffffff, 0.18)
-            circle.drawCircle(0, 0, 26)
-            circle.endFill()
-            this.addWeekText(x, y - 7, letter, 0.8)
-
-            return
-          }
-
-          // adding the green circle and its shadow
-          circle.beginFill(0x000000, 0.5)
-          circle.drawCircle(1, 1, 26)
-          circle.beginFill(0x2cb01a, 1)
-          circle.drawCircle(0, 0, 26)
-          circle.endFill()
-
-          // adding the check mark
-          circle.lineStyle(3.5, 0xffffff, 1)
-          circle.moveTo(-5.75, 0)
-          circle.lineTo(-1.75, 4)
-          circle.lineTo(5.75, -4)
-        },
-
-        addWeekText: function addWeekText(x, y, textValue, alpha) {
-          // adding the text shadow
-          var shadow = game.add.bitmapText(
-            0,
-            y + 1,
-            "ArialBlackShadow",
-            textValue,
-            14
-          )
-          shadow.height = 16
-          shadow.tint = 0x000000
-          shadow.alpha = alpha
-          shadow.position.x = x - shadow.width / 2 + 1
-
-          // adding the text
-          var text = game.add.bitmapText(0, y, "ArialBlackShadow", textValue, 14)
-          text.height = 16
-          text.alpha = alpha
-          text.position.x = x - text.width / 2
         },
 
         playGame: function playGame(sprite, pointer, isOver) {
@@ -1899,19 +1777,6 @@
           // loading the settings
           game.state.start(
             "PixelGym.Settings",
-            Phaser.Plugin.StateTransition.Out.SlideLeft
-          )
-        },
-
-        showPrivacy: function showPrivacy(sprite, pointer, isOver) {
-          // preventing going any further if the button was released outside of its area
-          if (isOver == false) {
-            return
-          }
-
-          // loading the privacy policy
-          game.state.start(
-            "PixelGym.Privacy",
             Phaser.Plugin.StateTransition.Out.SlideLeft
           )
         },
@@ -2235,6 +2100,8 @@
           this.settingsPressedTime = null
           this.settingsBackButton = null
           this.settingsBackButtonIcon = null
+          this.settingsPrivacyPolicyText = null
+          this.settingsPrivacyPolicyButton = null
         },
 
         create: function create() {
@@ -2327,6 +2194,43 @@
             this.settingsBackButton.width / 2 -
             this.settingsBackButtonIcon.width / 2 -
             1
+
+          // adding the privacy policy text
+          this.settingsPrivacyPolicyText = game.add.bitmapText(
+            0,
+            513,
+            "ArialBlackShadow",
+            t("privacy_policy"),
+            15
+          )
+          this.settingsPrivacyPolicyText.height = 11
+          this.settingsPrivacyPolicyText.width =
+            this.settingsPrivacyPolicyText.width * 0.75
+          this.settingsPrivacyPolicyText.position.x =
+            game.width - this.settingsPrivacyPolicyText.width - 10
+          this.settingsPrivacyPolicyText.position.y =
+            game.height - this.settingsPrivacyPolicyText.height - 10
+
+          // adding the privacy policy button
+          this.settingsPrivacyPolicyButton = game.add.graphics(0, 0)
+          this.settingsPrivacyPolicyButton.beginFill(0x000000, 0)
+          this.settingsPrivacyPolicyButton.drawRect(
+            0,
+            0,
+            this.settingsPrivacyPolicyText.width + 25,
+            35
+          )
+          this.settingsPrivacyPolicyButton.endFill()
+          this.settingsPrivacyPolicyButton.position.x =
+            game.width - this.settingsPrivacyPolicyButton.width
+          this.settingsPrivacyPolicyButton.position.y =
+            game.height - this.settingsPrivacyPolicyButton.height
+          this.settingsPrivacyPolicyButton.inputEnabled = true
+          this.settingsPrivacyPolicyButton.input.useHandCursor = true
+          this.settingsPrivacyPolicyButton.events.onInputUp.add(
+            this.showPrivacy,
+            this
+          )
         },
 
         update: function update() {
@@ -2344,6 +2248,19 @@
         resumed: function resumed() {
           // releasing the arrow because the finger could be lifted during the pause
           this.releaseArrow()
+        },
+
+        showPrivacy: function showPrivacy(sprite, pointer, isOver) {
+          // preventing going any further if the button was released outside of its area
+          if (isOver == false) {
+            return
+          }
+
+          // loading the privacy policy
+          game.state.start(
+            "PixelGym.Privacy",
+            Phaser.Plugin.StateTransition.Out.SlideLeft
+          )
         },
 
         addWeight: function addWeight() {
@@ -2571,7 +2488,7 @@
           this.privacyBackButton.onInputUp.add(function (sprite, pointer, isOver) {
             if (isOver == true) {
               game.state.start(
-                "PixelGym.Menu",
+                "PixelGym.Settings",
                 Phaser.Plugin.StateTransition.Out.SlideRight
               )
             }
