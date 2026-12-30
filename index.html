@@ -98,6 +98,8 @@
           app_web_title: "on the Web to do aerobics with your camera!",
           subtitle1: "Aerobics with your camera.",
           subtitle2: "Easy, fast and free.",
+          week: "You played this week",
+          week_days: "MTWTFSS",
           privacy_policy: "Privacy policy",
           new_game: "NEW GAME",
           select_difficulty: "Select a difficulty",
@@ -152,6 +154,8 @@
           app_web_title: "en la Web para hacer aerobics con tu c\xE1mara!",
           subtitle1: "Aerobics con tu c\xE1mara.",
           subtitle2: "F\xE1cil, r\xE1pido y gratis.",
+          week: "Jugaste esta semana",
+          week_days: "LMMJVSD",
           privacy_policy: "Pol\xEDtica de privacidad",
           new_game: "NUEVA PARTIDA",
           select_difficulty: "Selecciona una dificultad",
@@ -1614,6 +1618,12 @@
           this.menuMainSubtitle2.position.x =
             game.width / 2 - this.menuMainSubtitle2.width / 2
 
+          // checking if the user has statistics
+          if (Object.keys(getStatistics()).length > 0) {
+            // adding the days played this week
+            this.addWeek()
+          }
+
           // adding the play button
           this.menuMainPlayButton = game.add.button(0, 480, "imageButton")
           this.menuMainPlayButton.position.x =
@@ -1733,6 +1743,79 @@
 
           // stopping the webcam
           stopWebcam()
+        },
+
+        addWeek: function addWeek() {
+          var statistics = getStatistics()
+          var today = new Date()
+
+          // adding the week text
+          this.addWeekText(game.width / 2, 390, t("week"), 1)
+
+          // adding the days from monday to sunday
+          for (var i = 0; i < 7; i++) {
+            var date = new Date(
+              today.getFullYear(),
+              today.getMonth(),
+              today.getDate() - ((today.getDay() + 6) % 7) + i
+            )
+
+            this.addWeekDay(
+              game.width / 2 + (i - 3) * 36,
+              431,
+              t("week_days").charAt(i),
+              statistics[getStatisticsDay(date)] != null
+            )
+          }
+        },
+
+        addWeekDay: function addWeekDay(x, y, letter, played) {
+          var circle = game.add.graphics(x, y)
+
+          // checking if the user didn't play that day
+          if (played == false) {
+            // adding a gray circle with the letter of the day
+            circle.beginFill(0xffffff, 0.18)
+            circle.drawCircle(0, 0, 26)
+            circle.endFill()
+            this.addWeekText(x, y - 7, letter, 0.8)
+
+            return
+          }
+
+          // adding the green circle and its shadow
+          circle.beginFill(0x000000, 0.5)
+          circle.drawCircle(1, 1, 26)
+          circle.beginFill(0x2cb01a, 1)
+          circle.drawCircle(0, 0, 26)
+          circle.endFill()
+
+          // adding the check mark
+          circle.lineStyle(3.5, 0xffffff, 1)
+          circle.moveTo(-5.75, 0)
+          circle.lineTo(-1.75, 4)
+          circle.lineTo(5.75, -4)
+        },
+
+        addWeekText: function addWeekText(x, y, textValue, alpha) {
+          // adding the text shadow
+          var shadow = game.add.bitmapText(
+            0,
+            y + 1,
+            "ArialBlackShadow",
+            textValue,
+            14
+          )
+          shadow.height = 16
+          shadow.tint = 0x000000
+          shadow.alpha = alpha
+          shadow.position.x = x - shadow.width / 2 + 1
+
+          // adding the text
+          var text = game.add.bitmapText(0, y, "ArialBlackShadow", textValue, 14)
+          text.height = 16
+          text.alpha = alpha
+          text.position.x = x - text.width / 2
         },
 
         playGame: function playGame(sprite, pointer, isOver) {
