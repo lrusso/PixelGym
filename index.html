@@ -3148,7 +3148,7 @@
             this.hitCounter = this.hitCounter + 1
 
             // checking if the instructor audio must be played
-            if (this.hitCounter % 10 == 0) {
+            if (GAME_VOICES_ENABLED == true && this.hitCounter % 10 == 0) {
               // playing the instructor audio
               this.playInstructorAudio()
             } else {
@@ -3301,11 +3301,19 @@
                 },
                 this
               )
+            } else {
+              // playing the lose heart sound
+              this.playLoseHeart()
             }
           }
         },
 
         playLoseHeart: function playLoseHeart() {
+          // checking if the music and the voices are disabled (the game is muted)
+          if (GAME_MUSIC_ENABLED == false && GAME_VOICES_ENABLED == false) {
+            return
+          }
+
           // checking if the audio player is created
           if (this.audioPlayer != null) {
             // destroying the audio player
@@ -3498,6 +3506,11 @@
         },
 
         playHitSound: function playHitSound() {
+          // checking if the music and the voices are disabled (the game is muted)
+          if (GAME_MUSIC_ENABLED == false && GAME_VOICES_ENABLED == false) {
+            return
+          }
+
           // checking if the audio player is created
           if (this.audioPlayer != null) {
             // destroying the audio player
@@ -3628,6 +3641,11 @@
 
           // making the animations last the same on every screen refresh rate
           game.tweens.frameBased = true
+
+          // releasing the right button, because a ctrl + click presses it and never releases it
+          game.input.mouse.mouseUpCallback = function (event) {
+            game.input.mousePointer.rightButton.stop(event)
+          }
 
           // starting the game preloader
           game.state.start("PixelGym.Preloader")
