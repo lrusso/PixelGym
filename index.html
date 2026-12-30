@@ -366,6 +366,21 @@
 
           // checking if there a is a webcam stream and if the webcam is ready for detection
           if (localStream && webcamReadyToDetect == true) {
+            // checking if the game is running without showing the differences
+            if (howToPlayMode == false && debugMode == false) {
+              // showing the webcam frame
+              drawWebcam()
+
+              // checking if there is nothing to hit (the first image is always needed to start the game)
+              if (imgData != null && isAnyCornerVisible() == false) {
+                // clearing the previous images, so what changes in the meantime is not a hit
+                imgDataPrev = []
+
+                // not going any further because there is nothing to hit
+                return
+              }
+            }
+
             // setting the canvas snapshot and final (difference) resolution
             canvasSnapshot.width = finalImageWidth
             canvasSnapshot.height = finalImageHeight
@@ -488,46 +503,19 @@
                 game.state.states["PixelGym.HowToPlay"].webcamData.dirty = true
               }
 
-              // checking if the game is not over
-              if (game.state.states["PixelGym.Game"].isGameOver == false) {
-                // checking if the game is running in debug mode
-                if (debugMode == true) {
-                  // checking if the debug frame must be shown
-                  if (showDebugFrame == true) {
-                    // showing the debug frame
-                    game.state.states["PixelGym.Game"].webcamData.context.drawImage(
-                      canvasDiff,
-                      0,
-                      0
-                    )
-                  }
-                } else {
-                  // flipping the image horizontally
-                  game.state.states["PixelGym.Game"].webcamData.context.translate(
-                    240,
-                    0
-                  )
-                  game.state.states["PixelGym.Game"].webcamData.context.scale(-1, 1)
-
-                  // showing the webcam frame
+              // checking if the game is running in debug mode and if it's not over
+              if (
+                debugMode == true &&
+                game.state.states["PixelGym.Game"].isGameOver == false
+              ) {
+                // checking if the debug frame must be shown
+                if (showDebugFrame == true) {
+                  // showing the debug frame
                   game.state.states["PixelGym.Game"].webcamData.context.drawImage(
-                    video,
+                    canvasDiff,
                     0,
-                    0,
-                    video.offsetWidth,
-                    video.offsetHeight,
-                    0,
-                    0,
-                    240,
-                    180
-                  )
-
-                  // flipping the image horizontally
-                  game.state.states["PixelGym.Game"].webcamData.context.translate(
-                    240,
                     0
                   )
-                  game.state.states["PixelGym.Game"].webcamData.context.scale(-1, 1)
                 }
 
                 // setting that new content was inserted
@@ -556,6 +544,46 @@
             }
           }
         } catch (err) {}
+      }
+
+      function drawWebcam() {
+        // checking if the game is over
+        if (game.state.states["PixelGym.Game"].isGameOver == true) {
+          return
+        }
+
+        var webcamData = game.state.states["PixelGym.Game"].webcamData
+
+        // flipping the image horizontally
+        webcamData.context.translate(240, 0)
+        webcamData.context.scale(-1, 1)
+
+        // showing the webcam frame
+        webcamData.context.drawImage(
+          video,
+          0,
+          0,
+          video.offsetWidth,
+          video.offsetHeight,
+          0,
+          0,
+          240,
+          180
+        )
+
+        // flipping the image horizontally
+        webcamData.context.translate(240, 0)
+        webcamData.context.scale(-1, 1)
+
+        // setting that new content was inserted
+        webcamData.dirty = true
+      }
+
+      function isAnyCornerVisible() {
+        // checking every corner
+        return game.state.states["PixelGym.Game"].corners.some(function (corner) {
+          return corner.sprite.alpha > 0
+        })
       }
 
       function checkRegionForMovement(x1, y1) {
@@ -896,16 +924,18 @@
         // setting that the corner was hit
         corner.hit = true
 
-        // waiting 200 ms
-        game.time.events.add(200, function () {
-          // setting that the corner was not hit
-          corner.hit = false
-        })
-
         return true
       }
 
       function fadeCorner(corner, alphaValue) {
+        // checking if a new balloon must be shown where the previous one was hit
+        if (alphaValue == 1 && corner.hit == true) {
+          // starting from scratch, so the same balloon can never be hit twice
+          game.tweens.removeFrom(corner.sprite)
+          corner.sprite.alpha = 0
+          corner.hit = false
+        }
+
         // showing (1) or hiding (0) the corner
         game.add
           .tween(corner.sprite)
@@ -2906,8 +2936,17 @@
         },
 
         updateCornerBlock: function updateCornerBlock(a) {
-          // setting the corner as hit
-          hitCorner(this.corners[a - 1])
+          // getting the corner
+          var corner = this.corners[a - 1]
+
+          // checking if the corner was hit
+          if (hitCorner(corner) == true) {
+            // waiting 200 ms
+            game.time.events.add(200, function () {
+              // setting that the corner was not hit, because it's always visible
+              corner.hit = false
+            })
+          }
         },
 
         goBack: function goBack(sprite, pointer, isOver) {
