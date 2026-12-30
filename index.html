@@ -2131,7 +2131,7 @@
 
           // adding the music toggle
           this.addToggle(
-            82,
+            80,
             t("settings_music"),
             GAME_MUSIC_ENABLED,
             function (enabled) {
@@ -2150,7 +2150,7 @@
 
           // adding the voices toggle
           this.addToggle(
-            132,
+            134,
             t("settings_voices"),
             GAME_VOICES_ENABLED,
             function (enabled) {
@@ -2214,17 +2214,17 @@
             poundsSetting == null ? USER_LANG != "es" : poundsSetting == "true"
 
           // adding the label
-          var label = addCenteredText(t("settings_weight"), 246, 14, 17)
+          var label = addCenteredText(t("settings_weight"), 257, 18, 22)
           label.tint = 0xbf462d
 
           // adding the value box
-          var box = game.add.sprite(0, 339, "imageGameOverScoreBox")
+          var box = game.add.sprite(0, 355, "imageGameOverScoreBox")
           box.width = 110
           box.height = 45
           box.position.x = game.width / 2 - box.width / 2
 
           // adding the value
-          var text = addCenteredText("0", 348, 25, 30)
+          var text = addCenteredText("0", 364, 25, 30)
           text.tint = 0x007fe6
 
           function getValue() {
@@ -2257,17 +2257,17 @@
           showWeight()
 
           // adding the up arrow
-          this.addArrow(game.width / 2, 273, -90, function (step) {
+          this.addArrow(game.width / 2, 289, -90, function (step) {
             changeWeight((Math.floor(getValue() / step) + 1) * step)
           })
 
           // adding the down arrow
-          this.addArrow(game.width / 2, 392, 90, function (step) {
+          this.addArrow(game.width / 2, 408, 90, function (step) {
             changeWeight((Math.ceil(getValue() / step) - 1) * step)
           })
 
           // adding the pounds toggle
-          this.addToggle(182, t("settings_pounds"), pounds, function (enabled) {
+          this.addToggle(188, t("settings_pounds"), pounds, function (enabled) {
             // saving the unit preference
             pounds = enabled
             setSetting("USER_POUNDS_ENABLED", enabled)
