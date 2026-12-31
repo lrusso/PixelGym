@@ -3756,22 +3756,42 @@
           // making the score smaller if it has more than 3 digits
           var size = Math.min(126, 420 / text.length)
 
-          // adding the user score (the first 16 copies are its border)
-          for (var i = 0; i < 17; i++) {
-            var score = game.add.bitmapText(
-              0,
-              254 - size / 2,
-              "ArialBlackWhiteNumbers",
-              text,
-              size
-            )
-            score.position.x = game.width / 2 - score.width / 2
-            if (i < 16) {
-              score.position.x += 4 * Math.cos((i * Math.PI) / 8)
-              score.position.y += 4 * Math.sin((i * Math.PI) / 8)
-              score.tint = borderColor
+          // empty pixels that the font has at the left and at the right of each digit
+          var emptyLeft = [5, 10, 3, 4, 2, 4, 5, 5, 5, 4]
+          var emptyRight = [5, 22, 5, 5, 2, 4, 4, 5, 5, 5]
+
+          // getting the position of each digit
+          var positions = []
+          var width = 0
+          for (var i = 0; i < text.length; i++) {
+            if (i > 0) {
+              var empty = emptyRight[text.charAt(i - 1)] + emptyLeft[text.charAt(i)]
+
+              // adding 1 pixel, or more to have 1 pixel between their 4 pixel borders
+              width += Math.max(1, 9 - (empty * size) / 126)
             }
-            this.gameOverBackground.addChild(score)
+            positions.push(width)
+            width += (84 * size) / 126
+          }
+          var left = Math.round(game.width / 2 - width / 2)
+
+          // adding the user score (the first 16 copies are its border)
+          for (i = 0; i < 17; i++) {
+            for (var j = 0; j < text.length; j++) {
+              var score = game.add.bitmapText(
+                left + positions[j],
+                254 - size / 2,
+                "ArialBlackWhiteNumbers",
+                text.charAt(j),
+                size
+              )
+              if (i < 16) {
+                score.position.x += 4 * Math.cos((i * Math.PI) / 8)
+                score.position.y += 4 * Math.sin((i * Math.PI) / 8)
+                score.tint = borderColor
+              }
+              this.gameOverBackground.addChild(score)
+            }
           }
         },
 
