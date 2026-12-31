@@ -2051,8 +2051,8 @@
             }
           }, this)
 
-          // adding the button icon
-          var icon = game.add.sprite(x, 91, "imageMenuPlay")
+          // adding the button icon (1 pixel towards its tip to look centered)
+          var icon = game.add.sprite(x + step, 91, "imageMenuPlay")
           icon.anchor.x = 0.5
           icon.anchor.y = 0.5
           icon.scale.x = 0.42
