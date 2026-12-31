@@ -2057,19 +2057,19 @@
           // adding the record (it's not limited to the last 30 days)
           this.statisticsRecordText = addCenteredText(
             t("statistics_record"),
-            489,
-            10,
-            10.5
+            488,
+            11,
+            11.5
           )
           this.statisticsRecordText.tint = 0x9a5600
           this.statisticsRecordValue = addCenteredText("0", 486, 16.5, 17)
           this.statisticsRecordValue.tint = 0xd97800
 
           // adding the spanish accents to the record text
-          this.statisticsRecordTextAccent1 = addCenteredText("\xB4", 486, 10, 10.5)
+          this.statisticsRecordTextAccent1 = addCenteredText("\xB4", 485, 11, 11.5)
           this.statisticsRecordTextAccent1.tint = 0x9a5600
           this.statisticsRecordTextAccent1.visible = USER_LANG == "es"
-          this.statisticsRecordTextAccent2 = addCenteredText("\xB4", 486, 10, 10.5)
+          this.statisticsRecordTextAccent2 = addCenteredText("\xB4", 485, 11, 11.5)
           this.statisticsRecordTextAccent2.tint = 0x9a5600
           this.statisticsRecordTextAccent2.visible = USER_LANG == "es"
 
@@ -2275,8 +2275,8 @@
             this.statisticsRecordText.width + 9 + this.statisticsRecordValue.width
           var recordX = Math.round(game.width / 2 - recordWidth / 2)
           this.statisticsRecordText.position.x = recordX
-          this.statisticsRecordTextAccent1.position.x = recordX + 10
-          this.statisticsRecordTextAccent2.position.x = recordX + 79
+          this.statisticsRecordTextAccent1.position.x = recordX + 11
+          this.statisticsRecordTextAccent2.position.x = recordX + 87
           this.statisticsRecordValue.position.x =
             recordX + this.statisticsRecordText.width + 9
 
