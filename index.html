@@ -2469,8 +2469,8 @@
           button.onInputUp.add(this.releaseArrow, this)
           button.onInputOut.add(this.releaseArrow, this)
 
-          // adding the button icon
-          var icon = game.add.sprite(x, y + 26, "imageMenuPlay")
+          // adding the button icon (the down arrow is 1 pixel lower to look centered)
+          var icon = game.add.sprite(x, y + (angle == 90 ? 27 : 26), "imageMenuPlay")
           icon.anchor.x = 0.5
           icon.anchor.y = 0.5
           icon.scale.x = 0.62
