@@ -1921,8 +1921,6 @@
           this.statisticsCaloriesValue = null
           this.statisticsTotalsLines = null
           this.statisticsChart = null
-          this.statisticsChartTopText = null
-          this.statisticsChartHalfText = null
           this.statisticsBackButton = null
           this.statisticsBackButtonIcon = null
         },
@@ -1975,29 +1973,25 @@
           this.addDifficultyArrow(260, 0, 1)
 
           // adding the totals of the last 30 days and the record
-          this.statisticsPointsValue = this.addTotal(127, t("statistics_points"))
-          this.statisticsAverageValue = this.addTotal(158, t("statistics_average"))
-          this.statisticsRecordValue = this.addTotal(189, t("statistics_record"))
+          this.statisticsPointsValue = this.addTotal(131, t("statistics_points"))
+          this.statisticsAverageValue = this.addTotal(173, t("statistics_average"))
+          this.statisticsRecordValue = this.addTotal(215, t("statistics_record"))
           this.statisticsActiveDaysValue = this.addTotal(
-            220,
+            257,
             t("statistics_active_days")
           )
-          this.statisticsCaloriesValue = this.addTotal(251, t("statistics_calories"))
+          this.statisticsCaloriesValue = this.addTotal(299, t("statistics_calories"))
 
           // adding the lines between the totals
-          this.statisticsTotalsLines = game.add.graphics(36, 152)
+          this.statisticsTotalsLines = game.add.graphics(36, 162)
           this.statisticsTotalsLines.beginFill(0x7a3b1c, 0.2)
           for (var i = 0; i < 4; i++) {
-            this.statisticsTotalsLines.drawRect(0, i * 31, 248, 1)
+            this.statisticsTotalsLines.drawRect(0, i * 42, 248, 1)
           }
           this.statisticsTotalsLines.endFill()
 
           // adding the chart
-          this.statisticsChart = game.add.graphics(68, 301)
-
-          // adding the chart values
-          this.statisticsChartTopText = this.addChartText("", 296)
-          this.statisticsChartHalfText = this.addChartText("", 373)
+          this.statisticsChart = game.add.graphics(36, 365)
 
           // adding the first, the middle and the last day of the chart
           this.addChartDay(0)
@@ -2067,14 +2061,6 @@
           }, this)
         },
 
-        addChartText: function addChartText(textValue, y) {
-          // adding the text
-          var text = game.add.bitmapText(0, y, "ArialBlackWhite", textValue, 10)
-          text.tint = 0x7a3b1c
-
-          return text
-        },
-
         addTotal: function addTotal(y, textValue) {
           // adding the text
           var text = addCenteredText(textValue, y + 3, 14, 17)
@@ -2099,19 +2085,23 @@
           var date = this.getChartDate(index)
 
           // adding the text
-          var text = this.addChartText(
+          var text = game.add.bitmapText(
+            0,
+            462,
+            "ArialBlackWhite",
             date.getDate() +
               " " +
               t("statistics_months").substr(date.getMonth() * 3, 3),
-            462
+            10
           )
+          text.tint = 0x7a3b1c
 
-          // placing the text below its bar without exceeding the chart sides
-          text.position.x = 68 + ((208 - text.width) * index) / 29
+          // placing the text below its day without exceeding the chart sides
+          text.position.x = 36 + ((248 - text.width) * index) / 29
         },
 
         getChartDate: function getChartDate(index) {
-          // getting the date of a bar (0: 29 days ago, 29: today)
+          // getting the date of a day of the chart (0: 29 days ago, 29: today)
           var today = this.statisticsToday
 
           return new Date(
@@ -2143,7 +2133,6 @@
           var statistics = getStatistics()
           var points = []
           var pointsTotal = 0
-          var pointsMax = 0
           var activeDays = 0
           var colors = { easy: 0x2cb01a, normal: 0xff7a00, hard: 0xff4565 }
           var weight = Number(getSetting("USER_WEIGHT")) || 0
@@ -2152,32 +2141,26 @@
           // (a hit in hard costs the same as in normal, but there are more hits per minute)
           var calories = { easy: 0.0007, normal: 0.0012, hard: 0.0012 }
 
-          // showing the difficulty with the same color of the chart bars
+          // showing the difficulty with the same color of the chart
           this.statisticsDifficulty = difficulty
           this.statisticsDifficultyText.setText(t(difficulty))
           this.statisticsDifficultyText.tint = colors[difficulty]
           this.statisticsDifficultyText.position.x =
             game.width / 2 - this.statisticsDifficultyText.width / 2
 
-          // getting the points of every day
+          // getting the points accumulated until every day
           for (var i = 0; i < 30; i++) {
             var day = statistics[getStatisticsDay(this.getChartDate(i))] || {}
+            var dayPoints = day[difficulty] || 0
 
-            points[i] = day[difficulty] || 0
-            pointsTotal = pointsTotal + points[i]
-            pointsMax = Math.max(pointsMax, points[i])
+            pointsTotal = pointsTotal + dayPoints
+            points[i] = pointsTotal
 
             // checking if the user played that day
-            if (points[i] > 0) {
+            if (dayPoints > 0) {
               activeDays = activeDays + 1
             }
           }
-
-          // rounding up the top value of the chart (100, 120, 140... 200, 300, 400...),
-          // so the highest bar never ends below the half of the chart
-          var unit = Math.pow(10, String(pointsMax).length - 1)
-          var step = Math.max(2, pointsMax < unit * 2 ? unit / 5 : unit)
-          var chartTop = Math.ceil(pointsMax / step) * step || 10
 
           // updating the totals (the average only counts the days the user played,
           // and the calories can't be estimated without the weight)
@@ -2198,34 +2181,30 @@
               : "-"
           )
 
-          // updating the chart values
-          this.statisticsChartTopText.setText(String(chartTop))
-          this.statisticsChartTopText.position.x =
-            62 - this.statisticsChartTopText.width
-          this.statisticsChartHalfText.setText(String(chartTop / 2))
-          this.statisticsChartHalfText.position.x =
-            62 - this.statisticsChartHalfText.width
-
-          // drawing the chart lines
+          // drawing the chart base
           this.statisticsChart.clear()
-          this.statisticsChart.beginFill(0x7a3b1c, 0.25)
-          this.statisticsChart.drawRect(0, 0, 208, 1)
-          this.statisticsChart.drawRect(0, 77, 208, 1)
-          this.statisticsChart.endFill()
           this.statisticsChart.beginFill(0x7a3b1c, 1)
-          this.statisticsChart.drawRect(0, 154, 208, 1)
+          this.statisticsChart.drawRect(0, 90, 248, 1)
           this.statisticsChart.endFill()
 
-          // drawing the chart bars
-          this.statisticsChart.beginFill(colors[difficulty], 1)
-          points.forEach(function (value, index) {
-            var height = Math.ceil((value * 154) / chartTop)
-
-            if (height > 0) {
-              this.statisticsChart.drawRect(index * 7, 154 - height, 5, height)
+          // checking if there are points to show
+          if (pointsTotal > 0) {
+            // drawing the line of the accumulated points
+            this.statisticsChart.lineStyle(3, colors[difficulty], 1)
+            this.statisticsChart.moveTo(1, 90 - (points[0] * 90) / pointsTotal)
+            for (var j = 1; j < 30; j++) {
+              this.statisticsChart.lineTo(
+                1 + (j * 242) / 29,
+                90 - (points[j] * 90) / pointsTotal
+              )
             }
-          }, this)
-          this.statisticsChart.endFill()
+
+            // drawing the point of today
+            this.statisticsChart.lineStyle(0)
+            this.statisticsChart.beginFill(colors[difficulty], 1)
+            this.statisticsChart.drawCircle(243, 0, 10)
+            this.statisticsChart.endFill()
+          }
         },
       }
 
