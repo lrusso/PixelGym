@@ -433,6 +433,15 @@
               return
             }
 
+            // checking if the differences don't have to be shown
+            if (howToPlayMode == false && debugMode == false) {
+              // looking for movement only in the corners
+              checkCorners(imgData.data, imgDataPrev[version].data)
+
+              // not going any further because there is nothing to show
+              return
+            }
+
             // getting the snapshot image size
             var length = imgData.data.length
 
@@ -544,6 +553,83 @@
             }
           }
         } catch (err) {}
+      }
+
+      function checkCorners(newPixels, oldPixels) {
+        var w = finalCornerWidth
+        var h = finalCornerHeight
+        var flashChecked = false
+
+        // checking every corner (1: top left, 2: top right, 3: bottom left, 4: bottom right)
+        for (var a = 1; a <= 4; a++) {
+          // getting the corner position
+          var x = a == 1 || a == 3 ? 0 : finalImageWidth - w
+          var y = a == 1 || a == 2 ? 0 : finalImageHeight - h
+
+          // checking if the user hit the corner
+          if (isAreaMoving(newPixels, oldPixels, x, y, w, h, 5) == true) {
+            // checking only once if the webcam flashed
+            if (flashChecked == false && isFlash(newPixels, oldPixels) == true) {
+              // not going any further because of the flash
+              return
+            }
+
+            // setting that the webcam didn't flash
+            flashChecked = true
+
+            // if there was a movement, update the corner block
+            updateCornerBlock(a)
+          }
+        }
+      }
+
+      function isFlash(newPixels, oldPixels) {
+        var w = finalImageWidth
+        var h = finalImageHeight
+
+        // checking the full image
+        return isAreaMoving(newPixels, oldPixels, 0, 0, w, h, flashIndicator)
+      }
+
+      function isAreaMoving(newPixels, oldPixels, x1, y1, width, height, limit) {
+        // pixel counter
+        var pixelsChanged = 0
+
+        // checking every row of the area
+        for (var y = y1; y < y1 + height; y++) {
+          // getting where the row starts and ends
+          var i = (y * finalImageWidth + x1) * 4
+          var rowEnd = i + width * 4
+
+          // checking every pixel of the row
+          while (i < rowEnd) {
+            // getting the difference between both images (red + green + blue)
+            var difference =
+              newPixels[i] +
+              newPixels[i + 1] +
+              newPixels[i + 2] -
+              oldPixels[i] -
+              oldPixels[i + 1] -
+              oldPixels[i + 2]
+
+            // checking if there was a pixel color movement
+            if (difference > 30 || difference < -30) {
+              // updating the counter
+              pixelsChanged = pixelsChanged + 1
+
+              // checking if the amount of pixels changed are enough
+              if (pixelsChanged > limit) {
+                // returning that there was movement
+                return true
+              }
+            }
+
+            i = i + 4
+          }
+        }
+
+        // returning that there was no movement
+        return false
       }
 
       function drawWebcam() {
@@ -3894,19 +3980,6 @@
           game.state.add("PixelGym.Difficulty", PixelGym.Difficulty)
           game.state.add("PixelGym.HowToPlay", PixelGym.HowToPlay)
           game.state.add("PixelGym.Game", PixelGym.Game)
-
-          // setting what will happen when the state changes
-          game.state.onStateChange.add(function () {
-            // ignoring the clicks during the transition, otherwise a double click will press a button of the next screen
-            // the disclaimer has no buttons, so its clicks are always accepted
-            game.input.enabled = game.state.current == "PixelGym.Disclaimer"
-
-            // waiting 600 ms
-            game.time.events.add(600, function () {
-              // accepting clicks again
-              game.input.enabled = true
-            })
-          })
 
           // making the animations last the same on every screen refresh rate
           game.tweens.frameBased = true
