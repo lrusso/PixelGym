@@ -3756,20 +3756,11 @@
           }
           context.fill()
 
-          // drawing the new record title
-          var gradient = context.createLinearGradient(0, 92, 0, 150)
-          gradient.addColorStop(0, "#ff5a6e")
-          gradient.addColorStop(1, "#c71f3a")
-          context.fillStyle = gradient
-          context.shadowColor = "rgba(60, 25, 10, 0.45)"
-          context.shadowBlur = 5
-          context.shadowOffsetY = 3
-          context.beginPath()
-          context.moveTo(30, 95)
-          context.quadraticCurveTo(160, 89, 290, 95)
-          context.lineTo(288, 128)
-          context.quadraticCurveTo(160, 157, 32, 128)
-          context.fill()
+          // drawing the game over title twice to make it brighter
+          var image = game.cache.getImage("imageGameOverTitle")
+          context.drawImage(image, 30, 92, 260, 58)
+          context.globalCompositeOperation = "screen"
+          context.drawImage(image, 30, 92, 260, 58)
 
           // hiding the game over title
           this.gameOverTitle.visible = false
