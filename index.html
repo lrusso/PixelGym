@@ -3370,7 +3370,7 @@
           this.gameOverBackground.addChild(this.gameOverImage)
 
           // adding the game over title
-          this.gameOverTitle = game.add.sprite(0, 92, "imageGameOverTitle")
+          this.gameOverTitle = game.add.sprite(0, 68, "imageGameOverTitle")
           this.gameOverTitle.width = 260
           this.gameOverTitle.height = 58
           this.gameOverTitle.position.x =
@@ -3378,13 +3378,13 @@
           this.gameOverBackground.addChild(this.gameOverTitle)
 
           // adding the game over label
-          this.gameOverLabel = addCenteredText(t("game_over"), 104.5, 24, 25)
+          this.gameOverLabel = addCenteredText(t("game_over"), 80.5, 24, 25)
           this.gameOverBackground.addChild(this.gameOverLabel)
 
           // adding the game over highscore label
           this.gameOverHighScoreText = game.add.bitmapText(
             0,
-            367,
+            343,
             "ArialBlackWhite",
             t("high_score"),
             17
@@ -3397,7 +3397,7 @@
           // adding the game over highscore value
           this.gameOverHighScoreValue = game.add.bitmapText(
             0,
-            392,
+            368,
             "ArialBlackWhiteBig",
             this.getHighscore(),
             40
@@ -3410,7 +3410,7 @@
           // adding the game over score label
           this.gameOverScoreText = game.add.bitmapText(
             0,
-            185.5,
+            161.5,
             "ArialBlackWhite",
             t("your_score"),
             20
@@ -3421,7 +3421,7 @@
           this.gameOverBackground.addChild(this.gameOverScoreText)
 
           // adding the restart game button
-          this.gameOverButtonRestart = game.add.button(0, 465, "imageButton")
+          this.gameOverButtonRestart = game.add.button(0, 441, "imageButton")
           this.gameOverButtonRestart.scale.x = 1.1
           this.gameOverButtonRestart.scale.y = 1.1
           this.gameOverButtonRestart.position.x =
@@ -3447,7 +3447,7 @@
           // checking if the browser can share
           if (navigator.share) {
             // adding the share game button
-            this.gameOverButtonShare = game.add.button(0, 465, "imageButton")
+            this.gameOverButtonShare = game.add.button(0, 441, "imageButton")
             this.gameOverButtonShare.scale.x = 1.1
             this.gameOverButtonShare.scale.y = 1.1
             this.gameOverButtonShare.position.x = game.width / 2 + 14
@@ -3715,12 +3715,12 @@
         paintGameOver: function paintGameOver(topColor, bottomColor) {
           var context = this.gameOverData.context
 
-          // filling the space below the score with a gradient
-          var gradient = context.createLinearGradient(0, 64, 0, game.height)
+          // filling the screen with a gradient
+          var gradient = context.createLinearGradient(0, 0, 0, game.height)
           gradient.addColorStop(0, topColor)
           gradient.addColorStop(1, bottomColor)
           context.fillStyle = gradient
-          context.fillRect(0, 64, game.width, game.height - 64)
+          context.fillRect(0, 0, game.width, game.height)
         },
 
         addGameOverScore: function addGameOverScore(offsetX, offsetY, color) {
@@ -3732,7 +3732,7 @@
           // adding the user score
           var score = game.add.bitmapText(
             0,
-            278 - size / 2 + offsetY,
+            254 - size / 2 + offsetY,
             "ArialBlackWhiteNumbers",
             text,
             size
@@ -3752,10 +3752,10 @@
           context.fillStyle = "rgba(255, 255, 255, 0.22)"
           context.beginPath()
           for (var i = 0; i < 22; i++) {
-            context.moveTo(160, 284)
+            context.moveTo(160, 260)
             context.arc(
               160,
-              284,
+              260,
               460,
               (i * Math.PI) / 11,
               ((i + 0.5) * Math.PI) / 11
@@ -3765,9 +3765,9 @@
 
           // drawing the game over title twice to make it brighter
           var image = game.cache.getImage("imageGameOverTitle")
-          context.drawImage(image, 30, 92, 260, 58)
+          context.drawImage(image, 30, 68, 260, 58)
           context.globalCompositeOperation = "screen"
-          context.drawImage(image, 30, 92, 260, 58)
+          context.drawImage(image, 30, 68, 260, 58)
 
           // hiding the game over title
           this.gameOverTitle.visible = false
