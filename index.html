@@ -2037,19 +2037,10 @@
 
         addDifficultyArrow: function addDifficultyArrow(x, angle, step) {
           // adding the button
-          var button = game.add.button(0, 73, "imageButton")
+          var button = game.add.sprite(0, 73, "imageButton")
           button.scale.x = 0.42
           button.scale.y = 0.42
           button.position.x = x - button.width / 2
-          button.onInputUp.add(function (sprite, pointer, isOver) {
-            // checking if the button was released inside of its area
-            if (isOver == true) {
-              // showing the previous or the next difficulty (after the last one comes the first one)
-              var difficulties = ["easy", "normal", "hard"]
-              var index = difficulties.indexOf(this.statisticsDifficulty) + step
-              this.showDifficulty(difficulties[(index + 3) % 3])
-            }
-          }, this)
 
           // adding the button icon (1 pixel towards its tip to look centered)
           var icon = game.add.sprite(x + step, 91, "imageMenuPlay")
@@ -2058,6 +2049,22 @@
           icon.scale.x = 0.42
           icon.scale.y = 0.42
           icon.angle = angle
+
+          // adding the touch area (a transparent button as big as the weight arrows)
+          var area = game.add.button(0, 64, "imageButton")
+          area.scale.x = 0.62
+          area.scale.y = 0.62
+          area.position.x = x - area.width / 2
+          area.alpha = 0
+          area.onInputUp.add(function (sprite, pointer, isOver) {
+            // checking if the area was released inside of its limits
+            if (isOver == true) {
+              // showing the previous or the next difficulty (after the last one comes the first one)
+              var difficulties = ["easy", "normal", "hard"]
+              var index = difficulties.indexOf(this.statisticsDifficulty) + step
+              this.showDifficulty(difficulties[(index + 3) % 3])
+            }
+          }, this)
         },
 
         addChartText: function addChartText(textValue, y) {
