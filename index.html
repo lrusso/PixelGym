@@ -1922,6 +1922,7 @@
           this.statisticsTotalsLines = null
           this.statisticsChart = null
           this.statisticsChartValues = null
+          this.statisticsChartDays = null
           this.statisticsBackButton = null
           this.statisticsBackButtonIcon = null
         },
@@ -1992,7 +1993,7 @@
           this.statisticsTotalsLines.endFill()
 
           // adding the chart
-          this.statisticsChart = game.add.graphics(68, 365)
+          this.statisticsChart = game.add.graphics(0, 365)
 
           // adding the values of the chart lines
           this.statisticsChartValues = [
@@ -2002,9 +2003,11 @@
           ]
 
           // adding the first, the middle and the last day of the chart
-          this.addChartDay(0)
-          this.addChartDay(15)
-          this.addChartDay(29)
+          this.statisticsChartDays = [
+            this.addChartDay(0),
+            this.addChartDay(15),
+            this.addChartDay(29),
+          ]
 
           // showing the points of the last difficulty played
           this.showDifficulty(this.getLastDifficulty())
@@ -2112,8 +2115,7 @@
           )
           text.tint = 0x7a3b1c
 
-          // placing the text below its day without exceeding the chart sides
-          text.position.x = 68 + ((216 - text.width) * index) / 29
+          return text
         },
 
         getChartDate: function getChartDate(index) {
@@ -2205,12 +2207,6 @@
               : "-"
           )
 
-          // drawing the chart base
-          this.statisticsChart.clear()
-          this.statisticsChart.beginFill(0x7a3b1c, 1)
-          this.statisticsChart.drawRect(0, 90, 216, 1)
-          this.statisticsChart.endFill()
-
           // getting the points between the chart lines (a round number)
           var step = Math.ceil(pointsMax / 3)
           var stepUnit = Math.max(1, Math.pow(10, String(step).length - 1) / 2)
@@ -2224,18 +2220,41 @@
             values = [0, 50, 100]
           }
 
+          // getting the space for the values (the last one is always the widest)
+          this.statisticsChartValues[2].setText(String(values[2]))
+          var valuesWidth = Math.ceil(this.statisticsChartValues[2].width)
+
+          // placing the chart between the values and the right side
+          var chartX = 36 + valuesWidth + 5
+          var chartWidth = 284 - chartX
+          this.statisticsChart.position.x = chartX
+
+          // placing the days below the chart without exceeding its sides
+          var chartDays = [0, 15, 29]
+          for (var d = 0; d < 3; d++) {
+            var dayText = this.statisticsChartDays[d]
+            dayText.position.x =
+              chartX + ((chartWidth - dayText.width) * chartDays[d]) / 29
+          }
+
+          // drawing the chart base
+          this.statisticsChart.clear()
+          this.statisticsChart.beginFill(0x7a3b1c, 1)
+          this.statisticsChart.drawRect(0, 90, chartWidth, 1)
+          this.statisticsChart.endFill()
+
           // drawing the chart lines with their values (the chart base is the zero)
           this.statisticsChart.beginFill(0x7a3b1c, 0.22)
           for (var k = 0; k < 3; k++) {
             var lineY = Math.round(88 - (values[k] * 88) / values[2])
 
             if (values[k] > 0) {
-              this.statisticsChart.drawRect(0, lineY, 216, 1)
+              this.statisticsChart.drawRect(0, lineY, chartWidth, 1)
             }
 
             var value = this.statisticsChartValues[k]
             value.setText(String(values[k]))
-            value.position.x = 63 - value.width
+            value.position.x = chartX - 5 - value.width
             value.position.y = 361 + lineY
           }
           this.statisticsChart.endFill()
@@ -2246,7 +2265,7 @@
           this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / values[2])
           for (var j = 1; j < 30; j++) {
             this.statisticsChart.lineTo(
-              (j * 212) / 29,
+              (j * (chartWidth - 4)) / 29,
               88 - (points[j] * 88) / values[2]
             )
           }
@@ -2255,7 +2274,7 @@
           this.statisticsChart.lineStyle(0)
           this.statisticsChart.beginFill(colors[difficulty], 1)
           this.statisticsChart.drawCircle(
-            212,
+            chartWidth - 4,
             88 - (points[29] * 88) / values[2],
             10
           )
