@@ -2189,13 +2189,14 @@
 
           // checking if there are points to show
           if (pointsTotal > 0) {
-            // drawing the line of the accumulated points
+            // drawing the line of the accumulated points over the base (webgl draws it
+            // half a pixel to the right, so it starts before to be aligned with the base)
             this.statisticsChart.lineStyle(3, colors[difficulty], 1)
-            this.statisticsChart.moveTo(1, 90 - (points[0] * 90) / pointsTotal)
+            this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / pointsTotal)
             for (var j = 1; j < 30; j++) {
               this.statisticsChart.lineTo(
-                1 + (j * 242) / 29,
-                90 - (points[j] * 90) / pointsTotal
+                (j * 243) / 29,
+                88 - (points[j] * 88) / pointsTotal
               )
             }
 
