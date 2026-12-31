@@ -1921,6 +1921,7 @@
           this.statisticsCaloriesValue = null
           this.statisticsTotalsLines = null
           this.statisticsChart = null
+          this.statisticsChartValues = null
           this.statisticsBackButton = null
           this.statisticsBackButtonIcon = null
         },
@@ -1991,7 +1992,14 @@
           this.statisticsTotalsLines.endFill()
 
           // adding the chart
-          this.statisticsChart = game.add.graphics(36, 365)
+          this.statisticsChart = game.add.graphics(68, 365)
+
+          // adding the values of the chart lines
+          this.statisticsChartValues = [
+            this.addChartValue(420),
+            this.addChartValue(390),
+            this.addChartValue(361),
+          ]
 
           // adding the first, the middle and the last day of the chart
           this.addChartDay(0)
@@ -2080,6 +2088,14 @@
           value.position.x = 284 - value.width
         },
 
+        addChartValue: function addChartValue(y) {
+          // adding the text
+          var text = game.add.bitmapText(0, y, "ArialBlackWhite", "0", 10)
+          text.tint = 0x7a3b1c
+
+          return text
+        },
+
         addChartDay: function addChartDay(index) {
           // getting the date
           var date = this.getChartDate(index)
@@ -2097,7 +2113,7 @@
           text.tint = 0x7a3b1c
 
           // placing the text below its day without exceeding the chart sides
-          text.position.x = 36 + ((248 - text.width) * index) / 29
+          text.position.x = 68 + ((216 - text.width) * index) / 29
         },
 
         getChartDate: function getChartDate(index) {
@@ -2192,7 +2208,31 @@
           // drawing the chart base
           this.statisticsChart.clear()
           this.statisticsChart.beginFill(0x7a3b1c, 1)
-          this.statisticsChart.drawRect(0, 90, 248, 1)
+          this.statisticsChart.drawRect(0, 90, 216, 1)
+          this.statisticsChart.endFill()
+
+          // getting the points between the chart lines (a round number)
+          var step = Math.ceil(pointsMax / 3)
+          var stepUnit = Math.max(1, Math.pow(10, String(step).length - 1) / 2)
+          step = Math.ceil(step / stepUnit) * stepUnit
+
+          // drawing the chart lines and showing their values if there are points
+          this.statisticsChart.beginFill(0x7a3b1c, 0.22)
+          for (var k = 0; k < 3; k++) {
+            var value = this.statisticsChartValues[k]
+            value.setText(String(step * (k + 1)))
+            value.position.x = 63 - value.width
+            value.visible = pointsTotal > 0
+
+            if (pointsTotal > 0) {
+              this.statisticsChart.drawRect(
+                0,
+                Math.round((88 / 3) * (2 - k)),
+                216,
+                1
+              )
+            }
+          }
           this.statisticsChart.endFill()
 
           // checking if there are points to show
@@ -2200,18 +2240,22 @@
             // drawing the line of the accumulated points over the base (webgl draws it
             // half a pixel to the right, so it starts before to be aligned with the base)
             this.statisticsChart.lineStyle(3, colors[difficulty], 1)
-            this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / pointsMax)
+            this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / (step * 3))
             for (var j = 1; j < 30; j++) {
               this.statisticsChart.lineTo(
-                (j * 243) / 29,
-                88 - (points[j] * 88) / pointsMax
+                (j * 212) / 29,
+                88 - (points[j] * 88) / (step * 3)
               )
             }
 
             // drawing the point of today
             this.statisticsChart.lineStyle(0)
             this.statisticsChart.beginFill(colors[difficulty], 1)
-            this.statisticsChart.drawCircle(243, 88 - (points[29] * 88) / pointsMax, 10)
+            this.statisticsChart.drawCircle(
+              212,
+              88 - (points[29] * 88) / (step * 3),
+              10
+            )
             this.statisticsChart.endFill()
           }
         },
