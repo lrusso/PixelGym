@@ -2133,6 +2133,8 @@
           var statistics = getStatistics()
           var points = []
           var pointsTotal = 0
+          var pointsAccumulated = 0
+          var pointsMax = 0
           var activeDays = 0
           var colors = { easy: 0x2cb01a, normal: 0xff7a00, hard: 0xff4565 }
           var weight = Number(getSetting("USER_WEIGHT")) || 0
@@ -2154,12 +2156,18 @@
             var dayPoints = day[difficulty] || 0
 
             pointsTotal = pointsTotal + dayPoints
-            points[i] = pointsTotal
+            pointsAccumulated = pointsAccumulated + dayPoints
 
             // checking if the user played that day
             if (dayPoints > 0) {
               activeDays = activeDays + 1
+            } else {
+              // going back to zero because the user didn't play that day
+              pointsAccumulated = 0
             }
+
+            points[i] = pointsAccumulated
+            pointsMax = Math.max(pointsMax, pointsAccumulated)
           }
 
           // updating the totals (the average only counts the days the user played,
@@ -2192,18 +2200,18 @@
             // drawing the line of the accumulated points over the base (webgl draws it
             // half a pixel to the right, so it starts before to be aligned with the base)
             this.statisticsChart.lineStyle(3, colors[difficulty], 1)
-            this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / pointsTotal)
+            this.statisticsChart.moveTo(-0.5, 88 - (points[0] * 88) / pointsMax)
             for (var j = 1; j < 30; j++) {
               this.statisticsChart.lineTo(
                 (j * 243) / 29,
-                88 - (points[j] * 88) / pointsTotal
+                88 - (points[j] * 88) / pointsMax
               )
             }
 
             // drawing the point of today
             this.statisticsChart.lineStyle(0)
             this.statisticsChart.beginFill(colors[difficulty], 1)
-            this.statisticsChart.drawCircle(243, 0, 10)
+            this.statisticsChart.drawCircle(243, 88 - (points[29] * 88) / pointsMax, 10)
             this.statisticsChart.endFill()
           }
         },
