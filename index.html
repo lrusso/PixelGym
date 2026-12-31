@@ -3369,7 +3369,7 @@
 
           // adding the game over image
           this.gameOverData = game.make.bitmapData(game.width, game.height)
-          this.paintGameOver("#fdebcf", "#f0cda4")
+          this.paintGameOver("#3f9aa5", "#134b57")
           this.gameOverImage = game.add.sprite(0, 0, this.gameOverData)
           this.gameOverBackground.addChild(this.gameOverImage)
 
@@ -3395,7 +3395,6 @@
           )
           this.gameOverHighScoreText.position.x =
             game.width / 2 - this.gameOverHighScoreText.width / 2
-          this.gameOverHighScoreText.tint = 0x7a3b1c
           this.gameOverBackground.addChild(this.gameOverHighScoreText)
 
           // adding the game over highscore value
@@ -3408,7 +3407,6 @@
           )
           this.gameOverHighScoreValue.position.x =
             game.width / 2 - this.gameOverHighScoreValue.width / 2
-          this.gameOverHighScoreValue.tint = 0xd98a00
           this.gameOverBackground.addChild(this.gameOverHighScoreValue)
 
           // adding the game over score label
@@ -3421,7 +3419,6 @@
           )
           this.gameOverScoreText.position.x =
             game.width / 2 - this.gameOverScoreText.width / 2
-          this.gameOverScoreText.tint = 0xbf462d
           this.gameOverBackground.addChild(this.gameOverScoreText)
 
           // adding the restart game button
@@ -3436,7 +3433,7 @@
           // adding the restart game button icon
           this.gameOverButtonRestartIcon = game.add.sprite(
             0,
-            this.gameOverButtonRestart.position.y + 27,
+            this.gameOverButtonRestart.position.y + 26,
             "imageGameRestart"
           )
           this.gameOverButtonRestartIcon.scale.x = 0.96
@@ -3646,15 +3643,6 @@
             // stopping the webcam
             stopWebcam()
 
-            // checking if there is a new record
-            if (this.isNewRecord == true) {
-              // showing the new record
-              this.showNewRecord()
-            } else {
-              // adding the user score
-              this.addGameOverScore(0, 0, 0x007fe6)
-            }
-
             // loading the high score (the score is used if it couldn't be saved)
             this.gameOverHighScoreValue.text = Math.max(
               this.getHighscore(),
@@ -3667,6 +3655,18 @@
             // centering the high user score
             this.gameOverHighScoreValue.position.x =
               game.width / 2 - this.gameOverHighScoreValue.width / 2
+
+            // checking if there is a new record
+            if (this.isNewRecord == true) {
+              // showing the new record
+              this.showNewRecord()
+            } else {
+              // adding the sun rays
+              this.addGameOverRays(0.1)
+
+              // adding the user score
+              this.addGameOverScore(0x0a2c34)
+            }
 
             // disabling the go back button
             this.backButton.inputEnabled = false
@@ -3727,32 +3727,10 @@
           context.fillRect(0, 0, game.width, game.height)
         },
 
-        addGameOverScore: function addGameOverScore(offsetX, offsetY, color) {
-          var text = String(this.scoreValue)
-
-          // making the score smaller if it has more than 3 digits
-          var size = Math.min(126, 420 / text.length)
-
-          // adding the user score
-          var score = game.add.bitmapText(
-            0,
-            254 - size / 2 + offsetY,
-            "ArialBlackWhiteNumbers",
-            text,
-            size
-          )
-          score.position.x = game.width / 2 - score.width / 2 + offsetX
-          score.tint = color
-          this.gameOverBackground.addChild(score)
-        },
-
-        showNewRecord: function showNewRecord() {
-          // painting the background with gold
-          this.paintGameOver("#ffdf7a", "#f0a400")
-
+        addGameOverRays: function addGameOverRays(opacity) {
           // adding the sun rays
           this.gameOverRays = game.add.graphics(160, 260)
-          this.gameOverRays.beginFill(0xffffff, 0.22)
+          this.gameOverRays.beginFill(0xffffff, opacity)
           for (var i = 0; i < 22; i++) {
             var angle = (i * Math.PI) / 11
             var angleEnd = angle + Math.PI / 22
@@ -3770,6 +3748,39 @@
           game.add
             .tween(this.gameOverRays)
             .to({ angle: 360 }, 44000, Phaser.Easing.Linear.None, true, 0, -1)
+        },
+
+        addGameOverScore: function addGameOverScore(borderColor) {
+          var text = String(this.scoreValue)
+
+          // making the score smaller if it has more than 3 digits
+          var size = Math.min(126, 420 / text.length)
+
+          // adding the user score (the first 16 copies are its border)
+          for (var i = 0; i < 17; i++) {
+            var score = game.add.bitmapText(
+              0,
+              254 - size / 2,
+              "ArialBlackWhiteNumbers",
+              text,
+              size
+            )
+            score.position.x = game.width / 2 - score.width / 2
+            if (i < 16) {
+              score.position.x += 4 * Math.cos((i * Math.PI) / 8)
+              score.position.y += 4 * Math.sin((i * Math.PI) / 8)
+              score.tint = borderColor
+            }
+            this.gameOverBackground.addChild(score)
+          }
+        },
+
+        showNewRecord: function showNewRecord() {
+          // painting the background with gold
+          this.paintGameOver("#ffdf7a", "#f0a400")
+
+          // adding the sun rays
+          this.addGameOverRays(0.22)
 
           // drawing the game over title
           var image = game.cache.getImage("imageGameOverTitle")
@@ -3778,7 +3789,7 @@
 
           // making the colors of the title brighter, without changing its transparency
           var pixels = this.gameOverTitleData.context.getImageData(0, 0, 260, 58)
-          for (i = 0; i < pixels.data.length; i++) {
+          for (var i = 0; i < pixels.data.length; i++) {
             if (i % 4 != 3) {
               pixels.data[i] = 255 - Math.pow(255 - pixels.data[i], 2) / 255
             }
@@ -3794,20 +3805,13 @@
           this.gameOverLabel.position.x =
             game.width / 2 - this.gameOverLabel.width / 2
 
-          // changing the color of the high score
+          // changing the color of the texts
+          this.gameOverScoreText.tint = 0xbf462d
+          this.gameOverHighScoreText.tint = 0x7a3b1c
           this.gameOverHighScoreValue.tint = 0x7a3b1c
 
-          // adding the border of the user score
-          for (i = 0; i < 16; i++) {
-            this.addGameOverScore(
-              4 * Math.cos((i * Math.PI) / 8),
-              4 * Math.sin((i * Math.PI) / 8),
-              0xa86a00
-            )
-          }
-
           // adding the user score
-          this.addGameOverScore(0, 0, 0xffffff)
+          this.addGameOverScore(0xa86a00)
         },
 
         playLoseHeart: function playLoseHeart() {
