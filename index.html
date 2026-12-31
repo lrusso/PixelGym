@@ -128,6 +128,7 @@
           statistics: "STATISTICS",
           statistics_points: "Points",
           statistics_active_days: "Active days",
+          statistics_record: "Best score",
           statistics_average: "Average per day",
           statistics_calories: "Approx. calories",
           statistics_months: "JanFebMarAprMayJunJulAugSepOctNovDec",
@@ -214,6 +215,7 @@
           statistics: "ESTADISTICAS",
           statistics_points: "Puntos",
           statistics_active_days: "D\xEDas activos",
+          statistics_record: "R\xE9cord",
           statistics_average: "Promedio por d\xEDa",
           statistics_calories: "Calor\xEDas aprox.",
           statistics_months: "enefebmarabrmayjunjulagosepoctnovdic",
@@ -1913,6 +1915,7 @@
           this.statisticsFilters = []
           this.statisticsPointsValue = null
           this.statisticsActiveDaysValue = null
+          this.statisticsRecordValue = null
           this.statisticsAverageValue = null
           this.statisticsCaloriesValue = null
           this.statisticsChart = null
@@ -1967,12 +1970,17 @@
           this.addFilter(116, "imageDifficultyNormal", t("normal"), "normal")
           this.addFilter(207, "imageDifficultyHard", t("hard"), "hard")
 
-          // adding the totals of the last 30 days
-          this.statisticsPointsValue = this.addTotal(94, 128, t("statistics_points"))
+          // adding the totals of the last 30 days and the record
+          this.statisticsPointsValue = this.addTotal(69, 128, t("statistics_points"))
           this.statisticsActiveDaysValue = this.addTotal(
-            226,
+            160,
             128,
             t("statistics_active_days")
+          )
+          this.statisticsRecordValue = this.addTotal(
+            251,
+            128,
+            t("statistics_record")
           )
           this.statisticsAverageValue = this.addTotal(
             94,
@@ -2152,14 +2160,21 @@
             }
           }
 
-          // rounding up the top value of the chart (10, 20, 30... 100, 200, 300...)
+          // rounding up the top value of the chart (100, 120, 140... 200, 300, 400...),
+          // so the highest bar never ends below the half of the chart
           var unit = Math.pow(10, String(pointsMax).length - 1)
-          var chartTop = Math.max(10, Math.ceil(pointsMax / unit) * unit)
+          var step = Math.max(2, pointsMax < unit * 2 ? unit / 5 : unit)
+          var chartTop = Math.ceil(pointsMax / step) * step || 10
 
           // updating the totals (the average only counts the days the user played,
           // and the calories can't be estimated without the weight)
-          this.setTotal(this.statisticsPointsValue, 94, pointsTotal)
-          this.setTotal(this.statisticsActiveDaysValue, 226, activeDays + "/30")
+          this.setTotal(this.statisticsPointsValue, 69, pointsTotal)
+          this.setTotal(this.statisticsActiveDaysValue, 160, activeDays + "/30")
+          this.setTotal(
+            this.statisticsRecordValue,
+            251,
+            game.state.states["PixelGym.Game"].getHighscore(difficulty)
+          )
           this.setTotal(
             this.statisticsAverageValue,
             94,
@@ -3768,9 +3783,11 @@
           }
         },
 
-        getHighscore: function getHighscore() {
+        getHighscore: function getHighscore(difficulty) {
           try {
-            var name = "highscorePixelGym" + DIFFICULTY_SELECTED_SUFFIX
+            // using the selected difficulty by default
+            var name =
+              "highscorePixelGym" + (difficulty || DIFFICULTY_SELECTED_SUFFIX)
             var nameEQ = name + "="
             var ca = document.cookie.split(";")
 
