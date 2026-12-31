@@ -921,8 +921,9 @@
           return false
         }
 
-        // setting that the corner was hit
+        // setting that the corner was hit and not missed
         corner.hit = true
+        corner.missed = false
 
         return true
       }
@@ -3427,12 +3428,15 @@
             this.corners.forEach(function (corner) {
               // checking if the corner is visible and was not hit
               if (corner.sprite.alpha == 1 && corner.hit == false) {
+                // setting that the corner is being missed
+                corner.missed = true
+
                 // waiting 200 ms
                 game.time.events.add(
                   200,
                   function () {
                     // checking if the corner was not hit while it was disappearing
-                    if (corner.hit == false) {
+                    if (corner.missed == true) {
                       // losing 1 heart
                       this.loseHeart()
                     }
