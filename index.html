@@ -3397,8 +3397,8 @@
         },
 
         updateCornerBlock: function updateCornerBlock(a) {
-          // checking if the corner was hit
-          if (hitCorner(this.corners[a - 1]) == true) {
+          // checking if the game is not paused and if the corner was hit
+          if (game.paused == false && hitCorner(this.corners[a - 1]) == true) {
             // updating the score
             this.updateScore(this.scoreValue + 1)
 
@@ -3437,6 +3437,10 @@
                   function () {
                     // checking if the corner was not hit while it was disappearing
                     if (corner.missed == true) {
+                      // hiding the corner, so it can't be hit after losing the heart
+                      game.tweens.removeFrom(corner.sprite)
+                      corner.sprite.alpha = 0
+
                       // losing 1 heart
                       this.loseHeart()
                     }
