@@ -1912,7 +1912,8 @@
           this.statisticsTitleBackground = null
           this.statisticsTitleText = null
           this.statisticsTitleTextAccent = null
-          this.statisticsFilters = []
+          this.statisticsDifficulty = null
+          this.statisticsDifficultyText = null
           this.statisticsPointsValue = null
           this.statisticsActiveDaysValue = null
           this.statisticsRecordValue = null
@@ -1966,10 +1967,12 @@
             this.statisticsTitleText.position.x + 67
           this.statisticsTitleTextAccent.visible = USER_LANG == "es"
 
-          // adding the buttons to filter the chart by difficulty
-          this.addFilter(25, "imageDifficultyEasy", t("easy"), "easy")
-          this.addFilter(116, "imageDifficultyNormal", t("normal"), "normal")
-          this.addFilter(207, "imageDifficultyHard", t("hard"), "hard")
+          // adding the difficulty text
+          this.statisticsDifficultyText = addCenteredText("0", 78, 22, 27)
+
+          // adding the arrows to change the difficulty
+          this.addDifficultyArrow(60, 180, -1)
+          this.addDifficultyArrow(260, 0, 1)
 
           // adding the totals of the last 30 days and the record
           this.statisticsPointsValue = this.addTotal(127, t("statistics_points"))
@@ -2032,25 +2035,29 @@
             1
         },
 
-        addFilter: function addFilter(x, imageName, textValue, difficulty) {
+        addDifficultyArrow: function addDifficultyArrow(x, angle, step) {
           // adding the button
-          var button = game.add.sprite(x, 73, imageName)
-          button.scale.x = 0.34
+          var button = game.add.button(0, 73, "imageButton")
+          button.scale.x = 0.42
           button.scale.y = 0.42
-          button.inputEnabled = true
-          button.input.useHandCursor = true
-          button.events.onInputUp.add(function (sprite, pointer, isOver) {
+          button.position.x = x - button.width / 2
+          button.onInputUp.add(function (sprite, pointer, isOver) {
             // checking if the button was released inside of its area
             if (isOver == true) {
-              this.showDifficulty(difficulty)
+              // showing the previous or the next difficulty (after the last one comes the first one)
+              var difficulties = ["easy", "normal", "hard"]
+              var index = difficulties.indexOf(this.statisticsDifficulty) + step
+              this.showDifficulty(difficulties[(index + 3) % 3])
             }
           }, this)
 
-          // adding the button text
-          var text = addCenteredText(textValue, 84, 13, 16)
-          text.position.x = x + button.width / 2 - text.width / 2
-
-          this.statisticsFilters.push({ button: button, difficulty: difficulty })
+          // adding the button icon
+          var icon = game.add.sprite(x, 91, "imageMenuPlay")
+          icon.anchor.x = 0.5
+          icon.anchor.y = 0.5
+          icon.scale.x = 0.42
+          icon.scale.y = 0.42
+          icon.angle = angle
         },
 
         addChartText: function addChartText(textValue, y) {
@@ -2138,10 +2145,12 @@
           // (a hit in hard costs the same as in normal, but there are more hits per minute)
           var calories = { easy: 0.0007, normal: 0.0012, hard: 0.0012 }
 
-          // highlighting the button of the selected difficulty
-          this.statisticsFilters.forEach(function (filter) {
-            filter.button.alpha = filter.difficulty == difficulty ? 1 : 0.5
-          })
+          // showing the difficulty with the same color of the chart bars
+          this.statisticsDifficulty = difficulty
+          this.statisticsDifficultyText.setText(t(difficulty))
+          this.statisticsDifficultyText.tint = colors[difficulty]
+          this.statisticsDifficultyText.position.x =
+            game.width / 2 - this.statisticsDifficultyText.width / 2
 
           // getting the points of every day
           for (var i = 0; i < 30; i++) {
