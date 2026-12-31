@@ -3180,7 +3180,9 @@
         this.gameOverBackground = null
         this.gameOverData = null
         this.gameOverImage = null
+        this.gameOverRays = null
         this.gameOverTitle = null
+        this.gameOverTitleData = null
         this.gameOverHighScoreText = null
         this.gameOverHighScoreValue = null
         this.gameOverScoreText = null
@@ -3241,7 +3243,9 @@
           this.gameOverBackground = null
           this.gameOverData = null
           this.gameOverImage = null
+          this.gameOverRays = null
           this.gameOverTitle = null
+          this.gameOverTitleData = null
           this.gameOverHighScoreText = null
           this.gameOverHighScoreValue = null
           this.gameOverScoreText = null
@@ -3743,34 +3747,47 @@
         },
 
         showNewRecord: function showNewRecord() {
-          var context = this.gameOverData.context
-
           // painting the background with gold
           this.paintGameOver("#ffdf7a", "#f0a400")
 
-          // drawing the sun rays
-          context.fillStyle = "rgba(255, 255, 255, 0.22)"
-          context.beginPath()
+          // adding the sun rays
+          this.gameOverRays = game.add.graphics(160, 260)
+          this.gameOverRays.beginFill(0xffffff, 0.22)
           for (var i = 0; i < 22; i++) {
-            context.moveTo(160, 260)
-            context.arc(
-              160,
-              260,
-              460,
-              (i * Math.PI) / 11,
-              ((i + 0.5) * Math.PI) / 11
+            var angle = (i * Math.PI) / 11
+            var angleEnd = angle + Math.PI / 22
+            this.gameOverRays.moveTo(0, 0)
+            this.gameOverRays.lineTo(400 * Math.cos(angle), 400 * Math.sin(angle))
+            this.gameOverRays.lineTo(
+              400 * Math.cos(angleEnd),
+              400 * Math.sin(angleEnd)
             )
           }
-          context.fill()
+          this.gameOverRays.endFill()
+          this.gameOverBackground.addChildAt(this.gameOverRays, 1)
 
-          // drawing the game over title twice to make it brighter
+          // rotating the sun rays forever (a full turn takes 44 seconds)
+          game.add
+            .tween(this.gameOverRays)
+            .to({ angle: 360 }, 44000, Phaser.Easing.Linear.None, true, 0, -1)
+
+          // drawing the game over title
           var image = game.cache.getImage("imageGameOverTitle")
-          context.drawImage(image, 30, 68, 260, 58)
-          context.globalCompositeOperation = "screen"
-          context.drawImage(image, 30, 68, 260, 58)
+          this.gameOverTitleData = game.make.bitmapData(260, 58)
+          this.gameOverTitleData.context.drawImage(image, 0, 0, 260, 58)
 
-          // hiding the game over title
-          this.gameOverTitle.visible = false
+          // making the colors of the title brighter, without changing its transparency
+          var pixels = this.gameOverTitleData.context.getImageData(0, 0, 260, 58)
+          for (i = 0; i < pixels.data.length; i++) {
+            if (i % 4 != 3) {
+              pixels.data[i] = 255 - Math.pow(255 - pixels.data[i], 2) / 255
+            }
+          }
+          this.gameOverTitleData.context.putImageData(pixels, 0, 0)
+
+          // showing the brighter title
+          this.gameOverTitle.loadTexture(this.gameOverTitleData)
+          this.gameOverTitle.scale.setTo(1, 1)
 
           // updating the title label
           this.gameOverLabel.text = t("new_record")
@@ -4056,6 +4073,14 @@
           this.gameOverData.baseTexture.destroy()
           this.gameOverData.destroy()
           this.gameOverData = null
+
+          // checking if the new record title was created
+          if (this.gameOverTitleData != null) {
+            // releasing the new record title bitmap data
+            this.gameOverTitleData.baseTexture.destroy()
+            this.gameOverTitleData.destroy()
+            this.gameOverTitleData = null
+          }
 
           // checking if the audio player is created
           if (this.audioPlayer != null) {
