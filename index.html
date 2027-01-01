@@ -299,7 +299,7 @@
       var video = document.createElement("video")
       var canvasSnapshot = document.createElement("canvas")
       var canvasDiff = document.createElement("canvas")
-      var contextSnapshot = canvasSnapshot.getContext("2d")
+      var contextSnapshot = canvasSnapshot.getContext("2d", { alpha: false })
       var contextDiff = canvasDiff.getContext("2d")
 
       // playing the webcam video inside the page (otherwise iPhones open it in full screen)
@@ -311,6 +311,12 @@
       var finalCornerWidth = Math.floor(finalImageWidth * 0.27)
       var finalCornerHeight = Math.floor(finalImageHeight * 0.2)
       var flashIndicator = Math.floor(finalImageWidth * finalImageHeight * 0.3)
+
+      // setting the canvas snapshot and final (difference) resolution only once
+      canvasSnapshot.width = finalImageWidth
+      canvasSnapshot.height = finalImageHeight
+      canvasDiff.width = finalImageWidth
+      canvasDiff.height = finalImageHeight
 
       var localStream = null
       var imgData = null
@@ -387,15 +393,12 @@
               }
             }
 
-            // setting the canvas snapshot and final (difference) resolution
-            canvasSnapshot.width = finalImageWidth
-            canvasSnapshot.height = finalImageHeight
-            canvasDiff.width = finalImageWidth
-            canvasDiff.height = finalImageHeight
-
             // flipping the image horizontally
-            contextSnapshot.translate(finalImageWidth, 0)
-            contextSnapshot.scale(-1, 1)
+            contextSnapshot.setTransform(-1, 0, 0, 1, finalImageWidth, 0)
+
+            // clearing the previous image, so it is not used again if the webcam
+            // stops sending images
+            contextSnapshot.clearRect(0, 0, finalImageWidth, finalImageHeight)
 
             // resizing the webcam screenshot
             contextSnapshot.drawImage(
@@ -418,13 +421,17 @@
               finalImageHeight
             )
 
-            // getting the snapshot data
-            imgData = contextSnapshot.getImageData(
-              0,
-              0,
-              canvasSnapshot.width,
-              canvasSnapshot.height
-            )
+            // getting a copy only if the differences will be written on it, or if
+            // this is the first image: the game waits for it to start, and the first
+            // readings of a canvas are the slowest
+            if (imgData == null || howToPlayMode == true || debugMode == true) {
+              imgData = contextSnapshot.getImageData(
+                0,
+                0,
+                finalImageWidth,
+                finalImageHeight
+              )
+            }
 
             // updating the image version reference
             if (version == 0) {
@@ -442,7 +449,7 @@
             // checking if the differences don't have to be shown
             if (howToPlayMode == false && debugMode == false) {
               // looking for movement only in the corners
-              checkCorners(imgData.data, imgDataPrev[version].data)
+              checkCorners(imgDataPrev[1 - version].data, imgDataPrev[version].data)
 
               // not going any further because there is nothing to show
               return
