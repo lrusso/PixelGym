@@ -778,9 +778,6 @@
         // stopping any previous webcam stream or request
         stopWebcam()
 
-        // keeping the screen on while playing
-        startWakeLock()
-
         // clearing any previous webcam error
         webcamError = false
         webcamDenied = false
@@ -874,6 +871,10 @@
         wakeLockEnabled = true
         requestWakeLock()
         document.addEventListener("visibilitychange", onVisibilityChange)
+
+        // safari only accepts the request in a touch, so it's requested again there
+        window.addEventListener("touchend", requestWakeLock, true)
+        window.addEventListener("click", requestWakeLock, true)
       }
 
       function requestWakeLock() {
@@ -1458,6 +1459,9 @@
         },
 
         create: function create() {
+          // keeping the screen on since the game starts
+          startWakeLock()
+
           // setting the logo offset
           var logoOffset = 20
 
