@@ -6,11 +6,11 @@
 // 2) every frame of the video is drawn again at 1080 x 1920, with what the real game did in that frame
 // 3) the music and the sounds are mixed, each one in the moment when the real game played it
 // 4) ffmpeg joins the frames and the sound
-var fs = require("fs"),
-  http = require("http"),
-  os = require("os"),
-  path = require("path"),
-  childProcess = require("child_process")
+var fs = require("fs")
+var http = require("http")
+var os = require("os")
+var path = require("path")
+var childProcess = require("child_process")
 
 var FOLDER = __dirname // the folder of the game, where this file is
 var CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -24,31 +24,38 @@ var TOTAL_FRAMES = (GAME_SECONDS + CARD_SECONDS) * 60
 var FIRST_TURN_FRAME = 188 // frame of the match where the first turn starts
 var LEAD_FRAMES = 18 // frames of the video before the first turn
 var FIRST_BEAT = 0.308 // second of the video with the first beat of the music
+// what the pages need to know
+var SETTINGS = JSON.stringify({
+  turns: TURNS,
+  gameSeconds: GAME_SECONDS,
+  firstTurnFrame: FIRST_TURN_FRAME,
+  leadFrames: LEAD_FRAMES,
+  firstBeat: FIRST_BEAT,
+})
 var PAGES_PER_LANGUAGE = 3 // pages drawing at the same time, for each language
 
 // ---------------------------------------------------------------- the woman and her room (runs in the page)
-function drawingCode() {
+function createDrawing() {
   // the cartoon player and her room. everything is a pure function of the time, in units of the game (camera area: 320 x 505)
   // EV = [{t: second of the impact, c: 1 top left | 2 top right | 3 bottom left | 4 bottom right | 0 both top}], BEAT = seconds per beat, B0 = first beat
-  var CW = 320,
-    CH = 505,
-    EV = [],
-    BEAT = 0.375,
-    B0 = 0.308,
-    END_TIME = 1e9,
-    START_TIME = 0
-  var SKIN = "#ffd9bd",
-    SKIN_DARK = "#f0b492",
-    OUTLINE = "#4a2b2a",
-    HAIR = "#ffd75e",
-    HAIR_DARK = "#eeb02f",
-    HAIR_LIGHT = "#fff0a8",
-    TOP = "#ff4f8b",
-    TOP_DARK = "#d92f6c",
-    LEGGINGS = "#39407a",
-    LEGGINGS_DARK = "#272c59",
-    SHOE = "#ffffff",
-    SHOE_DARK = "#cfd6ea"
+  var EV = []
+  var BEAT = 0.375
+  var B0 = 0.308
+  var END_TIME = 1e9
+  var START_TIME = 0
+
+  var SKIN = "#ffd9bd"
+  var SKIN_DARK = "#f0b492"
+  var OUTLINE = "#4a2b2a"
+  var HAIR = "#ffd75e"
+  var HAIR_DARK = "#eeb02f"
+  var HAIR_LIGHT = "#fff0a8"
+  var TOP = "#ff4f8b"
+  var TOP_DARK = "#d92f6c"
+  var LEGGINGS = "#39407a"
+  var LEGGINGS_DARK = "#272c59"
+  var SHOE = "#ffffff"
+  var SHOE_DARK = "#cfd6ea"
 
   function keepBetween(x, a, b) {
     return x < a ? a : x > b ? b : x
@@ -64,8 +71,9 @@ function drawingCode() {
     return [mix(a[0], b[0], k), mix(a[1], b[1], k)]
   }
   function rotatePoint(p, a) {
-    var c = Math.cos(a),
-      s = Math.sin(a)
+    var c = Math.cos(a)
+    var s = Math.sin(a)
+
     return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]
   }
   function addPoints(a, b) {
@@ -79,64 +87,75 @@ function drawingCode() {
 
   // how much of a hit there is at this time: pre = getting ready, s = reaching the balloon
   function hitForce(d) {
-    var pre = smooth(-0.38, -0.2, d) * (1 - smooth(-0.2, -0.08, d)),
-      s = 0
-    if (d > -0.21 && d <= 0.02)
+    var pre = smooth(-0.38, -0.2, d) * (1 - smooth(-0.2, -0.08, d))
+    var s = 0
+
+    if (d > -0.21 && d <= 0.02) {
       s = overshoot(Math.pow(keepBetween((d + 0.21) / 0.21, 0, 1), 1.7))
-    else if (d > 0.02 && d < 0.1) s = 1
-    else if (d >= 0.1 && d < 0.46) s = 1 - smooth(0.1, 0.46, d)
+    } else if (d > 0.02 && d < 0.1) {
+      s = 1
+    } else if (d >= 0.1 && d < 0.46) {
+      s = 1 - smooth(0.1, 0.46, d)
+    }
     return [pre, s]
   }
 
   function pose(t) {
-    var b = (t - B0) / BEAT,
-      bounce = Math.abs(Math.sin(Math.PI * b)),
-      odd = Math.floor(b) & 1,
-      P = {}
-    var alive = smooth(START_TIME, START_TIME + 0.5, t),
-      step = bounce * alive
-    var root = [160 + 3.5 * Math.sin((Math.PI * b) / 2) * alive, 324 - 6 * step],
-      tilt = 0.025 * Math.sin((Math.PI * b) / 2) * alive,
-      headTilt = 0.03 * Math.sin((Math.PI * b) / 2 + 0.6)
-    var footL = [138, 455 - (odd ? 7 : 1) * step],
-      footR = [182, 455 - (odd ? 1 : 7) * step],
-      footAngleL = 0,
-      footAngleR = 0
-    var handL = null,
-      handR = null,
-      punchL = 0,
-      punchR = 0,
-      kickL = 0,
-      kickR = 0,
-      look = [0, 0],
-      laugh = 0,
-      prep = 0,
-      jump = 0
+    var b = (t - B0) / BEAT
+    var bounce = Math.abs(Math.sin(Math.PI * b))
+    var odd = Math.floor(b) & 1
+    var P = {}
+
+    var alive = smooth(START_TIME, START_TIME + 0.5, t)
+    var step = bounce * alive
+
+    var root = [160 + 3.5 * Math.sin((Math.PI * b) / 2) * alive, 324 - 6 * step]
+    var tilt = 0.025 * Math.sin((Math.PI * b) / 2) * alive
+    var headTilt = 0.03 * Math.sin((Math.PI * b) / 2 + 0.6)
+
+    var footL = [138, 455 - (odd ? 7 : 1) * step]
+    var footR = [182, 455 - (odd ? 1 : 7) * step]
+    var footAngleL = 0
+    var footAngleR = 0
+
+    var punchL = 0
+    var punchR = 0
+    var kickL = 0
+    var kickR = 0
+    var look = [0, 0]
+    var laugh = 0
+    var prep = 0
+    var jump = 0
+
     EV.forEach(function (e) {
       var d = t - e.t
-      if (d < -0.6 || d > 0.6) return
-      var f = hitForce(d),
-        p = f[0],
-        s = f[1],
-        side = e.c == 1 || e.c == 3 ? -1 : e.c == 0 ? 0 : 1,
-        near = smooth(-0.5, -0.3, d) * (1 - smooth(0.16, 0.45, d))
-      if (e.c == 0) look[1] -= near
-      else {
-        look[0] += side * near
-        look[1] += (e.c < 3 ? -0.9 : 0.9) * near
+      if (d < -0.6 || d > 0.6) {
+        return
+      }
+      var f = hitForce(d)
+      var p = f[0]
+      var s = f[1]
+      var side = e.c == 1 || e.c == 3 ? -1 : e.c == 0 ? 0 : 1
+      var near = smooth(-0.5, -0.3, d) * (1 - smooth(0.16, 0.45, d))
+
+      if (e.c == 0) {
+        look[1] -= near
+      } else {
+        look[0] = look[0] + side * near
+        look[1] = look[1] + (e.c < 3 ? -0.9 : 0.9) * near
       }
       laugh = Math.max(laugh, smooth(-0.12, -0.02, d) * (1 - smooth(0.28, 0.42, d)))
       prep = Math.max(prep, p)
       if (e.c == 1 || e.c == 2) {
         root = addPoints(root, [side * (4 * s - 7 * p), -40 * s + 9 * p])
-        tilt += side * (0.13 * s - 0.07 * p)
+        tilt = tilt + side * (0.13 * s - 0.07 * p)
         headTilt -= side * 0.05 * s
         jump = Math.max(jump, s)
         if (side < 0) {
           punchL = Math.max(punchL, s)
           footL = addPoints(footL, [-4 * s, -20 * s])
           footR = addPoints(footR, [16 * s, -34 * s])
-          footAngleR += 0.7 * s
+          footAngleR = footAngleR + 0.7 * s
         } else {
           punchR = Math.max(punchR, s)
           footR = addPoints(footR, [4 * s, -20 * s])
@@ -151,16 +170,16 @@ function drawingCode() {
         footL = addPoints(footL, [-22 * s, -38 * s])
         footR = addPoints(footR, [22 * s, -38 * s])
         footAngleL -= 0.5 * s
-        footAngleR += 0.5 * s
+        footAngleR = footAngleR + 0.5 * s
       } else {
         root = addPoints(root, [-side * (15 * s + 3 * p), -5 * s + 7 * p])
         tilt -= side * (0.25 * s - 0.05 * p)
-        headTilt += side * 0.16 * s
+        headTilt = headTilt + side * 0.16 * s
         if (side < 0) {
           kickL = Math.max(kickL, s)
           footL = mixPoints(footL, [footL[0] + 10, footL[1] - 26], p)
           footL = mixPoints(footL, [80, 430], s)
-          footAngleL += 0.15 * s
+          footAngleL = footAngleL + 0.15 * s
         } else {
           kickR = Math.max(kickR, s)
           footR = mixPoints(footR, [footR[0] - 10, footR[1] - 26], p)
@@ -189,9 +208,10 @@ function drawingCode() {
     P.shoulderL = addPoints(P.neck, rotatePoint([-27, 10 - 9 * punchL], tilt))
     P.shoulderR = addPoints(P.neck, rotatePoint([27, 10 - 9 * punchR], tilt))
     // arms: guard, and the hit
-    var armPose = function (h, side, s, other, kick) {
-      var elbow = addPoints(h, rotatePoint([side * 13, 39 + 2 * step], tilt)),
-        hand = addPoints(elbow, rotatePoint([-side * 17, -35 - 2 * step], tilt))
+    function armPose(h, side, s, other, kick) {
+      var elbow = addPoints(h, rotatePoint([side * 13, 39 + 2 * step], tilt))
+      var hand = addPoints(elbow, rotatePoint([-side * 17, -35 - 2 * step], tilt))
+
       if (other > 0) {
         elbow = mixPoints(elbow, addPoints(h, [side * 24, 30]), other * 0.9)
         hand = mixPoints(hand, addPoints(h, [side * 30, 62]), other * 0.9)
@@ -209,9 +229,10 @@ function drawingCode() {
         )
       }
       if (s > 0) {
-        var target = [160 + side * 99, 68],
-          m = mixPoints(hand, target, s),
-          c = twoBones(h, m, 50, 47, side)
+        var target = [160 + side * 99, 68]
+        var m = mixPoints(hand, target, s)
+        var c = twoBones(h, m, 50, 47, side)
+
         elbow = mixPoints(elbow, c, keepBetween(s * 1.4, 0, 1))
         hand = m
       }
@@ -234,8 +255,9 @@ function drawingCode() {
     P.punchL = punchL
     P.punchR = punchR
     // legs
-    var hipL = addPoints(root, rotatePoint([-12.5, 4], tilt * 0.5)),
-      hipR = addPoints(root, rotatePoint([12.5, 4], tilt * 0.5))
+    var hipL = addPoints(root, rotatePoint([-12.5, 4], tilt * 0.5))
+    var hipR = addPoints(root, rotatePoint([12.5, 4], tilt * 0.5))
+
     P.legL = [hipL, twoBones(hipL, footL, 66, 64, kickL > 0.3 ? 1 : 1), footL]
     P.legR = [hipR, twoBones(hipR, footR, 66, 64, -1), footR]
     P.footAngleL = footAngleL
@@ -247,14 +269,16 @@ function drawingCode() {
 
   // where the elbow or the knee is. if the hand is too far, the arm stretches a little (it's a cartoon)
   function twoBones(a, b, l1, l2, side) {
-    var dx = b[0] - a[0],
-      dy = b[1] - a[1],
-      d = Math.sqrt(dx * dx + dy * dy) || 1,
-      k = d > (l1 + l2) * 0.995 ? d / ((l1 + l2) * 0.995) : 1
+    var dx = b[0] - a[0]
+    var dy = b[1] - a[1]
+    var d = Math.sqrt(dx * dx + dy * dy) || 1
+    var k = d > (l1 + l2) * 0.995 ? d / ((l1 + l2) * 0.995) : 1
+
     l1 *= k
     l2 *= k
-    var x = keepBetween((l1 * l1 - l2 * l2 + d * d) / (2 * d), -l1, l1),
-      h = Math.sqrt(Math.max(0, l1 * l1 - x * x))
+    var x = keepBetween((l1 * l1 - l2 * l2 + d * d) / (2 * d), -l1, l1)
+    var h = Math.sqrt(Math.max(0, l1 * l1 - x * x))
+
     return [
       a[0] + (dx / d) * x - (dy / d) * h * side,
       a[1] + (dy / d) * x + (dx / d) * h * side,
@@ -265,15 +289,19 @@ function drawingCode() {
   function taperedPath(ps, rs) {
     var p = new Path2D()
     for (var i = 0; i < ps.length - 1; i++) {
-      var a = ps[i],
-        b = ps[i + 1],
-        r0 = rs[i],
-        r1 = rs[i + 1],
-        d = Math.sqrt(Math.pow(b[0] - a[0], 2) + Math.pow(b[1] - a[1], 2)),
-        q = new Path2D()
-      if (d < 0.01) continue
-      var angle = Math.atan2(b[1] - a[1], b[0] - a[0]),
-        spread = Math.acos(keepBetween((r0 - r1) / d, -1, 1))
+      var a = ps[i]
+      var b = ps[i + 1]
+      var r0 = rs[i]
+      var r1 = rs[i + 1]
+      var d = Math.sqrt(Math.pow(b[0] - a[0], 2) + Math.pow(b[1] - a[1], 2))
+      var q = new Path2D()
+
+      if (d < 0.01) {
+        continue
+      }
+      var angle = Math.atan2(b[1] - a[1], b[0] - a[0])
+      var spread = Math.acos(keepBetween((r0 - r1) / d, -1, 1))
+
       q.arc(a[0], a[1], r0, angle + spread, angle + 2 * Math.PI - spread)
       q.arc(b[0], b[1], r1, angle - spread, angle + spread)
       q.closePath()
@@ -302,24 +330,34 @@ function drawingCode() {
     g.moveTo(pts[0][0], pts[0][1])
     for (var i = 1; i < pts.length; i++) {
       var q = pts[i]
-      q.length == 2
-        ? g.lineTo(q[0], q[1])
-        : q.length == 4
-          ? g.quadraticCurveTo(q[0], q[1], q[2], q[3])
-          : g.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5])
+      if (q.length == 2) {
+        g.lineTo(q[0], q[1])
+      } else {
+        if (q.length == 4) {
+          g.quadraticCurveTo(q[0], q[1], q[2], q[3])
+        } else {
+          g.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5])
+        }
+      }
     }
-    if (close) g.closePath()
+    if (close) {
+      g.closePath()
+    }
   }
   function shapePath(pts) {
     var p = new Path2D()
     p.moveTo(pts[0][0], pts[0][1])
     for (var i = 1; i < pts.length; i++) {
       var q = pts[i]
-      q.length == 2
-        ? p.lineTo(q[0], q[1])
-        : q.length == 4
-          ? p.quadraticCurveTo(q[0], q[1], q[2], q[3])
-          : p.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5])
+      if (q.length == 2) {
+        p.lineTo(q[0], q[1])
+      } else {
+        if (q.length == 4) {
+          p.quadraticCurveTo(q[0], q[1], q[2], q[3])
+        } else {
+          p.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5])
+        }
+      }
     }
     p.closePath()
     return p
@@ -437,20 +475,22 @@ function drawingCode() {
     g.restore()
   }
   function drawWristband(g, m, c, color) {
-    var a = mixPoints(m, c, 0.16),
-      b = mixPoints(m, c, 0.34)
+    var a = mixPoints(m, c, 0.16)
+    var b = mixPoints(m, c, 0.34)
+
     paintShape(g, taperedPath([a, b], [6.7, 7.1]), color, "#d9dff2", -1.5, -1, 2.6)
   }
 
   var ARM_RADII = [9.6, 7.9, 6]
   // neck, shoulders and both arms are a single piece of skin, so there are no lines where they meet. the top goes over it
   function drawSkin(g, P) {
-    var toLocal = function (h) {
-        return rotatePoint([h[0] - P.root[0], h[1] - P.root[1]], -P.tilt)
-      },
-      a = toLocal(P.shoulderL),
-      b = toLocal(P.shoulderR),
-      R = ARM_RADII[0]
+    function toLocal(h) {
+      return rotatePoint([h[0] - P.root[0], h[1] - P.root[1]], -P.tilt)
+    }
+    var a = toLocal(P.shoulderL)
+    var b = toLocal(P.shoulderR)
+    var R = ARM_RADII[0]
+
     var n = shapePath([
       [-7.5, -128],
       [7.5, -128],
@@ -466,15 +506,16 @@ function drawingCode() {
       [-15, -111.5],
       [-7.8, -113.5, -7.5, -128],
     ])
-    var p = new Path2D(),
-      m = new DOMMatrix([
-        Math.cos(P.tilt),
-        Math.sin(P.tilt),
-        -Math.sin(P.tilt),
-        Math.cos(P.tilt),
-        P.root[0],
-        P.root[1],
-      ])
+    var p = new Path2D()
+    var m = new DOMMatrix([
+      Math.cos(P.tilt),
+      Math.sin(P.tilt),
+      -Math.sin(P.tilt),
+      Math.cos(P.tilt),
+      P.root[0],
+      P.root[1],
+    ])
+
     p.addPath(n, m)
     p.addPath(taperedPath(P.armL, ARM_RADII))
     p.addPath(taperedPath(P.armR, ARM_RADII))
@@ -487,12 +528,13 @@ function drawingCode() {
   }
   // the forearm and the hand go in front of the body. where the arm is folded there is only a thin line that vanishes near the elbow
   function drawForearm(g, B, side) {
-    var c = B[1],
-      m = B[2],
-      wholeArm = taperedPath(B, ARM_RADII),
-      l = Math.sqrt(Math.pow(m[0] - c[0], 2) + Math.pow(m[1] - c[1], 2)) || 1,
-      x = (m[0] - c[0]) / l,
-      y = (m[1] - c[1]) / l
+    var c = B[1]
+    var m = B[2]
+    var wholeArm = taperedPath(B, ARM_RADII)
+    var l = Math.sqrt(Math.pow(m[0] - c[0], 2) + Math.pow(m[1] - c[1], 2)) || 1
+    var x = (m[0] - c[0]) / l
+    var y = (m[1] - c[1]) / l
+
     paintShape(
       g,
       taperedPath([c, m], [ARM_RADII[1], ARM_RADII[2]]),
@@ -514,10 +556,10 @@ function drawingCode() {
     g.clip(taperedPath([B[0], c], [ARM_RADII[0], ARM_RADII[1]]))
     g.fillStyle = OUTLINE
     ;[-1, 1].forEach(function (s) {
-      var q = function (k, r) {
+      function corner(k, r) {
         return [c[0] + x * l * k - y * s * r, c[1] + y * l * k + x * s * r]
       }
-      traceCurve(g, [q(0.24, 7.3), q(0.9, 7.4), q(0.9, 5)], true)
+      traceCurve(g, [corner(0.24, 7.3), corner(0.9, 7.4), corner(0.9, 5)], true)
       g.fill()
     })
     g.restore()
@@ -525,9 +567,10 @@ function drawingCode() {
     drawFist(g, m, c, side)
   }
   function drawLeg(g, P, side, angle, k) {
-    var c = P[0],
-      r = P[1],
-      p = P[2]
+    var c = P[0]
+    var r = P[1]
+    var p = P[2]
+
     paintShape(
       g,
       taperedPath([c, r, p], [16, 11, 7]),
@@ -542,10 +585,10 @@ function drawingCode() {
     g.strokeStyle = TOP
     g.lineWidth = 3
     g.lineJoin = "round"
-    var o = function (q, n) {
+    function stripe(q, n) {
       return [q[0] + side * n, q[1]]
     }
-    traceCurve(g, [o(c, 12), o(r, 8), o(p, 4.6)])
+    traceCurve(g, [stripe(c, 12), stripe(r, 8), stripe(p, 4.6)])
     g.stroke()
     g.restore()
     drawShoe(g, p, r, side, angle, k)
@@ -553,18 +596,19 @@ function drawingCode() {
 
   function drawPonytail(g, t) {
     // the ponytail follows where the head was some moments ago
-    var ps = [],
-      rs = [5.5, 11, 14, 14.5, 13, 9.5, 5, 1.2],
-      i,
-      A = function (x) {
-        var P = pose(x)
-        return addPoints(P.head, rotatePoint([5, -33], P.headTilt))
-      },
-      v = A(t - 0.1),
-      w = A(t + 0.001),
-      dx = keepBetween((w[0] - v[0]) * 0.25, -14, 14)
+    var ps = []
+    var rs = [5.5, 11, 14, 14.5, 13, 9.5, 5, 1.2]
+    var i
+    function hairStart(x) {
+      var P = pose(x)
+      return addPoints(P.head, rotatePoint([5, -33], P.headTilt))
+    }
+    var v = hairStart(t - 0.1)
+    var w = hairStart(t + 0.001)
+    var dx = keepBetween((w[0] - v[0]) * 0.25, -14, 14)
+
     for (i = 0; i < 8; i++) {
-      var q = A(t - i * 0.028)
+      var q = hairStart(t - i * 0.028)
       ps.push([
         q[0] +
           7 * i +
@@ -576,17 +620,20 @@ function drawingCode() {
     }
     for (i = 1; i < 8; i++) {
       var l = Math.sqrt(
-          Math.pow(ps[i][0] - ps[i - 1][0], 2) + Math.pow(ps[i][1] - ps[i - 1][1], 2)
-        ),
-        m = l > 13 ? 13 / l : 1,
-        nx = (ps[i][0] - ps[i - 1][0]) * m,
-        ny = (ps[i][1] - ps[i - 1][1]) * m,
-        j
+        Math.pow(ps[i][0] - ps[i - 1][0], 2) + Math.pow(ps[i][1] - ps[i - 1][1], 2)
+      )
+      var m = l > 13 ? 13 / l : 1
+      var nx = (ps[i][0] - ps[i - 1][0]) * m
+      var ny = (ps[i][1] - ps[i - 1][1]) * m
+      var j
+
       var shift = [
         nx - (ps[i][0] - ps[i - 1][0]),
         ny - (ps[i][1] - ps[i - 1][1]) + 0.5 * i * (1 - m),
       ]
-      for (j = i; j < 8; j++) ps[j] = addPoints(ps[j], shift)
+      for (j = i; j < 8; j++) {
+        ps[j] = addPoints(ps[j], shift)
+      }
     }
     var p = taperedPath(ps, rs)
     paintShape(g, p, HAIR, HAIR_DARK, -3, -2.5)
@@ -596,16 +643,24 @@ function drawingCode() {
     g.lineWidth = 1.5
     ;[-5, 4].forEach(function (o) {
       g.beginPath()
-      ps.forEach(function (q, i) {
-        i ? g.lineTo(q[0] + o * (1 - i / 9), q[1] + o * 0.5) : g.moveTo(q[0], q[1])
+      ps.forEach(function (point, n) {
+        if (n) {
+          g.lineTo(point[0] + o * (1 - n / 9), point[1] + o * 0.5)
+        } else {
+          g.moveTo(point[0], point[1])
+        }
       })
       g.stroke()
     })
     g.strokeStyle = HAIR_LIGHT
     g.lineWidth = 2.6
     g.beginPath()
-    ps.slice(1, 6).forEach(function (q, i) {
-      i ? g.lineTo(q[0] - 1, q[1] - 7) : g.moveTo(q[0] - 1, q[1] - 6)
+    ps.slice(1, 6).forEach(function (point, n) {
+      if (n) {
+        g.lineTo(point[0] - 1, point[1] - 7)
+      } else {
+        g.moveTo(point[0] - 1, point[1] - 6)
+      }
     })
     g.stroke()
     g.restore()
@@ -661,8 +716,9 @@ function drawingCode() {
     ])
     g.stroke()
     g.restore()
-    var visible = drawSkin(g, P),
-      u = -126
+    var visible = drawSkin(g, P)
+    var u = -126
+
     g.save()
     g.clip(visible)
     g.translate(P.root[0], P.root[1])
@@ -755,25 +811,25 @@ function drawingCode() {
       g.restore()
       return
     }
-    var s = side,
-      lidTop = (-10.6 + my * 1.6) * openness,
-      lidBottom = (9.6 - 2.6 * laugh + Math.max(0, my) * 1.2) * openness,
-      upperLid = [
-        [-s * 8.6, 1.6],
-        [-s * 7, lidTop, s * 6, lidTop - 0.6, s * 9.4, -0.4],
-      ],
-      e = shapePath(
-        upperLid.concat([
-          [s * 8, lidBottom, -s * 6.4, lidBottom + 0.6, -s * 8.6, 1.6],
-        ])
-      )
+    var s = side
+    var lidTop = (-10.6 + my * 1.6) * openness
+    var lidBottom = (9.6 - 2.6 * laugh + Math.max(0, my) * 1.2) * openness
+    var upperLid = [
+      [-s * 8.6, 1.6],
+      [-s * 7, lidTop, s * 6, lidTop - 0.6, s * 9.4, -0.4],
+    ]
+    var e = shapePath(
+      upperLid.concat([[s * 8, lidBottom, -s * 6.4, lidBottom + 0.6, -s * 8.6, 1.6]])
+    )
+
     g.fillStyle = "#fff"
     g.fill(e)
     g.save()
     g.clip(e)
     g.save()
-    var ix = mx * 3.2,
-      iy = my * 2.5 - 0.9
+    var ix = mx * 3.2
+    var iy = my * 2.5 - 0.9
+
     g.translate(ix, iy)
     g.scale(IRIS_SCALE, IRIS_SCALE)
     var r = g.createRadialGradient(0, 3, 1, 0, 0, 8)
@@ -828,12 +884,13 @@ function drawingCode() {
   }
 
   function drawHead(g, P, t) {
-    var mx = P.look[0],
-      my = P.look[1],
-      fx = mx * 4.5,
-      fy = my * 3.4,
-      c = (t * 0.41 + 0.3) % 1,
-      openness = 1 - smooth(0.955, 0.972, c) * (1 - smooth(0.982, 1, c))
+    var mx = P.look[0]
+    var my = P.look[1]
+    var fx = mx * 4.5
+    var fy = my * 3.4
+    var c = (t * 0.41 + 0.3) % 1
+    var openness = 1 - smooth(0.955, 0.972, c) * (1 - smooth(0.982, 1, c))
+
     openness = mix(openness, 1, Math.max(P.finale, P.laugh, P.prep))
     g.save()
     g.translate(P.head[0], P.head[1])
@@ -906,16 +963,17 @@ function drawingCode() {
     ])
     g.stroke()
     // mouth: a wide smile with the corners up; when she hits, she laughs
-    var k = P.laugh,
-      mouthWidth = mix(11.5, 12.2, k),
-      mouthHeight = mix(7.2, 12.4, k),
-      by = mix(19.6, 18.6, k) - Math.max(0, my) * 2.4,
-      mouth = shapePath([
-        [-mouthWidth, by],
-        [0, by + mix(4.6, 3.8, k), mouthWidth, by],
-        [mouthWidth * 0.82, by + mouthHeight * 1.02, 0, by + mouthHeight * 1.08],
-        [-mouthWidth * 0.82, by + mouthHeight * 1.02, -mouthWidth, by],
-      ])
+    var k = P.laugh
+    var mouthWidth = mix(11.5, 12.2, k)
+    var mouthHeight = mix(7.2, 12.4, k)
+    var by = mix(19.6, 18.6, k) - Math.max(0, my) * 2.4
+    var mouth = shapePath([
+      [-mouthWidth, by],
+      [0, by + mix(4.6, 3.8, k), mouthWidth, by],
+      [mouthWidth * 0.82, by + mouthHeight * 1.02, 0, by + mouthHeight * 1.08],
+      [-mouthWidth * 0.82, by + mouthHeight * 1.02, -mouthWidth, by],
+    ])
+
     g.lineJoin = "round"
     g.lineCap = "round"
     g.fillStyle = "#8e2338"
@@ -1034,82 +1092,57 @@ function drawingCode() {
     g.restore()
   }
 
-  function drawHitLines(g, t) {
-    // little lines around the place of the hit, like in the comics
-    EV.forEach(function (e) {
-      var d = t - (e.i || e.t)
-      if (d < 0 || d > 0.26) return
-      ;(e.c == 0 ? [1, 2] : [e.c]).forEach(function (c) {
-        var x = c % 2 ? 45 : 275,
-          y = c < 3 ? 45 : 455,
-          k = d / 0.26,
-          i
-        g.save()
-        g.translate(x, y)
-        g.lineCap = "round"
-        g.globalAlpha = 1 - k * k
-        for (i = 0; i < 14; i++) {
-          var a = (i / 14) * Math.PI * 2 + 0.2,
-            r0 = 42 + 14 * Math.sqrt(k),
-            r1 = r0 + (i % 2 ? 15 : 9) * (1 - k * 0.7)
-          g.strokeStyle = OUTLINE
-          g.lineWidth = 5.4 * (1 - k * 0.5)
-          traceCurve(g, [
-            [Math.cos(a) * r0, Math.sin(a) * r0],
-            [Math.cos(a) * r1, Math.sin(a) * r1],
-          ])
-          g.stroke()
-          g.strokeStyle = i % 2 ? "#fff" : "#ffe14d"
-          g.lineWidth = 3 * (1 - k * 0.5)
-          g.stroke()
-        }
-        g.restore()
-      })
+  // a line through some points
+  function traceLine(target, points) {
+    points.forEach(function (p, i) {
+      if (i) {
+        target.lineTo(p[0], p[1])
+      } else {
+        target.moveTo(p[0], p[1])
+      }
     })
   }
-
   function drawLeaf(g, a, b, c, w, color, darkColor) {
     // a leaf along a curve from a to c: it starts as a thin stem, gets wide and ends in a point
-    var i,
-      n = 28,
-      left = [],
-      right = [],
-      center = [],
-      P = function (s) {
-        return [
-          (1 - s) * (1 - s) * a[0] + 2 * s * (1 - s) * b[0] + s * s * c[0],
-          (1 - s) * (1 - s) * a[1] + 2 * s * (1 - s) * b[1] + s * s * c[1],
-        ]
-      }
+    var i
+    var n = 28
+    var left = []
+    var right = []
+    var center = []
+    function pointAt(s) {
+      return [
+        (1 - s) * (1 - s) * a[0] + 2 * s * (1 - s) * b[0] + s * s * c[0],
+        (1 - s) * (1 - s) * a[1] + 2 * s * (1 - s) * b[1] + s * s * c[1],
+      ]
+    }
+
     for (i = 0; i <= n; i++) {
-      var s = i / n,
-        p = P(s),
-        q = P(Math.min(1, s + 0.01)),
-        r = P(Math.max(0, s - 0.01)),
-        dx = q[0] - r[0],
-        dy = q[1] - r[1],
-        l = Math.sqrt(dx * dx + dy * dy) || 1,
-        k = s < 0.22 ? 0 : (s - 0.22) / 0.78,
-        m =
-          s < 0.22
-            ? 1
-            : Math.max(
-                1 - k,
-                w * Math.pow(Math.sin(Math.PI * Math.pow(k, 0.72)), 0.85)
-              )
+      var s = i / n
+      var p = pointAt(s)
+      var q = pointAt(Math.min(1, s + 0.01))
+      var r = pointAt(Math.max(0, s - 0.01))
+      var dx = q[0] - r[0]
+      var dy = q[1] - r[1]
+      var l = Math.sqrt(dx * dx + dy * dy) || 1
+      var k = s < 0.22 ? 0 : (s - 0.22) / 0.78
+      var m =
+        s < 0.22
+          ? 1
+          : Math.max(
+              1 - k,
+              w * Math.pow(Math.sin(Math.PI * Math.pow(k, 0.72)), 0.85)
+            )
+
       left.push([p[0] - (dy / l) * m, p[1] + (dx / l) * m])
       right.push([p[0] + (dy / l) * m, p[1] - (dx / l) * m])
       center.push(p)
     }
-    var t = new Path2D(),
-      h = new Path2D()
-    left.concat(right.slice().reverse()).forEach(function (p, i) {
-      i ? t.lineTo(p[0], p[1]) : t.moveTo(p[0], p[1])
-    })
+    var t = new Path2D()
+    var h = new Path2D()
+
+    traceLine(t, left.concat(right.slice().reverse()))
     t.closePath()
-    right.concat(center.slice().reverse()).forEach(function (p, i) {
-      i ? h.lineTo(p[0], p[1]) : h.moveTo(p[0], p[1])
-    })
+    traceLine(h, right.concat(center.slice().reverse()))
     h.closePath()
     g.lineJoin = "round"
     g.lineCap = "round"
@@ -1125,12 +1158,10 @@ function drawingCode() {
     g.strokeStyle = "rgba(225,255,225,.5)"
     g.lineWidth = 1
     g.beginPath()
-    center.slice(5, 27).forEach(function (p, i) {
-      i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])
-    })
+    traceLine(g, center.slice(5, 27))
     g.stroke()
     g.lineWidth = 0.6
-    for (i = 10; i < 25; i += 3) {
+    for (i = 10; i < 25; i = i + 3) {
       ;[left, right].forEach(function (L) {
         g.beginPath()
         g.moveTo(center[i][0], center[i][1])
@@ -1195,10 +1226,11 @@ function drawingCode() {
     g.restore()
   }
   function drawPlant(g) {
-    var A = "#4fae6b",
-      A2 = "#3f985b",
-      B = "#63c17e",
-      B2 = "#50ad6c"
+    var A = "#4fae6b"
+    var A2 = "#3f985b"
+    var B = "#63c17e"
+    var B2 = "#50ad6c"
+
     drawLeaf(g, [-3, -30], [-15, -86], [-35, -72], 8, A, A2)
     drawLeaf(g, [3, -30], [16, -82], [37, -66], 8.5, A, A2)
     drawLeaf(g, [1, -30], [2, -70], [15, -97], 8.5, A, A2)
@@ -1211,8 +1243,9 @@ function drawingCode() {
   }
 
   function drawRoom(g) {
-    var r = g.createLinearGradient(0, 0, 320, 380),
-      i
+    var r = g.createLinearGradient(0, 0, 320, 380)
+    var i
+
     r.addColorStop(0, "#b9e3dc")
     r.addColorStop(1, "#8fcac2")
     g.fillStyle = r
@@ -1249,7 +1282,6 @@ function drawingCode() {
       g.stroke()
     })
     for (i = -7; i < 8; i++) {
-      var j = 0
       ;[
         [385, 394],
         [394, 407],
@@ -1257,14 +1289,15 @@ function drawingCode() {
         [424, 446],
         [446, 474],
         [474, 505],
-      ].forEach(function (f) {
-        var z = (i + (j++ % 2) / 2) * 42,
-          e = function (y) {
-            return 160 + z * (1 + (y - 385) / 95)
-          }
+      ].forEach(function (f, row) {
+        var z = (i + (row % 2) / 2) * 42
+        function floorX(y) {
+          return 160 + z * (1 + (y - 385) / 95)
+        }
+
         traceCurve(g, [
-          [e(f[0]), f[0]],
-          [e(f[1]), f[1]],
+          [floorX(f[0]), f[0]],
+          [floorX(f[1]), f[1]],
         ])
         g.stroke()
       })
@@ -1404,8 +1437,9 @@ function drawingCode() {
   }
 
   function drawWoman(g, t) {
-    var P = pose(t),
-      lift = keepBetween((455 - Math.max(P.legL[2][1], P.legR[2][1])) / 40, 0, 1)
+    var P = pose(t)
+    var lift = keepBetween((455 - Math.max(P.legL[2][1], P.legR[2][1])) / 40, 0, 1)
+
     g.fillStyle = "rgba(50,25,70," + (0.34 - 0.16 * lift) + ")"
     g.beginPath()
     g.ellipse(mix(160, P.root[0], 0.8), 470, 48 - 12 * lift, 8 - 2 * lift, 0, 0, 7)
@@ -1426,17 +1460,48 @@ function drawingCode() {
       drawForearm(g, P.armR, 1)
     }
     drawHead(g, P, t)
-    if (!(P.finale > 0.5 || P.punchL > 0.5)) drawForearm(g, P.armL, -1)
-    if (!(P.finale > 0.5 || P.punchR > 0.5)) drawForearm(g, P.armR, 1)
+    if (!(P.finale > 0.5 || P.punchL > 0.5)) {
+      drawForearm(g, P.armL, -1)
+    }
+    if (!(P.finale > 0.5 || P.punchR > 0.5)) {
+      drawForearm(g, P.armR, 1)
+    }
+  }
+
+  // hits: the turns of the match. start: when she starts to move. end: when she does the last pose
+  function setTimes(hits, firstBeat, start, end) {
+    EV = hits
+    B0 = firstBeat
+    START_TIME = start
+    END_TIME = end
+  }
+
+  return {
+    drawRoom: drawRoom,
+    drawWoman: drawWoman,
+    keepBetween: keepBetween,
+    setTimes: setTimes,
+    smooth: smooth,
   }
 }
 
 // ---------------------------------------------------------------- the frame of the game and the closing card (runs in the page)
-function frameCode() {
-  // the frame of the game, drawn at 1080 x 1920 with its own images. X = images, LOG = what the real game did in every frame
-  var K = 1080 / 320,
-    W = 1080,
-    H = 1920
+function startFrames(drawing, match, images, language, settings) {
+  // the frame of the game, drawn at 1080 x 1920 with its own images. match = what the real game did in every frame
+  var X = {}
+  var K = 1080 / 320
+  var W = 1080
+  var H = 1920
+  // times of the video: it starts a moment before the first turn, and ends with the card
+  var F0 = match.EV[0].f - settings.leadFrames
+  var EV = match.EV.slice(0, settings.turns).map(function (e) {
+    return { t: e.t - F0 / 60, c: e.c }
+  })
+  var END_TIME = EV[EV.length - 1].t + 0.12
+  var CUT = settings.gameSeconds
+  var TOTAL = match.total
+  drawing.setTimes(EV, settings.firstBeat, -1, END_TIME)
+
   function drawHeart(g, x, y, alive) {
     g.save()
     g.translate(x, y)
@@ -1465,16 +1530,19 @@ function frameCode() {
     g.restore()
   }
   function drawBalloon(g, x, y, alpha, green, shine) {
-    if (alpha <= 0) return
-    var p = shine,
-      r = g.createRadialGradient(
-        x + 45 - 20 * p,
-        y + 45 - 20 * p,
-        7.5 - 6.5 * p,
-        x + 45,
-        y + 45,
-        37.5
-      )
+    if (alpha <= 0) {
+      return
+    }
+    var p = shine
+    var r = g.createRadialGradient(
+      x + 45 - 20 * p,
+      y + 45 - 20 * p,
+      7.5 - 6.5 * p,
+      x + 45,
+      y + 45,
+      37.5
+    )
+
     r.addColorStop(0, green ? "#00E500" : "#B70000")
     r.addColorStop(1, green ? "#006600" : "#3D0000")
     g.save()
@@ -1493,7 +1561,7 @@ function frameCode() {
       ROOM_CANVAS.height = 505 * K
       var f = ROOM_CANVAS.getContext("2d")
       f.scale(K, K)
-      drawRoom(f)
+      drawing.drawRoom(f)
     }
     g.save()
     g.fillStyle = "#000"
@@ -1509,10 +1577,10 @@ function frameCode() {
     g.rect(0, 0, 320, 505)
     g.clip()
     g.drawImage(ROOM_CANVAS, 0, 0, 320, 505)
-    drawWoman(g, t)
+    drawing.drawWoman(g, t)
     g.restore()
-    if (!noBalloons)
-      [
+    if (!noBalloons) {
+      ;[
         [0, 64],
         [230, 64],
         [0, 474],
@@ -1521,6 +1589,7 @@ function frameCode() {
         var q = l[1][i]
         drawBalloon(g, c[0], c[1], q[0], q[1] == 1, q[2] / (TOTAL - 1))
       })
+    }
     g.drawImage(X.imageButton, 5, 11, 49, 46.5)
     g.drawImage(X.imageGoBack, 17, 21, 24, 24)
     g.drawImage(X.imageGameOverScoreBox, 61, 11, 132, 45)
@@ -1540,7 +1609,7 @@ function frameCode() {
     g.restore()
   }
   function easeOut(x) {
-    x = keepBetween(x, 0, 1)
+    x = drawing.keepBetween(x, 0, 1)
     return 1 - Math.pow(1 - x, 3)
   }
   function drawCardBackground(g, t) {
@@ -1555,13 +1624,14 @@ function frameCode() {
     ].forEach(function (q) {
       g.beginPath()
       g.moveTo(-20, H + 20)
-      for (var x = -20; x <= W + 20; x += 10)
+      for (var x = -20; x <= W + 20; x = x + 10) {
         g.lineTo(
           x,
           H * q[0] +
             95 * Math.sin(x / 400 + t * q[1] * 1.5 + q[2]) +
             34 * Math.sin(x / 210 - t * q[1] + q[2])
         )
+      }
       g.lineTo(W + 20, H + 20)
       g.closePath()
       g.fillStyle = "rgba(255,255,255,0.045)"
@@ -1577,16 +1647,17 @@ function frameCode() {
       "y gratis.",
     ],
     en: ["Aerobics with your camera.", "Easy, ", "fast ", "and free."],
-  }[LANGUAGE]
+  }[language]
   function drawCard(g, t) {
     // closing card: t = seconds since it started
     drawCardBackground(g, t)
     g.save()
     g.imageSmoothingQuality = "high"
-    var a = easeOut((t - 0.3) / 0.8),
-      b = easeOut((t - 0.55) / 0.8),
-      c = easeOut((t - 0.95) / 0.7),
-      d = smooth(5.4, 6, t)
+    var a = easeOut((t - 0.3) / 0.8)
+    var b = easeOut((t - 0.55) / 0.8)
+    var c = easeOut((t - 0.95) / 0.7)
+    var d = drawing.smooth(5.4, 6, t)
+
     if (a > 0) {
       g.save()
       g.globalAlpha = a
@@ -1620,13 +1691,14 @@ function frameCode() {
     g.fillStyle = "#fff"
     // one part per second, each one already in its final place
     g.font = "500 62px 'Avenir Next'"
-    g.globalAlpha = smooth(1.4, 2, t)
+    g.globalAlpha = drawing.smooth(1.4, 2, t)
     g.fillText(SLOGAN[0], W / 2, 1240)
-    var p = SLOGAN.slice(1),
-      x = W / 2 - g.measureText(p.join("")).width / 2
+    var p = SLOGAN.slice(1)
+    var x = W / 2 - g.measureText(p.join("")).width / 2
+
     g.textAlign = "left"
     p.forEach(function (w, i) {
-      g.globalAlpha = smooth(2.4 + i, 3 + i, t)
+      g.globalAlpha = drawing.smooth(2.4 + i, 3 + i, t)
       g.fillText(w, x + g.measureText(p.slice(0, i).join("")).width, 1324)
     })
     g.textAlign = "center"
@@ -1639,12 +1711,17 @@ function frameCode() {
   }
   var GAME_CANVAS = null
   function drawFrame(g, n) {
-    var t = n / 60,
-      l = LOG.L[Math.min(n, Math.floor(END_TIME * 60)) + F0 - LOG.L[0][0]],
-      d = t - CUT
-    if (d <= 0) return drawGame(g, t, l, t > END_TIME)
-    var k = smooth(0, 0.55, d)
-    if (k >= 1) return drawCard(g, d)
+    var t = n / 60
+    var l = match.L[Math.min(n, Math.floor(END_TIME * 60)) + F0 - match.L[0][0]]
+    var d = t - CUT
+
+    if (d <= 0) {
+      return drawGame(g, t, l, t > END_TIME)
+    }
+    var k = drawing.smooth(0, 0.55, d)
+    if (k >= 1) {
+      return drawCard(g, d)
+    }
     // the game gets blurry while the card appears
     if (!GAME_CANVAS) {
       GAME_CANVAS = document.createElement("canvas")
@@ -1666,37 +1743,18 @@ function frameCode() {
     g.drawImage(GAME_CANVAS, 0, 0)
     g.restore()
   }
-  // times of the video: it starts a moment before the first turn, and ends with the card
-  function setTimes(turns, gameSeconds, cardSeconds) {
-    F0 = LOG.EV[0].f - LEAD_FRAMES
-    EV = LOG.EV.slice(0, turns).map(function (e) {
-      var h = LOG.hits.filter(function (x) {
-        return x[0] >= e.f && x[0] < e.f + 60
-      })[0]
-      return { t: e.t - F0 / 60, c: e.c, i: (h[0] - F0) / 60 + 0.035 }
-    })
-    B0 = FIRST_BEAT
-    START_TIME = -1
-    END_TIME = EV[EV.length - 1].t + 0.12
-    CUT = gameSeconds
-    TOTAL = LOG.total
-    FRAMES = Math.round((gameSeconds + cardSeconds) * 60)
-  }
-  var F0, CUT, TOTAL, FRAMES
-}
 
-// ---------------------------------------------------------------- the page that draws the frames (runs in the page)
-function framesPageCode() {
+  // everything is loaded before the first frame
   function ready() {
     return Promise.all(
-      Object.keys(IMAGES).map(function (k) {
+      Object.keys(images).map(function (k) {
         return new Promise(function (r) {
           var i = new Image()
           i.onload = function () {
             X[k] = i
             r()
           }
-          i.src = IMAGES[k]
+          i.src = images[k]
         })
       })
     )
@@ -1712,30 +1770,32 @@ function framesPageCode() {
         )
       })
       .then(function () {
-        setTimes(TURNS, GAME_SECONDS, CARD_SECONDS)
         return true
       })
   }
   // draws one frame and sends it to this script
   function sendFrame(n) {
     return new Promise(function (resolve, reject) {
-      var c = document.getElementById("c"),
-        g = c.getContext("2d", { alpha: false })
+      var c = document.getElementById("c")
+      var g = c.getContext("2d", { alpha: false })
+
       g.setTransform(1, 0, 0, 1, 0, 0)
       drawFrame(g, n)
       c.toBlob(
         function (b) {
           function send(k) {
-            fetch("/" + LANGUAGE + "/" + n, { method: "POST", body: b })
+            fetch("/" + language + "/" + n, { method: "POST", body: b })
               .then(function (r) {
                 return r.text()
               })
               .then(resolve, function (e) {
-                if (k < 5)
+                if (k < 5) {
                   setTimeout(function () {
                     send(k + 1)
                   }, 200)
-                else reject(e)
+                } else {
+                  reject(e)
+                }
               })
           }
           send(0)
@@ -1746,209 +1806,215 @@ function framesPageCode() {
     })
   }
   async function sendFrames(from, to) {
-    for (var n = from; n < to; n++) await sendFrame(n)
+    for (var n = from; n < to; n++) {
+      await sendFrame(n)
+    }
     return true
   }
+  window.ready = ready
+  window.sendFrames = sendFrames
 }
 
 // ---------------------------------------------------------------- an exact clock for the game: every step is 1/60 of a second (runs in the page)
-function clockCode() {
-  ;(function () {
-    var W = window,
-      realRequestFrame = W.requestAnimationFrame.bind(W),
-      realSetTimeout = W.setTimeout.bind(W),
-      realClearTimeout = W.clearTimeout.bind(W),
-      queue = [],
-      timers = [],
-      id = 0,
-      base = 1767200000000,
-      STEP = 1000 / 60,
-      f = 0,
-      seed = 77
-    Object.defineProperty(navigator, "language", {
-      get: function () {
-        return "es-MX"
-      },
+function startClock() {
+  var W = window
+  var realRequestFrame = W.requestAnimationFrame.bind(W)
+  var realSetTimeout = W.setTimeout.bind(W)
+  var realClearTimeout = W.clearTimeout.bind(W)
+  var queue = []
+  var timers = []
+  var id = 0
+  var base = 1767200000000
+  var STEP = 1000 / 60
+  var f = 0
+  var seed = 77
+
+  Object.defineProperty(navigator, "language", {
+    get: function () {
+      return "es-MX"
+    },
+  })
+  W.requestAnimationFrame = function (c) {
+    id = id + 1
+    queue.push([id, c])
+    return id
+  }
+  W.cancelAnimationFrame = function (n) {
+    queue = queue.filter(function (x) {
+      return x[0] != n
     })
-    W.requestAnimationFrame = function (c) {
-      id++
-      queue.push([id, c])
-      return id
+  }
+  W.setTimeout = function (c, ms) {
+    if (typeof c != "function" || !W.__exact) {
+      return realSetTimeout(c, ms)
     }
-    W.cancelAnimationFrame = function (n) {
-      queue = queue.filter(function (x) {
-        return x[0] != n
+    id = id + 1
+    timers.push([id + 1e6, f + Math.max(1, Math.ceil((ms || 0) / STEP)), c])
+    return id + 1e6
+  }
+  W.clearTimeout = function (n) {
+    timers = timers.filter(function (x) {
+      return x[0] != n
+    })
+    realClearTimeout(n)
+  }
+  Date.now = function () {
+    return base + Math.floor(f * STEP)
+  }
+  performance.now = function () {
+    return Math.floor(f * STEP)
+  }
+  Math.random = function () {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647
+  }
+  function step() {
+    f = f + 1
+    W.__f = f
+    if (W.__pre) {
+      W.__pre(f)
+    }
+    timers
+      .filter(function (x) {
+        return x[1] <= f
       })
-    }
-    W.setTimeout = function (c, ms) {
-      if (typeof c != "function" || !W.__exact) return realSetTimeout(c, ms)
-      id++
-      timers.push([id + 1e6, f + Math.max(1, Math.ceil((ms || 0) / STEP)), c])
-      return id + 1e6
-    }
-    W.clearTimeout = function (n) {
-      timers = timers.filter(function (x) {
-        return x[0] != n
+      .forEach(function (x) {
+        timers.splice(timers.indexOf(x), 1)
+        x[2]()
       })
-      realClearTimeout(n)
+    var q = queue
+    queue = []
+    q.forEach(function (x) {
+      x[1](Math.floor(f * STEP))
+    })
+    if (W.__post) {
+      W.__post(f)
     }
-    Date.now = function () {
-      return base + Math.floor(f * STEP)
+  }
+  function loop() {
+    if (!W.__stop) {
+      step()
     }
-    performance.now = function () {
-      return Math.floor(f * STEP)
-    }
-    Math.random = function () {
-      seed = (seed * 16807) % 2147483647
-      return seed / 2147483647
-    }
-    function step() {
-      f++
-      W.__f = f
-      if (W.__pre) W.__pre(f)
-      timers
-        .filter(function (x) {
-          return x[1] <= f
-        })
-        .forEach(function (x) {
-          timers.splice(timers.indexOf(x), 1)
-          x[2]()
-        })
-      var q = queue
-      queue = []
-      q.forEach(function (x) {
-        x[1](Math.floor(f * STEP))
-      })
-      if (W.__post) W.__post(f)
-    }
-    ;(function loop() {
-      if (!W.__stop) step()
-      realRequestFrame(loop)
-    })()
-  })()
+    realRequestFrame(loop)
+  }
+  loop()
 }
 
 // ---------------------------------------------------------------- the match: the cartoon is the camera, and the detection of the game decides the hits (runs in the page)
-function matchCode() {
-  ;(function () {
-    var W = window,
-      L = [],
-      S = [],
-      hits = [],
-      stage = 0,
-      error = "",
-      g = video.getContext("2d"),
-      background = document.createElement("canvas")
-    background.width = 320
-    background.height = 505
-    drawRoom(background.getContext("2d"))
-    W.startFakeCamera = function () {
-      localStream = {
-        getTracks: function () {
-          return []
-        },
-      }
-      setTimeout(function () {
-        webcamReadyToDetect = true
-      }, 100)
+function startMatch(drawing, settings) {
+  var W = window
+  var L = []
+  var S = []
+  var EV = []
+  var stage = 0
+  var error = ""
+  var g = W.video.getContext("2d")
+  var background = document.createElement("canvas")
+
+  background.width = 320
+  background.height = 505
+  drawing.drawRoom(background.getContext("2d"))
+  W.startFakeCamera = function () {
+    W.localStream = {
+      getTracks: function () {
+        return []
+      },
     }
-    var realPlay = Phaser.Sound.prototype.play
-    Phaser.Sound.prototype.play = function () {
-      S.push([W.__f, this.key, this.volume])
-      return realPlay.apply(this, arguments)
-    }
-    // before every step of the game: goes to the match, and draws the woman in the camera
-    W.__pre = function (f) {
-      try {
-        if (
-          stage == 0 &&
-          /Splash|Disclaimer|Menu/.test(game.state.current) &&
-          game.state._created
-        ) {
-          stage = 1
-          W.__exact = true
-          GAME_MUSIC_ENABLED = true
-          GAME_VOICES_ENABLED = true
-          game.state.start("PixelGym.Difficulty")
-        } else if (
-          stage == 1 &&
-          game.state.current == "PixelGym.Difficulty" &&
-          game.state._created
-        ) {
-          stage = 2
-          var G = PixelGym.Game.prototype,
-            realHandleAnim = G.handleAnim,
-            realUpdateScore = G.updateScore,
-            E = game.state.states
-          E["PixelGym.Game"].handleAnim = G.handleAnim = function () {
-            EV.push({
-              t: W.__f / 60 + 0.9,
-              c: DIFFICULTY_SELECTED_ORDER[this.animIndex],
-              f: W.__f,
-            })
-            return realHandleAnim.apply(this, arguments)
-          }
-          E["PixelGym.Game"].updateScore = G.updateScore = function (n) {
-            hits.push([W.__f, n])
-            return realUpdateScore.apply(this, arguments)
-          }
-          E["PixelGym.Difficulty"].setDifficulty("HARD")
+    setTimeout(function () {
+      W.webcamReadyToDetect = true
+    }, 100)
+  }
+  var realPlay = W.Phaser.Sound.prototype.play
+  W.Phaser.Sound.prototype.play = function () {
+    S.push([W.__f, this.key, this.volume])
+    return realPlay.apply(this, arguments)
+  }
+  // before every step of the game: goes to the match, and draws the woman in the camera
+  W.__pre = function (f) {
+    try {
+      if (
+        stage == 0 &&
+        /Splash|Disclaimer|Menu/.test(W.game.state.current) &&
+        W.game.state._created
+      ) {
+        stage = 1
+        W.__exact = true
+        W.GAME_MUSIC_ENABLED = true
+        W.GAME_VOICES_ENABLED = true
+        W.game.state.start("PixelGym.Difficulty")
+      } else if (
+        stage == 1 &&
+        W.game.state.current == "PixelGym.Difficulty" &&
+        W.game.state._created
+      ) {
+        stage = 2
+        var G = W.PixelGym.Game.prototype
+        var realHandleAnim = G.handleAnim
+        var E = W.game.state.states
+
+        E["PixelGym.Game"].handleAnim = G.handleAnim = function () {
+          EV.push({
+            t: W.__f / 60 + 0.9,
+            c: W.DIFFICULTY_SELECTED_ORDER[this.animIndex],
+            f: W.__f,
+          })
+          return realHandleAnim.apply(this, arguments)
         }
-        g.setTransform(-240 / 320, 0, 0, 180 / 505, 240, 0)
-        g.drawImage(background, 0, 0)
-        B0 =
-          ((EV.length ? EV[0].f : FIRST_TURN_FRAME) - LEAD_FRAMES) / 60 + FIRST_BEAT
-        START_TIME = 0
-        drawWoman(g, f / 60)
-      } catch (e) {
-        error = error || String(e.stack)
+        E["PixelGym.Difficulty"].setDifficulty("HARD")
       }
+      g.setTransform(-240 / 320, 0, 0, 180 / 505, 240, 0)
+      g.drawImage(background, 0, 0)
+      drawing.setTimes(
+        EV,
+        ((EV.length ? EV[0].f : settings.firstTurnFrame) - settings.leadFrames) /
+          60 +
+          settings.firstBeat,
+        0,
+        1e9
+      )
+      drawing.drawWoman(g, f / 60)
+    } catch (e) {
+      error = error || String(e.stack)
     }
-    // after every step of the game: writes down what is on the screen
-    W.__post = function (f) {
-      if (game.state.current != "PixelGym.Game") return
-      var s = game.state.states["PixelGym.Game"]
-      if (!s.corners || !s.corners.length) return
-      L.push([
-        f,
-        s.corners.map(function (c) {
-          return [+c.sprite.alpha.toFixed(3), c.hit ? 1 : 0, Math.round(c.shine)]
-        }),
-        s.scoreValue,
-        [s.heart1, s.heart2, s.heart3].map(function (h) {
-          return h.tint == 0 ? 0 : 1
-        }),
-      ])
-      if (EV.length && f > EV[0].f + 60 * (GAME_SECONDS + 1)) {
-        W.__stop = true
-        W.__match = JSON.stringify({
-          L: L,
-          S: S,
-          EV: EV,
-          hits: hits,
-          total: cornerImagesTotal,
-          error: error,
-        })
-      }
+  }
+  // after every step of the game: writes down what is on the screen
+  W.__post = function (f) {
+    if (W.game.state.current != "PixelGym.Game") {
+      return
     }
-  })()
+    var s = W.game.state.states["PixelGym.Game"]
+    if (!s.corners || !s.corners.length) {
+      return
+    }
+    L.push([
+      f,
+      s.corners.map(function (c) {
+        return [+c.sprite.alpha.toFixed(3), c.hit ? 1 : 0, Math.round(c.shine)]
+      }),
+      s.scoreValue,
+      [s.heart1, s.heart2, s.heart3].map(function (h) {
+        return h.tint == 0 ? 0 : 1
+      }),
+    ])
+    if (EV.length && f > EV[0].f + 60 * (settings.gameSeconds + 1)) {
+      W.__stop = true
+      W.__match = JSON.stringify({
+        L: L,
+        S: S,
+        EV: EV,
+        total: W.cornerImagesTotal,
+        error: error,
+      })
+    }
+  }
 }
 
 // ---------------------------------------------------------------- helpers
-// the inside of a function, as text, to put it in a page
-function codeOf(f) {
-  var t = f.toString()
-  return t.slice(t.indexOf("{") + 1, t.lastIndexOf("}"))
-}
-function script(t) {
-  return "<script>" + t + "</" + "script>"
-}
-function constants(o) {
-  return Object.keys(o)
-    .map(function (k) {
-      return "var " + k + " = " + JSON.stringify(o[k]) + "\n"
-    })
-    .join("")
+// a script for a page: the functions that it needs, and the call that starts it
+function script(functions, call) {
+  return (
+    "<script>" + functions.map(String).join("\n") + "\n" + call + "</" + "script>"
+  )
 }
 function wait(ms) {
   return new Promise(function (r) {
@@ -1959,13 +2025,18 @@ function wait(ms) {
 // an image or a sound that the game has inside. the voices are twice: first in english, and then in spanish
 function resource(gameHtml, name, which) {
   var r = new RegExp(
-      "\\b" + name + '\\s*[=:]\\s*"(data:[a-z]+/[a-z0-9+.-]+;base64,[^"]+)"',
-      "g"
-    ),
-    m,
-    a = []
-  while ((m = r.exec(gameHtml))) a.push(m[1])
-  if (!a[which || 0]) throw new Error("the game does not have " + name)
+    "\\b" + name + '\\s*[=:]\\s*"(data:[a-z]+/[a-z0-9+.-]+;base64,[^"]+)"',
+    "g"
+  )
+  var m
+  var a = []
+
+  while ((m = r.exec(gameHtml))) {
+    a.push(m[1])
+  }
+  if (!a[which || 0]) {
+    throw new Error("the game does not have " + name)
+  }
   return a[which || 0]
 }
 function bytes(data) {
@@ -2002,12 +2073,13 @@ function openChrome() {
     ],
     { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] }
   )
-  var id = 0,
-    pending = {},
-    rest = [],
-    closed = new Promise(function (r) {
-      p.on("exit", r)
-    })
+  var id = 0
+  var pending = {}
+  var rest = []
+  var closed = new Promise(function (r) {
+    p.on("exit", r)
+  })
+
   p.on("error", function (e) {
     fail(e)
   })
@@ -2026,21 +2098,28 @@ function openChrome() {
     rest.push(d)
   })
   function receive(m) {
-    if (m.method == "Runtime.exceptionThrown")
+    if (m.method == "Runtime.exceptionThrown") {
+      // eslint-disable-next-line
       console.log(
         "page error:",
         (m.params.exceptionDetails.exception || {}).description ||
           m.params.exceptionDetails.text
       )
+    }
     var e = pending[m.id]
-    if (!e) return
+    if (!e) {
+      return
+    }
     delete pending[m.id]
-    if (m.error) e[1](new Error(m.error.message))
-    else e[0](m.result)
+    if (m.error) {
+      e[1](new Error(m.error.message))
+    } else {
+      e[0](m.result)
+    }
   }
   function send(method, values, session) {
     return new Promise(function (resolve, reject) {
-      id++
+      id = id + 1
       pending[id] = [resolve, reject]
       p.stdio[3].write(
         JSON.stringify({
@@ -2054,9 +2133,10 @@ function openChrome() {
   }
   return {
     openPage: async function (url, width, height, scale) {
-      var t = (await send("Target.createTarget", { url: "about:blank" })).targetId,
-        s = (await send("Target.attachToTarget", { targetId: t, flatten: true }))
-          .sessionId
+      var t = (await send("Target.createTarget", { url: "about:blank" })).targetId
+      var s = (await send("Target.attachToTarget", { targetId: t, flatten: true }))
+        .sessionId
+
       await send("Runtime.enable", {}, s)
       await send(
         "Emulation.setDeviceMetricsOverride",
@@ -2064,29 +2144,33 @@ function openChrome() {
         s
       )
       await send("Page.navigate", { url: url }, s)
-      async function evaluate(t) {
+      async function evaluate(code) {
         var r = await send(
           "Runtime.evaluate",
-          { expression: t, awaitPromise: true, returnByValue: true },
+          { expression: code, awaitPromise: true, returnByValue: true },
           s
         )
-        if (r.exceptionDetails)
+        if (r.exceptionDetails) {
           throw new Error(
             (r.exceptionDetails.exception || {}).description ||
               r.exceptionDetails.text
           )
+        }
         return r.result.value
       }
       return {
         evaluate: evaluate,
-        waitFor: async function (t, seconds) {
+        waitFor: async function (code, seconds) {
           for (
             var deadline = Date.now() + seconds * 1000, v;
             Date.now() < deadline;
             await wait(100)
-          )
-            if ((v = await evaluate(t))) return v
-          throw new Error("the page took too long: " + t)
+          ) {
+            if ((v = await evaluate(code))) {
+              return v
+            }
+          }
+          throw new Error("the page took too long: " + code)
         },
         close: function () {
           return send("Target.closeTarget", { targetId: t })
@@ -2103,8 +2187,9 @@ function openChrome() {
 // ---------------------------------------------------------------- the real game, prepared to play alone
 function matchPage(gameHtml) {
   function change(a, b) {
-    if (gameHtml.split(a).length != 2)
+    if (gameHtml.split(a).length != 2) {
       throw new Error("the game changed, and this was not found once: " + a)
+    }
     gameHtml = gameHtml.replace(a, function () {
       return b
     })
@@ -2125,35 +2210,35 @@ function matchPage(gameHtml) {
     "var DIFFICULTY_HARD_ORDER = [1, 2, 3, 4, 1, 2, 1, 1, 2, 2, 3, 4, 0]",
     "var DIFFICULTY_HARD_ORDER = [1, 2, 1, 1, 2, 2, 3, 4, 0, 1, 2, 3, 4]"
   )
-  change("<head>", "<head>" + script(codeOf(clockCode)))
-  var i = gameHtml.lastIndexOf("</body>"),
-    values = constants({
-      FIRST_TURN_FRAME: FIRST_TURN_FRAME,
-      LEAD_FRAMES: LEAD_FRAMES,
-      FIRST_BEAT: FIRST_BEAT,
-      GAME_SECONDS: GAME_SECONDS,
-    })
+  change("<head>", "<head>" + script([startClock], "startClock()"))
+  var i = gameHtml.lastIndexOf("</body>")
+
   return (
     gameHtml.slice(0, i) +
-    script(values + codeOf(drawingCode)) +
-    script(codeOf(matchCode)) +
+    script(
+      [createDrawing, startMatch],
+      "startMatch(createDrawing(), " + SETTINGS + ")"
+    ) +
     gameHtml.slice(i)
   )
 }
 async function playMatch(chrome, url) {
-  var p = await chrome.openPage(url, 320, 569, 2),
-    r = JSON.parse(await p.waitFor("window.__match", 90))
+  var p = await chrome.openPage(url, 320, 569, 2)
+  var r = JSON.parse(await p.waitFor("window.__match", 90))
+
   await p.close()
-  if (r.error) throw new Error(r.error)
+  if (r.error) {
+    throw new Error(r.error)
+  }
   // the game can take one frame more or less to open: the first turn is always moved to the same frame
   var d = FIRST_TURN_FRAME - r.EV[0].f
-  ;[r.L, r.S, r.hits].forEach(function (a) {
+  ;[r.L, r.S].forEach(function (a) {
     a.forEach(function (x) {
-      x[0] += d
+      x[0] = x[0] + d
     })
   })
   r.EV.forEach(function (e) {
-    e.f += d
+    e.f = e.f + d
     e.t = e.f / 60 + 0.9
   })
   return r
@@ -2175,33 +2260,36 @@ function framesPage(gameHtml, match, language) {
   ].forEach(function (n) {
     I[n] = resource(gameHtml, n)
   })
-  var values = constants({
-    LANGUAGE: language,
-    TURNS: TURNS,
-    GAME_SECONDS: GAME_SECONDS,
-    CARD_SECONDS: CARD_SECONDS,
-    LEAD_FRAMES: LEAD_FRAMES,
-    FIRST_BEAT: FIRST_BEAT,
-    LOG: match,
-    IMAGES: I,
-    X: {},
-  })
   return (
     "<!DOCTYPE html><meta charset=utf-8><canvas id=c width=1080 height=1920></canvas>" +
-    script(values + codeOf(drawingCode) + codeOf(frameCode) + codeOf(framesPageCode))
+    script(
+      [createDrawing, startFrames],
+      "startFrames(createDrawing(), " +
+        [match, I, language]
+          .map(function (x) {
+            return JSON.stringify(x)
+          })
+          .join(", ") +
+        ", " +
+        SETTINGS +
+        ")"
+    )
   )
 }
 async function drawFrames(chrome, url) {
-  var next = 0,
-    workers = []
-  for (var i = 0; i < PAGES_PER_LANGUAGE; i++) workers.push(worker())
+  var next = 0
+  var workers = []
+
+  for (var i = 0; i < PAGES_PER_LANGUAGE; i++) {
+    workers.push(worker())
+  }
   async function worker() {
     var p = await chrome.openPage(url, 1080, 1920, 1)
     await p.waitFor("document.readyState == 'complete'", 30)
     await p.evaluate("ready()")
     while (next < TOTAL_FRAMES) {
       var n = next
-      next += 20
+      next = next + 20
       await p.evaluate("sendFrames(" + n + "," + Math.min(next, TOTAL_FRAMES) + ")")
     }
     await p.close()
@@ -2233,20 +2321,23 @@ function readSound(data) {
     ],
     { maxBuffer: 1 << 28 }
   )
-  if (r.status !== 0) throw r.error || new Error(String(r.stderr))
+  if (r.status !== 0) {
+    throw r.error || new Error(String(r.stderr))
+  }
   return new Float32Array(
     r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length)
   )
 }
 function mixSound(gameHtml, match, language) {
-  var n = Math.floor((TOTAL_FRAMES / 60) * HZ),
-    music = readSound(resource(gameHtml, "musicBackground")),
-    effects = new Float64Array(n * 2),
-    voice = new Float64Array(n * 2),
-    x = new Float64Array(n * 2),
-    which = LANGUAGES.indexOf(language) == 0 ? 1 : 0,
-    i,
-    previous = ""
+  var n = Math.floor((TOTAL_FRAMES / 60) * HZ)
+  var music = readSound(resource(gameHtml, "musicBackground"))
+  var effects = new Float64Array(n * 2)
+  var voice = new Float64Array(n * 2)
+  var x = new Float64Array(n * 2)
+  var which = LANGUAGES.indexOf(language) == 0 ? 1 : 0
+  var i
+  var previous = ""
+
   var R = {
     soundHit: readSound(resource(gameHtml, "soundHit")),
     soundMiss: readSound(resource(gameHtml, "soundMiss")),
@@ -2258,31 +2349,46 @@ function mixSound(gameHtml, match, language) {
   })
   match.S.forEach(function (s) {
     // two balloons at once: the game cuts the first sound and only the second one is heard
-    if (s[0] + s[1] == previous) return
+    if (s[0] + s[1] == previous) {
+      return
+    }
     previous = s[0] + s[1]
-    var t = (s[0] - (FIRST_TURN_FRAME - LEAD_FRAMES)) / 60,
-      a = R[s[1]],
-      d = /INSTR/.test(s[1]) ? voice : effects
-    if (!a || t < 0 || t > GAME_SECONDS - 0.2) return
-    for (var j = Math.floor(t * HZ) * 2, k = 0; k < a.length && j < n * 2; k++, j++)
-      d[j] += a[k] * s[2]
+    var t = (s[0] - (FIRST_TURN_FRAME - LEAD_FRAMES)) / 60
+    var a = R[s[1]]
+    var d = /INSTR/.test(s[1]) ? voice : effects
+
+    if (!a || t < 0 || t > GAME_SECONDS - 0.2) {
+      return
+    }
+    var start = Math.floor(t * HZ) * 2
+    for (var k = 0; k < a.length && start + k < n * 2; k++) {
+      d[start + k] = d[start + k] + a[k] * s[2]
+    }
   })
   // the music goes down a little while the instructor talks
-  var w = Math.floor(0.12 * HZ),
-    talking = new Uint8Array(n),
-    sum = 0,
-    peak = 0,
-    fadeOut = 2 * HZ,
-    fadeIn = Math.floor(0.02 * HZ)
-  for (i = 0; i < n; i++)
+  var w = Math.floor(0.12 * HZ)
+  var talking = new Uint8Array(n)
+  var sum = 0
+  var peak = 0
+  var fadeOut = 2 * HZ
+  var fadeIn = Math.floor(0.02 * HZ)
+
+  for (i = 0; i < n; i++) {
     talking[i] =
       Math.max(Math.abs(voice[i * 2]), Math.abs(voice[i * 2 + 1])) > 0.02 ? 1 : 0
-  for (i = 0; i < w / 2 - 1; i++) sum += talking[i]
+  }
+  for (i = 0; i < w / 2 - 1; i++) {
+    sum = sum + talking[i]
+  }
   for (i = 0; i < n; i++) {
-    sum += (talking[i + w / 2 - 1] || 0) - (talking[i - w / 2 - 1] || 0)
+    sum = sum + ((talking[i + w / 2 - 1] || 0) - (talking[i - w / 2 - 1] || 0))
     var v = 0.36 * (1 - 0.45 * Math.min(1, sum / w))
-    if (i >= n - fadeOut) v *= Math.pow(1 - (i - (n - fadeOut)) / (fadeOut - 1), 1.5)
-    if (i < fadeIn) v *= i / (fadeIn - 1)
+    if (i >= n - fadeOut) {
+      v *= Math.pow(1 - (i - (n - fadeOut)) / (fadeOut - 1), 1.5)
+    }
+    if (i < fadeIn) {
+      v *= i / (fadeIn - 1)
+    }
     for (var c = i * 2; c < i * 2 + 2; c++) {
       x[c] = (music[c] || 0) * v + effects[c] * 0.42 + voice[c] * 0.75
       peak = Math.max(peak, Math.abs(x[c]))
@@ -2302,7 +2408,9 @@ function mixSound(gameHtml, match, language) {
   b.write("data", 36)
   b.writeUInt32LE(n * 4, 40)
   for (i = 0; i < n * 2; i++) {
-    if (peak > 1) x[i] = Math.tanh(x[i] * 1.05) / Math.tanh(1.05)
+    if (peak > 1) {
+      x[i] = Math.tanh(x[i] * 1.05) / Math.tanh(1.05)
+    }
     b.writeInt16LE(
       Math.trunc(Math.max(-0.97, Math.min(0.97, x[i])) * 32767),
       44 + i * 2
@@ -2362,8 +2470,9 @@ function makeVideo(language, wav) {
     ],
     { stdio: ["pipe", "ignore", "inherit", "pipe"] }
   )
-  var next = 0,
-    frames = {}
+  var next = 0
+  var frames = {}
+
   p.stdin.on("error", function () {})
   p.stdio[3].on("error", function () {})
   p.stdio[3].end(wav)
@@ -2373,33 +2482,41 @@ function makeVideo(language, wav) {
       while (frames[next]) {
         p.stdin.write(frames[next])
         delete frames[next]
-        next++
+        next = next + 1
       }
-      if (next == TOTAL_FRAMES) p.stdin.end()
+      if (next == TOTAL_FRAMES) {
+        p.stdin.end()
+      }
     },
     done: new Promise(function (resolve, reject) {
       p.on("error", reject)
       p.on("exit", function (c) {
-        if (c) reject(new Error("ffmpeg failed"))
-        else resolve()
+        if (c) {
+          reject(new Error("ffmpeg failed"))
+        } else {
+          resolve()
+        }
       })
     }),
   }
 }
 
 function fail(e) {
+  // eslint-disable-next-line
   console.log("Failed:", e.message)
   process.exit(1)
 }
 async function main() {
   fs.mkdirSync(TEMP_FOLDER, { recursive: true })
-  var gameHtml = fs.readFileSync(path.join(FOLDER, "index.html"), "utf8"),
-    pages = { "/": matchPage(gameHtml) },
-    videos = {}
+  var gameHtml = fs.readFileSync(path.join(FOLDER, "index.html"), "utf8")
+  var pages = { "/": matchPage(gameHtml) }
+  var videos = {}
+
   var server = http.createServer(function (q, r) {
     if (q.method == "POST") {
-      var d = [],
-        u = q.url.split("/")
+      var d = []
+      var u = q.url.split("/")
+
       q.on("data", function (x) {
         d.push(x)
       })
@@ -2415,10 +2532,13 @@ async function main() {
   await new Promise(function (r) {
     server.listen(0, "127.0.0.1", r)
   })
-  var url = "http://localhost:" + server.address().port,
-    chrome = openChrome()
+  var url = "http://localhost:" + server.address().port
+  var chrome = openChrome()
+
+  // eslint-disable-next-line
   console.log("Playing the match...")
   var match = await playMatch(chrome, url + "/")
+  // eslint-disable-next-line
   console.log("Making the videos...")
   await Promise.all(
     LANGUAGES.map(function (i) {
@@ -2429,6 +2549,7 @@ async function main() {
   )
   await chrome.close()
   server.close()
+  // eslint-disable-next-line
   console.log(
     "Done: " +
       LANGUAGES.map(function (i) {
