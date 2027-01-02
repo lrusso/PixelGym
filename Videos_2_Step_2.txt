@@ -1,0 +1,43 @@
+Create a photorealistic live-action video of a real woman doing a home workout. Use the uploaded video only as motion capture data. The result must look like footage filmed with a real camera.
+
+HOW TO READ THE UPLOADED VIDEO
+- The white stick figure is the skeleton of one real person facing the camera. The white oval is her head. The white lines are her neck, shoulders, arms, torso, hips, legs and feet.
+- The black background is empty space that you must fill, including the area above the circles.
+- The red and green circles are flat video game graphics placed on top of the screen, in front of everything. They are not objects in the room.
+
+LAYERS, FROM BACK TO FRONT
+1. Back: the room.
+2. Middle: the woman, with her whole body, including her arms, hands, wristbands, legs and shoes.
+3. Front: the red and green circles, always on top of everything else.
+The circles always cover the woman. When her fist, arm or foot reaches a circle, it goes BEHIND the circle and the circle hides that part of her body, as if the circle were a sticker on the glass of the screen. Her hands, arms and feet must never be drawn in front of a circle, not even for one frame. Only while a circle is fading out, and becoming transparent, can her hand or foot be seen through it.
+
+THE WOMAN
+Replace the whole skeleton with a real adult woman in her late twenties, with natural human proportions, real skin texture and real hands closed into fists. She has blonde hair in a high ponytail that moves naturally, light blue eyes and a happy, relaxed smile. She wears a white headband, a pink tank top, white wristbands, navy blue leggings and white sneakers. No white lines may remain visible.
+
+HER HEIGHT AND REACH
+She is 1.80 meters tall (5 ft 11 in), slim and athletic, with long arms and long legs. She must be as tall in the frame as the skeleton, never smaller. When she punches, she stretches her arm completely and her fist reaches the top circle and goes behind it. When she kicks, she stretches her leg and her foot reaches the bottom circle and goes behind it. She must reach the circle on every hit, without falling short.
+
+THE ROOM
+Replace all the black with a real, simple living room: a light green wall, a window with daylight on the left, a wooden floor and a purple exercise mat under her feet. Natural light and real shadows.
+
+MOVEMENT
+Her head, shoulders, elbows, hands, hips, knees and feet follow the skeleton exactly, with the same timing and the same position in the frame. Do not mirror it. Left and right are as seen on screen:
+- Between hits: boxing guard, both fists in front of her chest, bouncing lightly.
+- 1.1 s: punches up to the top left circle.
+- 2.1 s: punches up to the top right circle.
+- 3.1 s and 4.1 s: punches up to the top left circle.
+- 5.1 s and 6.1 s: punches up to the top right circle.
+- 7.1 s: kicks to the bottom left circle.
+- 8.1 s: kicks to the bottom right circle.
+- 9.1 s: jumps and reaches both top circles at the same time, one with each fist, then lands with her arms raised.
+Her hands are always empty. She never holds, throws or catches anything.
+
+THE CIRCLES
+Keep the red and green circles exactly as they are in the uploaded video: same size, place, colors and timing.
+- Every circle must be completely visible inside the frame, as a full circle. No part of a circle may be cut off by the edges of the screen or be covered by the woman.
+- Exact position: the left circles are centered at 14% of the width and the right circles at 86% of the width. The top circles are centered at 19% of the height and the bottom circles at 91% of the height. Each circle is 23% of the width of the frame.
+- They stay still. Each one appears red, turns green at the exact moment she reaches it, not before and not after, and then fades out quickly.
+- They have no weight, shadow or reflection. Do not turn them into balls or balloons, and do not add more.
+
+FORMAT
+Vertical 9:16, with exactly the same framing as the uploaded video. Do not crop, zoom in or shift the image. One single shot with a static camera and no cuts. Same duration as the uploaded video. No sound, no music, no voices, no text, no subtitles, no logos.
